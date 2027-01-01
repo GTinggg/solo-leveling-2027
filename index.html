@@ -1,625 +1,2098 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" class="dark">
+<html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 獨自升級計畫：暗黑盲盒多巴胺待辦小遊戲 (v33)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>2027 獨自升級計畫｜暗黑盲盒多巴胺待辦（v33）</title>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=_OA7yWBYeaW10xTJj8FLEshf_UpRLrw0S9ZI36x8l4AiPhqKO5n3ijzAbuCmrkDNi8M1te01w3qVwJwtZ2ybujCq8iUMeUa2taKdJVbbYlBM61DNIDgsEFby1CDBU8yUofpSfuO5yYyJnWiqUlVuJXu7l7QWATzUdtF7B50Ynly7q5yuoOGWLPluAg-Fcju3OClun30FS9S5zsTUiuNAXqXRFEOF-guo75EXM-mfNpNcm1YjGSDKxLsZ6PLPFTzIaqurkFus0sRmJEXVQoLh5vh-pdQZIq9x3oePC3iG4kfzhNVqje_XLDWCVGangrE1" charset="UTF-8"></script><script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
-    :root { color-scheme: dark; }
+    :root {
+      --bg-main: #0D0F14;
+      --card-bg: #161A22;
+      --card-elevated: #1C212C;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-primary: #F3F4F6;
+      --text-secondary: #9CA3AF;
+      --gold: #D4AF37;
+      --gold-light: #E5C76B;
+      --joy-milk: #DFC2A0;
+      --joy-milk-border: #D6B48E;
+      --low-blue: #63B3ED;
+      --small-text: #B8C2D1;
+      --done-gray: #7A8599;
+      --rose-del: #E06C7F;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      background: #0b0d12;
-      color: #f3f4f6;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      margin: 0;
+      padding-bottom: 92px;
+      overflow-x: hidden;
     }
-    .glass {
-      background: rgba(18, 22, 30, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0D0F14; }
+    ::-webkit-scrollbar-thumb { background: #2A3140; border-radius: 999px; }
+
+    .dark-card { background-color: var(--card-bg); border: 1px solid var(--border-subtle); }
+    .dark-input {
+      background-color: #0F131A;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-primary);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .gold-border { border-color: #d4af37; }
-    .today-ring {
-      border: 2px solid #e5c76b !important;
-      background: transparent !important;
+    .dark-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2); }
+    .dark-input::placeholder { color: #6B7280; }
+
+    .cat-card-sleep { border: 2px solid #7C8CF8; background: rgba(124, 140, 248, 0.08); }
+    .cat-card-sport { border: 2px solid #34D399; background: rgba(52, 211, 153, 0.08); }
+    .cat-card-ai    { border: 2px solid #C084FC; background: rgba(192, 132, 252, 0.08); }
+    .cat-card-career{ border: 2px solid #FBBF24; background: rgba(251, 191, 36, 0.08); }
+
+    .small-task-card {
+      border: 1px solid rgba(184, 194, 209, 0.30);
+      background: rgba(184, 194, 209, 0.05);
     }
-    .drop-line-top { box-shadow: inset 0 2px 0 #e5c76b; }
-    .toast-enter { animation: fadeIn .18s ease-out; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
+    .joy-task-card {
+      border: 1.5px dashed rgba(214, 180, 142, 0.60);
+      background: rgba(214, 180, 142, 0.08);
     }
+    .btn-joy-milk {
+      background-color: rgba(214, 180, 142, 0.12);
+      border: 1px solid rgba(214, 180, 142, 0.55);
+      color: #DFC2A0;
+      transition: all 0.18s ease;
+    }
+    .btn-joy-milk:hover { background-color: rgba(214, 180, 142, 0.22); }
+
+    .editing-card-glow {
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.28), 0 14px 32px -10px rgba(0, 0, 0, 0.75);
+    }
+    .dimmed-sibling { opacity: 0.48; transition: opacity 0.2s ease; }
+
+    .lb-switch-label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+    .lb-switch-track {
+      position: relative; display: inline-block; width: 34px; height: 18px;
+      border-radius: 999px; background-color: #2A3242; transition: background-color 0.2s ease; flex-shrink: 0;
+    }
+    .lb-switch-thumb {
+      position: absolute; top: 2px; left: 2px; width: 14px; height: 14px;
+      border-radius: 50%; background-color: #F3F4F6; transition: transform 0.2s ease;
+    }
+    .lb-switch-input:checked + .lb-switch-track { background-color: var(--low-blue); }
+    .lb-switch-input:checked + .lb-switch-track .lb-switch-thumb { transform: translateX(16px); }
+
+    .btn-reward-close {
+      background-color: #0D0F14; border: 1.5px solid #D4AF37; color: #E5C76B; transition: all 0.18s ease;
+    }
+    .btn-reward-close:hover { background-color: rgba(212, 175, 55, 0.14); }
+    .btn-rose-del {
+      background-color: rgba(224, 108, 127, 0.12); border: 1px solid rgba(224, 108, 127, 0.45); color: #F294A4; transition: all 0.18s ease;
+    }
+    .btn-rose-del:hover { background-color: rgba(224, 108, 127, 0.22); }
+    .btn-pale-cancel {
+      background-color: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); color: #9CA3AF; transition: all 0.18s ease;
+    }
+    .btn-pale-cancel:hover { background-color: rgba(255, 255, 255, 0.09); color: #E5E7EB; }
+
+    .task-row-wrap { display: flex; align-items: stretch; gap: 6px; position: relative; }
+    .drag-handle-right {
+      width: 22px; display: flex; align-items: center; justify-content: center;
+      color: rgba(156, 163, 175, 0.35); cursor: grab; user-select: none;
+      border-radius: 10px; transition: color 0.18s ease, background-color 0.18s ease; flex-shrink: 0; font-size: 14px; letter-spacing: -1px;
+    }
+    .drag-handle-right:hover { color: rgba(229, 199, 107, 0.85); background: rgba(255, 255, 255, 0.04); }
+    .drag-handle-right:active { cursor: grabbing; }
+    .dragging-row { opacity: 0.4; }
+    .drag-insert-top { border-top: 2px solid #E5C76B !important; }
+    .drag-insert-bottom { border-bottom: 2px solid #E5C76B !important; }
+    .cal-day-drop-active { border-color: #E5C76B !important; box-shadow: inset 0 0 0 1px rgba(229, 199, 107, 0.65); }
+
+    .wheel-col { height: 156px; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; position: relative; }
+    .wheel-col::-webkit-scrollbar { display: none; }
+    .wheel-item { height: 36px; display: flex; align-items: center; justify-content: center; scroll-snap-align: center; font-size: 14px; font-weight: 600; color: #6B7280; cursor: pointer; }
+    .wheel-item.active { color: #E5C76B; font-size: 16px; font-weight: 800; }
+
+    .polaroid-card {
+      background: linear-gradient(165deg, #212632 0%, #151921 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1); padding: 6px 6px 10px 6px; border-radius: 14px;
+      box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.72); transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .polaroid-card:hover { transform: translateY(-3px); border-color: rgba(212, 175, 55, 0.55); }
+    .polaroid-frame {
+      background: #0D0F14; border-radius: 8px; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.06); overflow: hidden; padding: 2px;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop { animation: popIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes ssrGoldPulse {
+      0% { box-shadow: 0 0 0 0 rgba(229, 199, 107, 0.75); }
+      50% { box-shadow: 0 0 36px 8px rgba(212, 175, 55, 0.48); }
+      100% { box-shadow: 0 0 0 0 rgba(229, 199, 107, 0); }
+    }
+    .ssr-pulse { animation: ssrGoldPulse 1.5s ease-out 1; }
+
+    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+    .skeleton-box { background: linear-gradient(90deg, #12161F 25%, #1E2433 50%, #12161F 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite linear; }
+
+    #topLeftToastContainer { position: fixed; top: 74px; left: 16px; z-index: 10000; pointer-events: none; display: flex; flex-direction: column; gap: 8px; max-width: min(340px, calc(100vw - 32px)); }
+    #bottomLeftUndoContainer { position: fixed; bottom: 78px; left: 16px; z-index: 10000; pointer-events: none; max-width: min(390px, calc(100vw - 32px)); }
+    #confettiCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; }
+    .floating-popover { position: fixed; z-index: 50; background-color: #141821; border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 18px; box-shadow: 0 20px 44px -10px rgba(0, 0, 0, 0.85); }
+    .floating-picker { position: fixed; z-index: 90; background-color: #141821; border: 1px solid rgba(212, 175, 55, 0.55); border-radius: 18px; box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.9); }
   </style>
 </head>
-<body class="min-h-screen pb-24">
-  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-xl text-sm font-medium bg-[#1b202c] text-[#f7df8b] border border-[#e5c76b]/60 shadow-lg toast-enter"></div>
+<body class="antialiased selection:bg-[#D4AF37]/30 selection:text-[#F3F4F6]">
 
-  <header class="sticky top-0 z-30 glass border-b border-white/10">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <div class="flex items-center gap-2">
-          <h1 class="text-base sm:text-lg font-bold tracking-wide text-[#f7df8b]">2027 獨自升級計畫 v33</h1>
-          <span id="syncBadge" class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Firebase 連線中</span>
+  <canvas id="confettiCanvas"></canvas>
+  <div id="topLeftToastContainer"></div>
+  <div id="bottomLeftUndoContainer"></div>
+
+  <!-- Top Sticky HUD -->
+  <header class="sticky top-0 z-40 bg-[#0D0F14]/92 backdrop-blur-md border-b border-white/[0.08]">
+    <div class="max-w-5xl mx-auto px-4 py-2.5">
+      <div class="flex items-center justify-between gap-2 mb-1.5">
+        <div class="flex items-center flex-wrap gap-2.5">
+          <span id="hudLevel" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-[#E5C76B] to-[#D4AF37] text-[#0D0F14]">Lv.1</span>
+          <span class="inline-flex items-center gap-1 text-sm font-bold"><span class="text-[#E5C76B] text-xs">●</span><span id="hudCoins" class="tabular-nums">0</span><span class="text-[11px] font-normal text-[#9CA3AF]">金幣</span></span>
+          <span class="inline-flex items-center gap-1 text-sm font-bold"><span class="text-[#CBD5E1] text-xs">❖</span><span id="hudStamps" class="tabular-nums">0 / 60</span><span class="text-[11px] font-normal text-[#9CA3AF]">藏書印</span></span>
+          <span id="hudXpText" class="text-[11px] font-semibold text-[#9CA3AF] tabular-nums">0 / 100 XP</span>
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#1C212C] text-[#E5C76B] border border-[#D4AF37]/35">v33</span>
         </div>
-        <p id="hudSummary" class="text-xs text-gray-400 mt-0.5">Lv.1 · 0 XP · 0 金幣 · 0 藏書印</p>
+        <button id="btnMute" onclick="toggleMute()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#161A22] hover:bg-[#1E2430] border border-white/10 text-[#CBD5E1] transition">
+          <span id="muteIcon">🔊</span><span id="muteText">音效開</span>
+        </button>
       </div>
-      <div class="flex items-center gap-2 text-xs">
-        <button onclick="manualSyncNow()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-gray-100">立即同步</button>
-        <button onclick="exportBackup()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-gray-100">匯出備份</button>
-        <label class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-gray-100 cursor-pointer">
-          匯入備份
-          <input type="file" accept=".json" class="hidden" onchange="importBackup(event)" />
-        </label>
+      <div class="h-1.5 bg-[#1A1F2A] rounded-full overflow-hidden">
+        <div id="hudXpBar" class="h-full bg-gradient-to-r from-[#B8933A] via-[#D4AF37] to-[#F3DF98] rounded-full transition-all duration-500" style="width:0%"></div>
       </div>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 pt-5 space-y-5">
-    <!-- 進度條 -->
-    <section class="glass rounded-2xl p-4">
-      <div class="flex items-center justify-between text-xs text-gray-300 mb-2">
-        <span id="levelLabel">Lv.1 冒險者</span>
-        <span id="xpLabel">0 / 100 XP</span>
-      </div>
-      <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
-        <div id="xpBar" class="h-full bg-gradient-to-r from-[#c99e2d] to-[#f7df8b] transition-all duration-300" style="width:0%"></div>
-      </div>
-    </section>
+  <main class="max-w-5xl mx-auto px-4 pt-4">
 
-    <!-- 月曆區 -->
-    <section class="glass rounded-2xl p-4 space-y-3">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <button onclick="shiftMonth(-1)" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-sm">◀</button>
-          <h2 id="calTitle" class="text-base font-semibold text-gray-100">2027-01</h2>
-          <button onclick="shiftMonth(1)" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-sm">▶</button>
+    <!-- ==================== TAB 1: 今日任務 ==================== -->
+    <section id="tab-today" class="tab-section space-y-4">
+      <div class="dark-card rounded-2xl p-4 space-y-3.5">
+        <div class="text-center">
+          <div id="todayDateLabel" class="text-xl font-black text-[#F3F4F6] tracking-wide"></div>
+          <div id="todayDateQuote" class="text-xs font-semibold text-[#E5C76B] mt-1">跨年暖身・穩步收斂</div>
         </div>
-        <button onclick="jumpToToday()" class="text-xs px-3 py-1 rounded-lg border border-[#e5c76b]/50 text-[#f7df8b] hover:bg-[#e5c76b]/10">回到今天</button>
-      </div>
-      <div class="grid grid-cols-7 gap-1.5 text-center text-xs text-gray-400">
-        <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
-      </div>
-      <div id="calendarGrid" class="grid grid-cols-7 gap-1.5"></div>
-    </section>
 
-    <!-- 當日任務清單 -->
-    <section class="glass rounded-2xl p-4 space-y-3">
+        <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#0F131A]/80 border border-white/[0.06]">
+          <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-[#D4AF37]/20 text-[#E5C76B] border border-[#D4AF37]/35 flex-shrink-0">今日值班男神</span>
+          <span id="todayDailyMaleInfo" class="text-xs font-semibold text-[#E5E7EB] truncate"></span>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 pt-1 border-t border-white/[0.06]">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button onclick="shiftSelectedDate(-1)" class="w-9 h-9 rounded-xl bg-[#1C212C] hover:bg-[#252B3A] text-[#CBD5E1] font-bold flex items-center justify-center transition">‹</button>
+            <button id="btnTodayDateJump" onclick="openMiniCalAnchor(this, state.selectedDate, d => jumpToDate(d))" class="px-3 h-9 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#E5C76B] border border-[#D4AF37]/40 text-xs font-bold inline-flex items-center gap-1.5 transition">
+              <span id="todayDateJumpText"></span><span class="text-[10px]">▾</span>
+            </button>
+            <button onclick="jumpToDate(TODAY_FIXED)" class="px-3 h-9 rounded-xl bg-[#1C212C] hover:bg-[#252B3A] text-[#CBD5E1] border border-white/10 text-xs font-semibold transition">今天</button>
+            <button onclick="shiftSelectedDate(1)" class="w-9 h-9 rounded-xl bg-[#1C212C] hover:bg-[#252B3A] text-[#CBD5E1] font-bold flex items-center justify-center transition">›</button>
+          </div>
+
+          <div class="flex flex-col items-start md:items-end gap-2">
+            <button id="btnRewatchGrand" onclick="rewatchGrandReward()" disabled class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition inline-flex items-center gap-1.5 bg-[#1C212C] text-[#6B7280] border border-white/10 cursor-not-allowed">
+              <span>★</span><span>重看大獎</span>
+            </button>
+            <div class="flex items-center flex-wrap gap-2.5">
+              <label class="lb-switch-label text-xs text-[#CBD5E1]">
+                <input type="checkbox" id="toggleOnlyUndone" onchange="toggleOnlyUndone()" class="lb-switch-input sr-only" />
+                <span class="lb-switch-track"><span class="lb-switch-thumb"></span></span>
+                <span>只看未完成</span>
+              </label>
+              <label class="lb-switch-label text-xs text-[#CBD5E1]">
+                <input type="checkbox" id="toggleAllLowBattery" onchange="toggleGlobalLowBattery()" class="lb-switch-input sr-only" />
+                <span class="lb-switch-track"><span class="lb-switch-thumb"></span></span>
+                <span>全天低電量</span>
+              </label>
+              <button onclick="sortTodayByTime()" class="px-2.5 py-1 rounded-lg bg-[#1C212C] hover:bg-[#252B3A] text-[11px] font-semibold text-[#CBD5E1] border border-white/10 transition">↻ 依時間重排</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-[#E5C76B]">今日主要進度 <span id="todayProgressCount" class="text-[#F3F4F6] ml-1 tabular-nums">0 / 0</span></span>
+            <span class="text-[11px] text-[#9CA3AF]">奇數萌寵盲盒・偶數今日男神連戲</span>
+          </div>
+          <div id="segmentedProgressBar" class="flex gap-1.5 h-2.5"></div>
+        </div>
+      </div>
+
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 id="selectedDateTitle" class="text-base font-semibold text-[#f7df8b]">當日任務</h2>
-          <p class="text-xs text-gray-400">支援拖曳插隊（細黃線提示）或使用右側 ▲ ▼ 排序</p>
+        <div class="text-xs text-[#9CA3AF]">
+          <span class="text-sm font-bold text-[#F3F4F6] mr-1.5">今日清單</span>
+          <span>拖曳右側把手自由排序（不改時間）・雙擊文字快編</span>
         </div>
         <div class="flex items-center gap-2">
-          <input id="quickTitle" type="text" placeholder="新增任務標題..." class="px-3 py-1.5 rounded-lg bg-black/40 border border-white/15 text-sm focus:outline-none focus:border-[#e5c76b]" />
-          <select id="quickCat" class="px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/15 text-sm">
-            <option value="main">主線 (+25 XP)</option>
-            <option value="sub" selected>小任務 (+10 XP)</option>
-            <option value="joy">小確幸 (+5 XP)</option>
-          </select>
-          <input id="quickBatch" type="text" placeholder="批次ID (選填)" class="w-28 px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/15 text-sm" />
-          <button onclick="addQuickTask()" class="px-3.5 py-1.5 rounded-lg bg-[#e5c76b] text-black font-semibold text-sm hover:brightness-105">新增</button>
+          <button onclick="openAddTaskModal('small')" class="px-3.5 py-2 rounded-xl bg-[#1C212C] hover:bg-[#252B3A] text-[#CBD5E1] border border-white/15 text-xs font-bold transition">＋ 小任務</button>
+          <button onclick="openAddTaskModal('main')" class="px-4 py-2 rounded-xl bg-[#D4AF37] hover:bg-[#E5C76B] text-[#0D0F14] text-xs font-extrabold transition">＋ 新增主要任務</button>
         </div>
       </div>
-      <div id="taskList" class="space-y-2"></div>
+
+      <div id="todayTaskList" class="space-y-3"></div>
     </section>
 
-    <!-- 批次新增 / 修改 / 刪除 -->
-    <section class="glass rounded-2xl p-4 space-y-4">
-      <div class="flex items-center justify-between">
-        <h2 class="text-base font-semibold text-gray-100">批次新增、修改與刪除</h2>
-        <div class="flex gap-1.5 text-xs">
-          <button id="tabBatchAdd" onclick="switchBatchTab('add')" class="px-3 py-1 rounded-lg bg-[#e5c76b] text-black font-semibold">批次新增</button>
-          <button id="tabBatchEdit" onclick="switchBatchTab('edit')" class="px-3 py-1 rounded-lg bg-white/10 text-gray-200">批次修改</button>
-          <button id="tabBatchDel" onclick="switchBatchTab('del')" class="px-3 py-1 rounded-lg bg-white/10 text-gray-200">批次刪除</button>
+    <!-- ==================== TAB 2: 行事曆總覽 ==================== -->
+    <section id="tab-calendar" class="tab-section hidden space-y-4">
+      <div class="dark-card rounded-2xl overflow-hidden">
+        <button onclick="toggleBatchPanel()" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-white/[0.02] transition">
+          <div class="flex items-center gap-2.5">
+            <span class="text-sm font-bold text-[#E5C76B]">📅 批次新增、修改與刪除</span>
+            <span class="text-[11px] text-[#9CA3AF]">月份複選・批次修改・四種刪除範圍直選</span>
+          </div>
+          <span id="batchChevron" class="text-xs font-bold text-[#9CA3AF]">展開 ▾</span>
+        </button>
+
+        <div id="batchPanelBody" class="hidden border-t border-white/[0.08] p-4 space-y-4">
+          <div class="grid grid-cols-3 gap-2">
+            <button id="btnBatchTabAdd" onclick="switchBatchTab('add')" class="py-2 rounded-xl text-xs font-extrabold bg-[#D4AF37] text-[#0D0F14] transition">批次新增</button>
+            <button id="btnBatchTabEdit" onclick="switchBatchTab('edit')" class="py-2 rounded-xl text-xs font-bold bg-[#1C212C] text-[#9CA3AF] border border-white/10 transition">批次修改</button>
+            <button id="btnBatchTabDel" onclick="switchBatchTab('del')" class="py-2 rounded-xl text-xs font-bold bg-[#1C212C] text-[#9CA3AF] border border-white/10 transition">批次刪除</button>
+          </div>
+
+          <form id="batchAddForm" onsubmit="handleBatchAdd(event)" class="space-y-3.5">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="text-xs font-semibold text-[#9CA3AF]">1. 月份快選（可複選）或點選區間月曆</label>
+                <button type="button" id="batchRangeBtn" onclick="openRangeCalPopover(this)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#E5C76B] border border-[#D4AF37]/45 inline-flex items-center gap-1.5 transition">
+                  <span>📅</span><span id="batchRangeText">2027/01/01 ～ 2027/01/31（31 天）</span><span class="text-[10px]">▾</span>
+                </button>
+              </div>
+              <div id="batchMonthPills" class="flex flex-wrap gap-2">
+                <button type="button" data-ym="2027-01" onclick="toggleBatchMonth(this)" class="batch-ym-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#D4AF37]/20 text-[#E5C76B] border border-[#D4AF37]/50">2027 年 1 月</button>
+                <button type="button" data-ym="2027-02" onclick="toggleBatchMonth(this)" class="batch-ym-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#1C212C] text-[#9CA3AF] border border-white/10">2027 年 2 月</button>
+                <button type="button" data-ym="2027-03" onclick="toggleBatchMonth(this)" class="batch-ym-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#1C212C] text-[#9CA3AF] border border-white/10">2027 年 3 月</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[#9CA3AF] mb-1.5">2. 重複星期（可自由多選）</label>
+              <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                <button type="button" onclick="setBatchDowPreset('daily')" class="px-2.5 py-1 rounded-lg bg-[#1C212C] hover:bg-[#252B3A] text-[11px] text-[#CBD5E1] border border-white/10">每天</button>
+                <button type="button" onclick="setBatchDowPreset('weekdays')" class="px-2.5 py-1 rounded-lg bg-[#1C212C] hover:bg-[#252B3A] text-[11px] text-[#CBD5E1] border border-white/10">僅平日</button>
+                <button type="button" onclick="setBatchDowPreset('weekends')" class="px-2.5 py-1 rounded-lg bg-[#1C212C] hover:bg-[#252B3A] text-[11px] text-[#CBD5E1] border border-white/10">僅週末</button>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-dow="1" onclick="toggleBatchDow(this)" class="batch-dow-btn w-9 h-9 rounded-full text-xs font-bold bg-[#D4AF37]/20 text-[#E5C76B] border border-[#D4AF37]/50">一</button>
+                <button type="button" data-dow="2" onclick="toggleBatchDow(this)" class="batch-dow-btn w-9 h-9 rounded-full text-xs font-bold bg-[#D4AF37]/20 text-[#E5C76B] border border-[#D4AF37]/50">二</button>
+                <button type="button" data-dow="3" onclick="toggleBatchDow(this)" class="batch-dow-btn w-9 h-9 rounded-full text-xs font-bold bg-[#D4AF37]/20 text-[#E5C76B] border border-[#D4AF37]/50">三</button>
+                <button type="button" data-dow="4" onclick="toggleBatchDow(this)" class="batch-dow-btn w-9 h-9 rounded-full text-xs font-bold bg-[#D4AF37]/20 text-[#E5C76B] border border-[#D4AF37]/50">四</button>
+                <button type="button" data-dow="5" onclick="toggleBatchDow(this)" class="batch-dow-btn w-9 h-9 rounded-full text-xs font-bold bg-[#D4AF37]/20 text-[#E5C76B] border border-[#D4AF37]/50">五</button>
+                <button type="button" data-dow="6" onclick="toggleBatchDow(this)" class="batch-dow-btn w-9 h-9 rounded-full text-xs font-bold bg-[#D4AF37]/20 text-[#E5C76B] border border-[#D4AF37]/50">六</button>
+                <button type="button" data-dow="0" onclick="toggleBatchDow(this)" class="batch-dow-btn w-9 h-9 rounded-full text-xs font-bold bg-[#D4AF37]/20 text-[#E5C76B] border border-[#D4AF37]/50">日</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#9CA3AF] mb-1">任務標題 *</label>
+                <input id="batchTitle" required type="text" placeholder="例如：睡前電子書 10 分鐘" class="w-full px-3 py-2 rounded-xl text-xs dark-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#9CA3AF] mb-1">低電量版本（選填）</label>
+                <input id="batchMini" type="text" placeholder="例如：翻開看 1 頁就好" class="w-full px-3 py-2 rounded-xl text-xs dark-input" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div>
+                <label class="block text-xs font-semibold text-[#9CA3AF] mb-1">分類</label>
+                <select id="batchCategory" onchange="applyCatSelectBorder(this)" class="w-full px-2.5 py-2 rounded-xl text-xs dark-input">
+                  <option value="睡眠作息">睡眠作息</option>
+                  <option value="運動優化">運動優化</option>
+                  <option value="AI學習與創作">AI學習與創作</option>
+                  <option value="求職與財務">求職與財務</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#9CA3AF] mb-1">類型</label>
+                <select id="batchType" class="w-full px-2.5 py-2 rounded-xl text-xs dark-input">
+                  <option value="main">主要任務</option>
+                  <option value="small">小任務</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#9CA3AF] mb-1">提醒時間（選填）</label>
+                <button type="button" id="batchTimeBtn" onclick="openTimeWheelAnchor(this, batchTimeVal, t => { batchTimeVal = t; document.getElementById('batchTimeBtn').textContent = t || '不設定'; })" class="w-full px-2.5 py-2 rounded-xl text-xs text-left dark-input">不設定</button>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#9CA3AF] mb-1">經驗值</label>
+                <select id="batchXp" class="w-full px-2.5 py-2 rounded-xl text-xs dark-input">
+                  <option value="10">10 XP</option>
+                  <option value="20" selected>20 XP</option>
+                  <option value="30">30 XP</option>
+                  <option value="50">50 XP</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="submit" class="flex-1 min-w-[140px] py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#E5C76B] text-[#0D0F14] text-xs font-extrabold transition">一鍵批次生成</button>
+              <button type="button" onclick="undoLastBatchAdd()" class="px-4 py-2.5 rounded-xl bg-[#1C212C] hover:bg-[#252B3A] text-[#CBD5E1] border border-white/10 text-xs font-bold transition">撤銷上一批</button>
+              <button type="button" onclick="resetBatchAddForm()" class="px-4 py-2.5 rounded-xl btn-pale-cancel text-xs font-bold">清除</button>
+            </div>
+          </form>
+
+          <div id="batchEditForm" class="hidden space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#9CA3AF] mb-1">篩選關鍵字（必填，例如：HyRead、英文）</label>
+                <input id="batchEditKeyword" type="text" placeholder="輸入要修改的任務關鍵字..." class="w-full px-3 py-2 rounded-xl text-xs dark-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#9CA3AF] mb-1">目標月份</label>
+                <select id="batchEditMonth" class="w-full px-3 py-2 rounded-xl text-xs dark-input">
+                  <option value="ALL">全部月份</option>
+                  <option value="2026-12">2026 年 12 月</option>
+                  <option value="2027-01">2027 年 1 月</option>
+                  <option value="2027-02">2027 年 2 月</option>
+                  <option value="2027-03">2027 年 3 月</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#9CA3AF] mb-1">新任務標題（留空不改）</label>
+                <input id="batchEditNewTitle" type="text" placeholder="保留原標題請留空" class="w-full px-3 py-2 rounded-xl text-xs dark-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#9CA3AF] mb-1">新低電量版本（留空不改）</label>
+                <input id="batchEditNewMini" type="text" placeholder="保留原低電量文字請留空" class="w-full px-3 py-2 rounded-xl text-xs dark-input" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div>
+                <label class="block text-xs font-semibold text-[#9CA3AF] mb-1">新分類</label>
+                <select id="batchEditCategory" onchange="applyCatSelectBorder(this)" class="w-full px-2.5 py-2 rounded-xl text-xs dark-input">
+                  <option value="">不變更</option>
+                  <option value="睡眠作息">睡眠作息</option>
+                  <option value="運動優化">運動優化</option>
+                  <option value="AI學習與創作">AI學習與創作</option>
+                  <option value="求職與財務">求職與財務</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#9CA3AF] mb-1">新提醒時間</label>
+                <button type="button" id="batchEditTimeBtn" onclick="openTimeWheelAnchor(this, batchEditTimeVal === '__CLEAR__' ? '' : batchEditTimeVal, t => { batchEditTimeVal = t === '' ? '__CLEAR__' : t; document.getElementById('batchEditTimeBtn').textContent = t === '' ? '不提醒（將清除）' : t; })" class="w-full px-2.5 py-2 rounded-xl text-xs text-left dark-input">不變更</button>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#9CA3AF] mb-1">新經驗值</label>
+                <select id="batchEditXp" class="w-full px-2.5 py-2 rounded-xl text-xs dark-input">
+                  <option value="">不變更</option>
+                  <option value="10">10 XP</option>
+                  <option value="20">20 XP</option>
+                  <option value="30">30 XP</option>
+                  <option value="50">50 XP</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#9CA3AF] mb-1">新備註（留空不改）</label>
+                <input id="batchEditNewNote" type="text" placeholder="使用情境..." class="w-full px-2.5 py-2 rounded-xl text-xs dark-input" />
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="handleBatchEdit()" class="flex-1 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#E5C76B] text-[#0D0F14] text-xs font-extrabold transition">一鍵批次修改</button>
+              <button type="button" onclick="resetBatchEditForm()" class="px-4 py-2.5 rounded-xl btn-pale-cancel text-xs font-bold">清除</button>
+            </div>
+          </div>
+
+          <div id="batchDelForm" class="hidden space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#9CA3AF] mb-1">關鍵字比對（留空表示不限）</label>
+                <input id="batchDelKeyword" type="text" placeholder="例如：羽球、HyRead..." class="w-full px-3 py-2 rounded-xl text-xs dark-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#9CA3AF] mb-1">目標月份</label>
+                <select id="batchDelMonth" class="w-full px-3 py-2 rounded-xl text-xs dark-input">
+                  <option value="ALL">全部月份</option>
+                  <option value="2026-12">2026 年 12 月</option>
+                  <option value="2027-01">2027 年 1 月</option>
+                  <option value="2027-02">2027 年 2 月</option>
+                  <option value="2027-03">2027 年 3 月</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button type="button" onclick="handleBatchDeleteDirect('single')" class="py-2.5 px-3 rounded-xl bg-slate-500/12 hover:bg-slate-500/22 text-slate-200 border border-slate-400/45 text-xs font-bold text-left transition">僅刪除此筆（第 1 筆）</button>
+              <button type="button" onclick="handleBatchDeleteDirect('future')" class="py-2.5 px-3 rounded-xl bg-amber-500/12 hover:bg-amber-500/22 text-amber-200 border border-amber-400/45 text-xs font-bold text-left transition">刪除此筆與之後（今日起）</button>
+              <button type="button" onclick="handleBatchDeleteDirect('keepFirst')" class="py-2.5 px-3 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#E5C76B] border border-[#D4AF37]/45 text-xs font-extrabold text-left transition">★ 刪除全部重複（保留原始第一天）</button>
+              <button type="button" onclick="handleBatchDeleteDirect('all')" class="py-2.5 px-3 rounded-xl btn-rose-del text-xs font-bold text-left">全部刪除（含原始第一天）</button>
+            </div>
+            <div class="flex justify-end">
+              <button type="button" onclick="resetBatchDelForm()" class="px-4 py-2 rounded-xl btn-pale-cancel text-xs font-bold">清除條件</button>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- 批次新增 -->
-      <div id="panelBatchAdd" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
-        <input id="addTitle" type="text" placeholder="任務標題（必填）" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15" />
-        <input id="addStart" type="date" value="2027-01-01" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15" />
-        <input id="addEnd" type="date" value="2027-01-07" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15" />
-        <input id="addBatchId" type="text" placeholder="批次 ID（例如 AI_BL_V1）" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15" />
-        <select id="addCat" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15">
-          <option value="main">主線 (+25 XP)</option>
-          <option value="sub" selected>小任務 (+10 XP)</option>
-          <option value="joy">小確幸 (+5 XP)</option>
-        </select>
-        <input id="addTime" type="time" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15" />
-        <button onclick="runBatchAdd()" class="sm:col-span-2 py-2 rounded-lg bg-[#e5c76b] text-black font-semibold">一鍵批次新增</button>
+      <!-- Calendar Main Card -->
+      <div class="dark-card rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2">
+            <div class="inline-flex p-1 rounded-xl bg-[#0F131A] border border-white/10">
+              <button id="btnCalMonthMode" onclick="setCalViewMode('month')" class="px-3 py-1 rounded-lg text-xs font-bold transition">月檢視</button>
+              <button id="btnCalWeekMode" onclick="setCalViewMode('week7')" class="px-3 py-1 rounded-lg text-xs font-bold transition">滾動 7 天</button>
+            </div>
+            <button onclick="jumpCalToday()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#E5C76B] border border-[#D4AF37]/40 transition">今天</button>
+          </div>
+
+          <div id="calMonthNav" class="flex items-center gap-1.5">
+            <button onclick="shiftCalMonth(-1)" class="w-8 h-8 rounded-lg bg-[#1C212C] hover:bg-[#252B3A] text-[#CBD5E1] font-bold">‹</button>
+            <span id="calMonthTitle" class="text-sm font-extrabold text-[#F3F4F6] min-w-[96px] text-center"></span>
+            <button onclick="shiftCalMonth(1)" class="w-8 h-8 rounded-lg bg-[#1C212C] hover:bg-[#252B3A] text-[#CBD5E1] font-bold">›</button>
+          </div>
+
+          <div id="calWeekNav" class="hidden flex items-center gap-1.5">
+            <button onclick="shiftCalWeek(-1)" class="px-2.5 py-1.5 rounded-lg bg-[#1C212C] text-xs font-bold text-[#E5C76B]">‹ 前一天</button>
+            <span id="calWeekRange" class="text-xs font-bold text-[#F3F4F6] px-1"></span>
+            <button onclick="shiftCalWeek(1)" class="px-2.5 py-1.5 rounded-lg bg-[#1C212C] text-xs font-bold text-[#E5C76B]">後一天 ›</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/[0.06] text-[11px] text-[#9CA3AF]">
+          <span>點「＋」新增・拖曳膠囊精準插隊或跨日改期・點日期數字切換下方清單</span>
+          <div class="flex gap-1.5">
+            <button onclick="exportICS('week')" class="px-2.5 py-1 rounded-lg bg-[#D4AF37]/15 text-[#E5C76B] border border-[#D4AF37]/30 font-bold">匯出本週 .ics</button>
+            <button onclick="exportICS('month')" class="px-2.5 py-1 rounded-lg bg-[#1C212C] text-[#CBD5E1] border border-white/10 font-bold">匯出本月 .ics</button>
+          </div>
+        </div>
+
+        <div id="calMonthGridWrap" class="overflow-x-auto pb-1">
+          <div class="min-w-[640px]">
+            <div class="grid grid-cols-7 text-center text-[11px] font-bold text-[#9CA3AF] mb-2">
+              <div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div><div>日</div>
+            </div>
+            <div id="calMonthGrid" class="grid grid-cols-7 gap-1.5"></div>
+          </div>
+        </div>
+
+        <div id="calWeekGridWrap" class="hidden">
+          <div id="calWeekGrid" class="grid grid-cols-1 md:grid-cols-7 gap-2"></div>
+        </div>
+
+        <div class="pt-2 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#9CA3AF]">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#7C8CF8]"></span>睡眠作息</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#34D399]"></span>運動優化</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#C084FC]"></span>AI學習與創作</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#FBBF24]"></span>求職與財務</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#B8C2D1]"></span>小任務</span>
+            <span class="inline-flex items-center gap-1.5 text-[#DFC2A0]">✧ 小確幸</span>
+          </div>
+          <span class="text-[#E5C76B]">★ 金框代表全通關</span>
+        </div>
       </div>
 
-      <!-- 批次修改（已修復「清除提醒時間／不提醒」驗證漏洞） -->
-      <div id="panelBatchEdit" class="hidden space-y-3 text-sm">
-        <div class="grid sm:grid-cols-3 gap-3">
-          <input id="editKeyword" type="text" placeholder="篩選關鍵字（可留空）" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15" />
-          <input id="editBatchIdFilter" type="text" placeholder="篩選批次 ID（可留空）" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15" />
-          <input id="editNewTitle" type="text" placeholder="新標題（留空不改）" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15" />
+      <!-- Calendar Workbench Bottom -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div id="calDayChecklistWrap" class="lg:col-span-2 dark-card rounded-2xl p-4 space-y-3 transition">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-[#F3F4F6]">📋 <span id="calChecklistDateTitle"></span> 當日清單</h3>
+              <p class="text-[11px] text-[#9CA3AF]">自由拖曳調整順序（主要、小任務、小確幸混排）・右側小確幸也可直接拖進來</p>
+            </div>
+            <button onclick="switchTab('today')" class="px-3 py-1.5 rounded-xl bg-[#D4AF37]/15 text-[#E5C76B] border border-[#D4AF37]/35 text-[11px] font-bold">去今日專注 ▸</button>
+          </div>
+          <div id="calDayChecklist" class="space-y-2 min-h-[80px]"></div>
         </div>
-        <div class="grid sm:grid-cols-3 gap-3 items-center">
-          <select id="editNewCat" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15">
-            <option value="">分類：不變更</option>
-            <option value="main">主線</option>
-            <option value="sub">小任務</option>
-            <option value="joy">小確幸</option>
-          </select>
-          <input id="editNewTime" type="time" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15" />
-          <label class="flex items-center gap-2 px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-400/30 text-amber-200 cursor-pointer">
-            <input id="editClearReminder" type="checkbox" class="accent-[#e5c76b]" />
-            <span>清除提醒時間（設為不提醒）</span>
+
+        <div class="dark-card rounded-2xl p-4 space-y-3">
+          <div>
+            <h3 class="text-sm font-extrabold text-[#DFC2A0]">✧ 已兌換小確幸（待排程）</h3>
+            <p class="text-[11px] text-[#9CA3AF]">相同項目自動 ×N 合併・拖進左欄或上方月曆，每次拖出 1 份</p>
+          </div>
+          <div id="calJoyTray" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 集章與小確幸 ==================== -->
+    <section id="tab-rewards" class="tab-section hidden space-y-5">
+      <div class="dark-card rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-3.5">
+          <div>
+            <h2 class="text-base font-bold text-[#F3F4F6]">2027 典藏藏書印圖鑑（60 枚）</h2>
+            <p class="text-xs text-[#9CA3AF]">滿框線稿拍立得，每完成 1 筆主要任務解鎖 1 枚，點開領取今日男神連戲 GIF 咒語</p>
+          </div>
+          <span id="stampProgressPill" class="px-3 py-1 rounded-full bg-[#D4AF37]/15 text-[#E5C76B] border border-[#D4AF37]/35 text-xs font-bold tabular-nums">0 / 60</span>
+        </div>
+        <div id="stampGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5"></div>
+      </div>
+
+      <div class="dark-card rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-bold text-[#DFC2A0]">✧ 現實小確幸兌換區（32 項）</h2>
+            <p class="text-xs text-[#9CA3AF]">用累積的金幣犒賞自己，支援編輯名稱與 10 金幣刻度調整</p>
+          </div>
+          <button onclick="openShopEditModal()" class="px-3 py-1.5 rounded-xl bg-[#D4AF37] text-[#0D0F14] text-xs font-extrabold">＋ 新增</button>
+        </div>
+        <div id="shopGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <div class="dark-card rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-[#F3F4F6]">已兌換小確幸紀錄（待安排／已排入）</h2>
+            <p class="text-[11px] text-[#9CA3AF]">相同項目與狀態自動 ×N 合併；左側勾選框供批次排入同一天</p>
+          </div>
+          <button id="btnBatchScheduleJoys" onclick="openBatchScheduleJoys(this)" class="px-3 py-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-[#F3F4F6] border border-white/20 text-xs font-bold transition">
+            📅 批次排入同一天
+          </button>
+        </div>
+        <div id="redeemedJoysList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 盲盒設定 ==================== -->
+    <section id="tab-settings" class="tab-section hidden space-y-4">
+      <div class="dark-card rounded-2xl p-4 space-y-3.5 border border-[#D4AF37]/35">
+        <h2 class="text-base font-bold text-[#E5C76B]">專屬 Gemini 男神對話串設定（90 天一天一男神）</h2>
+        <p class="text-xs text-[#9CA3AF] leading-relaxed">
+          系統內建 90 位全英文角色名、18～30 歲多元肌肉男神。預設自動開啟空白新對話；當你想在同一天內延續同一位男神連戲時，只需把當天新開好的對話網址貼到下方按下「儲存網址並連戲」。
+        </p>
+        <label class="lb-switch-label text-xs font-bold text-[#F3F4F6] py-1">
+          <input type="checkbox" id="toggleOpenNewChat" onchange="toggleOpenNewChat()" class="lb-switch-input sr-only" />
+          <span class="lb-switch-track"><span class="lb-switch-thumb"></span></span>
+          <span>每次開啟全新 Gemini 對話（100% 防鎖臉推薦）</span>
+        </label>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="inputGeminiUrl" type="url" class="flex-1 px-3 py-2 rounded-xl text-xs dark-input" />
+          <button onclick="saveGeminiUrl()" class="px-4 py-2 rounded-xl bg-[#D4AF37] text-[#0D0F14] text-xs font-extrabold whitespace-nowrap">儲存網址並連戲</button>
+        </div>
+      </div>
+
+      <div class="dark-card rounded-2xl p-4 space-y-3">
+        <h2 class="text-sm font-bold text-[#F3F4F6]">資料備份與還原</h2>
+        <p class="text-xs text-[#9CA3AF]">所有進度與 32 項小確幸皆安全儲存在瀏覽器 localStorage（獨立空間 <code>solo_leveling_2027_v33</code>）。</p>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="exportJSON()" class="px-4 py-2 rounded-xl bg-[#D4AF37] text-[#0D0F14] text-xs font-extrabold">匯出 JSON 備份</button>
+          <label class="px-4 py-2 rounded-xl bg-[#1C212C] text-[#F3F4F6] border border-white/10 text-xs font-bold cursor-pointer">
+            匯入 JSON 還原
+            <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
           </label>
-        </div>
-        <button onclick="runBatchEdit()" class="w-full py-2 rounded-lg bg-[#e5c76b] text-black font-semibold">一鍵批次修改</button>
-      </div>
-
-      <!-- 批次刪除（4 顆直覺按鈕 + 批次 ID 篩選） -->
-      <div id="panelBatchDel" class="hidden space-y-3 text-sm">
-        <div class="grid sm:grid-cols-3 gap-3">
-          <input id="delKeyword" type="text" placeholder="關鍵字比對（可留空）" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15" />
-          <input id="delBatchId" type="text" placeholder="批次 ID 比對（可留空）" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15" />
-          <input id="delMonth" type="month" class="px-3 py-2 rounded-lg bg-black/40 border border-white/15" />
-        </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2">
-          <button onclick="runBatchDelete('single')" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-left">僅刪除此筆（第 1 筆）</button>
-          <button onclick="runBatchDelete('future')" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-left">刪除此筆與之後（今日起）</button>
-          <button onclick="runBatchDelete('keepFirst')" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-left">★ 刪除全部重複（保留第一天）</button>
-          <button onclick="runBatchDelete('all')" class="px-3 py-2 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/30 text-left">全部刪除（含原始第一天）</button>
+          <button onclick="resetShopToDefault()" class="px-4 py-2 rounded-xl btn-pale-cancel text-xs font-bold">恢復 32 項預設小確幸</button>
         </div>
       </div>
     </section>
   </main>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-    import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+  <!-- Bottom Navigation -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-[#0D0F14]/95 backdrop-blur-md border-t border-white/[0.08]">
+    <div class="max-w-5xl mx-auto grid grid-cols-4 h-16">
+      <button onclick="switchTab('today')" data-tab="today" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[#E5C76B] font-bold">
+        <span class="text-base">✓</span><span class="text-[11px]">今日任務</span>
+      </button>
+      <button onclick="switchTab('calendar')" data-tab="calendar" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[#9CA3AF] font-medium">
+        <span class="text-base">▦</span><span class="text-[11px]">行事曆總覽</span>
+      </button>
+      <button onclick="switchTab('rewards')" data-tab="rewards" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[#9CA3AF] font-medium">
+        <span class="text-base">❖</span><span class="text-[11px]">集章與小確幸</span>
+      </button>
+      <button onclick="switchTab('settings')" data-tab="settings" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[#9CA3AF] font-medium">
+        <span class="text-base">⚙</span><span class="text-[11px]">盲盒設定</span>
+      </button>
+    </div>
+  </nav>
 
-    const STORAGE_KEY = "solo_leveling_2027_v33";
-    const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyCvJLugipAA6QbgP6afsE1osrXfZkmOpdc",
-      authDomain: "solo-leveling-2027.firebaseapp.com",
-      databaseURL: "https://solo-leveling-2027-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "solo-leveling-2027",
-      storageBucket: "solo-leveling-2027.firebasestorage.app",
-      messagingSenderId: "44769005999",
-      appId: "1:44769005999:web:4e99f3a4328ce69f369f5a"
-    };
+  <!-- Floating Popovers -->
+  <div id="miniCalPopover" class="floating-picker hidden w-72 p-3.5 animate-pop"></div>
+  <div id="rangeCalPopover" class="floating-picker hidden w-72 p-3.5 animate-pop"></div>
+  <div id="reschedulePopover" class="floating-picker hidden w-72 p-3.5 animate-pop"></div>
+  <div id="timeWheelPopover" class="floating-picker hidden w-64 p-3.5 animate-pop"></div>
+  <div id="calTaskEditPopover" class="floating-popover hidden w-[340px] max-w-[92vw] p-4 animate-pop overflow-y-auto"></div>
+  <div id="calJoyEditPopover" class="floating-popover hidden w-[320px] max-w-[92vw] p-4 animate-pop overflow-y-auto"></div>
 
-    const app = initializeApp(FIREBASE_CONFIG);
-    const db = getDatabase(app);
-    const cloudDocRef = ref(db, "solo_leveling_2027/state_v33");
+  <!-- Modals -->
+  <div id="addTaskModal" class="fixed inset-0 z-[70] hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="dark-card rounded-3xl w-full max-w-md p-5 animate-pop max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="addTaskModalTitle" class="text-base font-bold text-[#F3F4F6]">新增主要任務</h3>
+        <button onclick="closeModal('addTaskModal')" class="w-8 h-8 rounded-full bg-[#1C212C] text-[#9CA3AF] font-bold">✕</button>
+      </div>
+      <form onsubmit="submitAddTask(event)" class="space-y-3">
+        <input type="hidden" id="addTaskType" value="main" />
+        <div>
+          <label class="block text-xs text-[#9CA3AF] mb-1">任務標題 *</label>
+          <input id="addTaskTitle" required type="text" placeholder="輸入任務名稱..." class="w-full px-3 py-2.5 rounded-xl text-sm dark-input" />
+        </div>
+        <div id="addTaskMiniWrap">
+          <label class="block text-xs text-[#9CA3AF] mb-1">低電量版本（選填）</label>
+          <input id="addTaskMini" type="text" placeholder="例如：做 5 分鐘就好" class="w-full px-3 py-2.5 rounded-xl text-sm dark-input" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-[#9CA3AF] mb-1">日期</label>
+            <button type="button" id="addTaskDateBtn" onclick="openMiniCalAnchor(this, addTaskDraft.date, d => { addTaskDraft.date = d; document.getElementById('addTaskDateBtn').textContent = fmtSlash(d); })" class="w-full px-3 py-2.5 rounded-xl text-sm text-left dark-input"></button>
+          </div>
+          <div>
+            <label class="block text-xs text-[#9CA3AF] mb-1">提醒時間（選填）</label>
+            <button type="button" id="addTaskTimeBtn" onclick="openTimeWheelAnchor(this, addTaskDraft.time, t => { addTaskDraft.time = t; document.getElementById('addTaskTimeBtn').textContent = t || '不設定'; })" class="w-full px-3 py-2.5 rounded-xl text-sm text-left dark-input">不設定</button>
+          </div>
+        </div>
+        <div class="rounded-xl bg-[#0F131A]/80 border border-white/[0.07] p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-semibold text-[#9CA3AF]">重複排程（可選）</label>
+            <select id="addTaskRecurMode" onchange="toggleAddTaskRecurUI()" class="px-2.5 py-1 rounded-lg text-xs dark-input">
+              <option value="none">不重複</option>
+              <option value="daily">每天</option>
+              <option value="weekdays">僅平日</option>
+              <option value="weekly">每週這天</option>
+              <option value="custom">自訂星期</option>
+            </select>
+          </div>
+          <div id="addTaskRecurExtra" class="hidden space-y-2 pt-1">
+            <div id="addTaskRecurDows" class="hidden flex flex-wrap gap-1.5">
+              <button type="button" data-rdow="1" onclick="toggleAddRecurDow(this)" class="add-rdow-btn w-7 h-7 rounded-full text-[11px] font-bold bg-[#1C212C] text-[#9CA3AF] border border-white/10">一</button>
+              <button type="button" data-rdow="2" onclick="toggleAddRecurDow(this)" class="add-rdow-btn w-7 h-7 rounded-full text-[11px] font-bold bg-[#1C212C] text-[#9CA3AF] border border-white/10">二</button>
+              <button type="button" data-rdow="3" onclick="toggleAddRecurDow(this)" class="add-rdow-btn w-7 h-7 rounded-full text-[11px] font-bold bg-[#1C212C] text-[#9CA3AF] border border-white/10">三</button>
+              <button type="button" data-rdow="4" onclick="toggleAddRecurDow(this)" class="add-rdow-btn w-7 h-7 rounded-full text-[11px] font-bold bg-[#1C212C] text-[#9CA3AF] border border-white/10">四</button>
+              <button type="button" data-rdow="5" onclick="toggleAddRecurDow(this)" class="add-rdow-btn w-7 h-7 rounded-full text-[11px] font-bold bg-[#1C212C] text-[#9CA3AF] border border-white/10">五</button>
+              <button type="button" data-rdow="6" onclick="toggleAddRecurDow(this)" class="add-rdow-btn w-7 h-7 rounded-full text-[11px] font-bold bg-[#1C212C] text-[#9CA3AF] border border-white/10">六</button>
+              <button type="button" data-rdow="0" onclick="toggleAddRecurDow(this)" class="add-rdow-btn w-7 h-7 rounded-full text-[11px] font-bold bg-[#1C212C] text-[#9CA3AF] border border-white/10">日</button>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-[#9CA3AF]">
+              <span>重複至</span>
+              <button type="button" id="addTaskRecurEndBtn" onclick="openMiniCalAnchor(this, addTaskDraft.recurEnd, d => { addTaskDraft.recurEnd = d; document.getElementById('addTaskRecurEndBtn').textContent = fmtSlash(d); })" class="px-2.5 py-1 rounded-lg text-xs dark-input">2027/01/31</button>
+            </div>
+          </div>
+        </div>
+        <div id="addTaskCatXpWrap" class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-[#9CA3AF] mb-1">分類</label>
+            <select id="addTaskCat" onchange="applyCatSelectBorder(this)" class="w-full px-3 py-2.5 rounded-xl text-sm dark-input">
+              <option value="睡眠作息">睡眠作息</option>
+              <option value="運動優化">運動優化</option>
+              <option value="AI學習與創作">AI學習與創作</option>
+              <option value="求職與財務">求職與財務</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-[#9CA3AF] mb-1">經驗值</label>
+            <select id="addTaskXp" class="w-full px-3 py-2.5 rounded-xl text-sm dark-input">
+              <option value="10">10 XP</option>
+              <option value="20" selected>20 XP</option>
+              <option value="30">30 XP</option>
+              <option value="50">50 XP</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-[#9CA3AF] mb-1">備註（選填）</label>
+          <textarea id="addTaskNote" rows="2" class="w-full px-3 py-2 rounded-xl text-xs dark-input"></textarea>
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="closeModal('addTaskModal')" class="flex-1 py-2.5 rounded-xl btn-pale-cancel text-sm font-bold">取消</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#D4AF37] text-[#0D0F14] text-sm font-extrabold">新增任務</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-    const uid = () => "t_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
-    const fmtToday = () => {
+  <div id="recurDeleteModal" class="fixed inset-0 z-[70] hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="dark-card rounded-3xl w-full max-w-sm p-5 animate-pop space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-[#F3F4F6]">刪除重複系列任務</h3>
+        <button onclick="closeModal('recurDeleteModal')" class="w-8 h-8 rounded-full bg-[#1C212C] text-[#9CA3AF] font-bold">✕</button>
+      </div>
+      <p class="text-xs text-[#9CA3AF] leading-relaxed">此任務屬於重複排程，請選擇要刪除的範圍：</p>
+      <div class="space-y-2">
+        <button onclick="executeRecurDelete('single')" class="w-full py-2.5 px-3 rounded-xl bg-slate-500/12 hover:bg-slate-500/22 text-slate-200 border border-slate-400/45 text-xs font-bold text-left transition">僅刪除此筆</button>
+        <button onclick="executeRecurDelete('future')" class="w-full py-2.5 px-3 rounded-xl bg-amber-500/12 hover:bg-amber-500/22 text-amber-200 border border-amber-400/45 text-xs font-bold text-left transition">刪除此筆與之後</button>
+        <button onclick="executeRecurDelete('keepFirst')" class="w-full py-2.5 px-3 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#E5C76B] border border-[#D4AF37]/45 text-xs font-extrabold text-left transition">★ 刪除全部重複（保留原始第一天）</button>
+        <button onclick="executeRecurDelete('all')" class="w-full py-2.5 px-3 rounded-xl btn-rose-del text-xs font-bold text-left">全部刪除（含原始第一天）</button>
+      </div>
+      <button onclick="closeModal('recurDeleteModal')" class="w-full py-2 rounded-xl btn-pale-cancel text-xs font-bold">取消</button>
+    </div>
+  </div>
+
+  <div id="smallRewardModal" class="fixed inset-0 z-[70] hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="dark-card rounded-3xl w-full max-w-md p-5 animate-pop text-center border border-[#D4AF37]/40 max-h-[92vh] overflow-y-auto space-y-3.5">
+      <div class="flex items-center justify-between">
+        <span id="srBadge" class="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-[#D4AF37]/15 text-[#E5C76B] border border-[#D4AF37]/35">萌寵稱讚盲盒</span>
+        <button onclick="closeSmallRewardModal()" class="w-8 h-8 rounded-full bg-[#1C212C] text-[#9CA3AF] font-bold">✕</button>
+      </div>
+      <h3 id="srTitle" class="text-lg font-extrabold text-[#F3F4F6]"></h3>
+      <div id="srBody" class="space-y-3"></div>
+      <p id="srQuote" class="text-sm font-semibold text-[#E5C76B] leading-relaxed px-2"></p>
+      <div id="srActionWrap" class="space-y-2.5"></div>
+      <div id="srPills" class="flex items-center justify-center gap-2.5"></div>
+      <button onclick="closeSmallRewardModal()" class="w-full py-3 rounded-2xl btn-reward-close text-sm font-extrabold">收下獎勵，繼續升級</button>
+    </div>
+  </div>
+
+  <div id="ssrModal" class="fixed inset-0 z-[70] hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div id="ssrCardBox" class="rounded-3xl w-full max-w-md p-5 animate-pop text-center border border-[#D4AF37]/60 bg-gradient-to-b from-[#1E1A13] to-[#12151C] max-h-[92vh] overflow-y-auto space-y-3.5">
+      <div class="flex items-center justify-between">
+        <span class="inline-block px-3.5 py-1 rounded-full text-[11px] font-extrabold bg-gradient-to-r from-[#E5C76B] to-[#D4AF37] text-[#0D0F14]">今日主要全通關・SSR 大獎</span>
+        <button onclick="closeModal('ssrModal')" class="w-8 h-8 rounded-full bg-[#1C212C] text-[#9CA3AF] font-bold">✕</button>
+      </div>
+      <h3 id="ssrTitle" class="text-xl font-black text-[#F3F4F6]"></h3>
+      <p id="ssrMeta" class="text-xs text-[#9CA3AF] leading-relaxed"></p>
+      <p id="ssrQuote" class="text-sm font-bold text-[#E5C76B] leading-relaxed px-2"></p>
+      <p id="ssrActionText" class="text-xs text-[#CBD5E1] leading-relaxed px-2"></p>
+      <button onclick="copyAndOpenGemini(currentSsrPrompt, '已複製今日男神互動寵溺 GIF 咒語！')" class="w-full py-3 px-4 rounded-2xl bg-[#D4AF37] hover:bg-[#E5C76B] text-[#0D0F14] text-xs font-extrabold transition">
+        🎞️ 複製互動寵溺 GIF 咒語 ＋ 開啟對話串
+      </button>
+      <div id="ssrPills" class="flex items-center justify-center gap-2.5"></div>
+      <button onclick="closeModal('ssrModal')" class="w-full py-3 rounded-2xl btn-reward-close text-sm font-extrabold">收下寵溺，安心休息</button>
+    </div>
+  </div>
+
+  <div id="stampModal" class="fixed inset-0 z-[70] hidden bg-black/82 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="dark-card rounded-3xl w-full max-w-sm p-5 animate-pop text-center border border-[#D4AF37]/40 space-y-3.5">
+      <div class="flex items-center justify-between">
+        <span id="smSerial" class="text-xs font-bold text-[#9CA3AF]">NO.01</span>
+        <button onclick="closeModal('stampModal')" class="w-8 h-8 rounded-full bg-[#1C212C] text-[#9CA3AF] font-bold">✕</button>
+      </div>
+      <div class="mx-auto w-52 p-2.5 rounded-2xl bg-[#1A1F2B] border border-white/10">
+        <div id="smSvg" class="polaroid-frame w-full"></div>
+      </div>
+      <div>
+        <h3 id="smTitle" class="text-lg font-extrabold text-[#F3F4F6]"></h3>
+        <p id="smSub" class="text-xs text-[#9CA3AF] mt-0.5"></p>
+      </div>
+      <p id="smQuote" class="text-xs font-semibold text-[#E5C76B] bg-[#0F131A] border border-white/[0.06] rounded-xl p-3"></p>
+      <button id="smGifBtn" onclick="copyAndOpenGemini(currentStampPrompt, '已複製藏書印男神 GIF 咒語！')" class="w-full py-3 rounded-xl bg-[#D4AF37] hover:bg-[#E5C76B] text-[#0D0F14] text-xs font-extrabold transition">
+        🎞️ 複製此章情境 GIF 咒語 ＋ 開啟對話串
+      </button>
+      <button onclick="closeModal('stampModal')" class="w-full py-2.5 rounded-xl btn-reward-close text-xs font-extrabold">收進集章冊</button>
+    </div>
+  </div>
+
+  <div id="shopEditModal" class="fixed inset-0 z-[70] hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="dark-card rounded-3xl w-full max-w-sm p-5 animate-pop space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="shopModalTitle" class="text-base font-bold text-[#DFC2A0]">編輯小確幸</h3>
+        <button onclick="closeModal('shopEditModal')" class="w-8 h-8 rounded-full bg-[#1C212C] text-[#9CA3AF] font-bold">✕</button>
+      </div>
+      <form onsubmit="saveShopItem(event)" class="space-y-3">
+        <input type="hidden" id="shopEditId" />
+        <div>
+          <label class="block text-xs text-[#9CA3AF] mb-1">小確幸名稱 *</label>
+          <input id="shopEditName" required type="text" class="w-full px-3 py-2.5 rounded-xl text-sm dark-input" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#9CA3AF] mb-1">所需金幣（10 金幣刻度）</label>
+          <input id="shopEditCost" required type="number" step="10" min="10" max="2000" value="40" class="w-full px-3 py-2.5 rounded-xl text-sm dark-input" />
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="closeModal('shopEditModal')" class="flex-1 py-2.5 rounded-xl btn-pale-cancel text-xs font-bold">取消</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#D4AF37] text-[#0D0F14] text-xs font-extrabold">儲存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 0. CORE HELPERS (Declared first to prevent TDZ ReferenceError)
+    // =========================================================================
+    function uid() {
+      return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+    }
+    function fmtSlash(d) { return d ? d.replace(/-/g, '/') : ''; }
+    const WEEKDAYS_ZH = ['日', '一', '二', '三', '四', '五', '六'];
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+    function escapeAttr(s) { return escapeHtml(s); }
+
+    function formatDateLabel(dStr) {
+      const [y, m, d] = dStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return `${y}/${String(m).padStart(2, '0')}/${String(d).padStart(2, '0')} (${WEEKDAYS_ZH[dt.getDay()]})`;
+    }
+    function shiftDateStr(dStr, delta) {
+      const [y, m, d] = dStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + delta);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+    function diffDaysInclusive(s, e) {
+      return Math.max(1, Math.round((new Date(e + 'T00:00:00') - new Date(s + 'T00:00:00')) / 86400000) + 1);
+    }
+    function monFirstOffset(year, month1Based) { return (new Date(year, month1Based - 1, 1).getDay() + 6) % 7; }
+    function getLocalTodayStr() {
       const n = new Date();
-      return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
-    };
-    const TODAY_STR = fmtToday();
+      return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+    }
 
-    function createDefaultTasks() {
+    // =========================================================================
+    // 1. CONSTANTS & DATA POOLS
+    // =========================================================================
+    const STORAGE_KEY = 'solo_leveling_2027_v33';
+    const DEFAULT_GEMINI_URL = 'https://gemini.google.com/app/f7fb43ccd214d07a?hl=zh-TW';
+    const NEW_CHAT_URL = 'https://gemini.google.com/app';
+    const TODAY_FIXED = getLocalTodayStr();
+
+    const CAT_META = {
+      '睡眠作息': { color: '#7C8CF8', cardClass: 'cat-card-sleep', pill: 'bg-[#7C8CF8]/20 text-[#A5B4FC] border-[#7C8CF8]/40', calBg: 'bg-[#7C8CF8]/20 text-[#C7D2FE] border-[#7C8CF8]/35', softBorder: 'border-[#7C8CF8]/45 bg-[#7C8CF8]/[0.06]' },
+      '運動優化': { color: '#34D399', cardClass: 'cat-card-sport', pill: 'bg-[#34D399]/20 text-[#6EE7B7] border-[#34D399]/40', calBg: 'bg-[#34D399]/20 text-[#A7F3D0] border-[#34D399]/35', softBorder: 'border-[#34D399]/45 bg-[#34D399]/[0.06]' },
+      'AI學習與創作': { color: '#C084FC', cardClass: 'cat-card-ai', pill: 'bg-[#C084FC]/20 text-[#D8B4FE] border-[#C084FC]/40', calBg: 'bg-[#C084FC]/20 text-[#E9D5FF] border-[#C084FC]/35', softBorder: 'border-[#C084FC]/45 bg-[#C084FC]/[0.06]' },
+      '求職與財務': { color: '#FBBF24', cardClass: 'cat-card-career', pill: 'bg-[#FBBF24]/20 text-[#FDE68A] border-[#FBBF24]/40', calBg: 'bg-[#FBBF24]/20 text-[#FEF08A] border-[#FBBF24]/35', softBorder: 'border-[#FBBF24]/45 bg-[#FBBF24]/[0.06]' }
+    };
+
+    const MALE_NAMES = [
+      'Dante','Kieran','Soren','Lucian','Damian','Rafael','Nikolai','Caspian','Julian','Adrian',
+      'Valerian','Gideon','Sebastian','Lorenzo','Matteo','Liam','Ethan','Noah','Axel','Felix',
+      'Roman','Xavier','Tristan','Dominic','Enzo','Hugo','Leon','Marco','Theo','Victor',
+      'Gabriel','Elias','Lucas','Silas','Jasper','Milo','Ezra','Kai','Riku','Ren',
+      'Haruto','Sora','Minho','Jiwon','Taeyang','Hyunjin','Kael','Zane','Aiden','Logan',
+      'Caleb','Levi','Asher','Cole','Dylan','Hunter','Jace','Luca','Nico','Otto',
+      'Pierce','Quinn','Reid','Ryder','Sean','Tate','Vance','Wade','Yuki','Zeke',
+      'Bastian','Cedric','Dorian','Evander','Fabian','Garrick','Henrik','Ivan','Jonas','Killian',
+      'Landon','Magnus','Nolan','Orion','Pascal','Ronan','Stefan','Toby','Uriel','Vincent'
+    ];
+    const MALE_NATIONS = ['義大利','瑞典','法國','德國','英國','西班牙','挪威','巴西','阿根廷','波蘭','捷克','美國','黎巴嫩','日本','韓國','台灣','希臘','荷蘭','加拿大','俄國','哥倫比亞','澳洲','愛爾蘭','丹麥','瑞士','奧地利','葡萄牙','墨西哥','匈牙利','芬蘭'];
+    const MALE_ARCHETYPES = ['冷冽禁慾系','侵略荷爾蒙系','慵懶優雅系','溫柔沉穩系','陽光健氣系','危險迷人系','熱情張力系','清冷孤傲系','硬派寵溺系','紳士反差系'];
+    const MALE_ROLES = ['建築事務所合夥人','拳擊館館長','獨立調香師','大提琴首席','自由潛水教練','私人藝術策展人','舞團藝術總監','極光攝影師','衝浪品牌創辦人','紅酒莊園繼承人','量化交易總監','古典文物修復師','重機改裝職人','精品珠寶設計師','深夜咖啡烘豆師','時尚雜誌總編輯','獨立電影導演','帆船俱樂部船長','極簡家具設計師','滑雪救援隊長','現代舞編舞家','爵士酒吧老闆','F1 賽車手','財閥繼承人','特戰貼身保鑣','頂尖外科醫師','高級訂製西裝師','地下拳擊冠軍','交響樂指揮','馬術俱樂部教練'];
+    const MALE_BODIES = ['寬肩厚胸、精實分明的胸腹肌肉線條','倒三角壯碩體態、飽滿肩背與俐落手臂線條','精肉人運動員身材、清晰人魚線與爆發力體態','高挑挺拔寬肩、有訓練痕跡的精實身材'];
+    const MALE_FEATURES = ['深邃高眉骨、俐落直鼻、銳利下顎線、微亂短髮','濃密英挺眉、高挺鼻樑、乾淨緊緻輪廓、自然微捲黑棕髮','微挑深邃眼尾、清晰顴骨、蓬鬆中長碎髮','冰藍或淺褐清澈眼眸、立體眉骨、濕潤感俐落碎髮'];
+    const MALE_OUTFITS = ['微敞兩顆扣的黑色絲質襯衫搭剪裁西褲','貼身炭黑針織背心外披皮革夾克','深酒紅羊絨高領毛衣搭銀質細鍊','深藍絲絨西裝外套內搭微透黑圓領衫','半解鈕扣的亞麻白襯衫搭深色長褲','深炭黑襯衫捲起袖口露出俐落前臂'];
+
+    const MALE_POOL = MALE_NAMES.map((name, i) => ({
+      id: `m${String(i + 1).padStart(2, '0')}`,
+      name,
+      nation: MALE_NATIONS[i % MALE_NATIONS.length],
+      type: MALE_ARCHETYPES[i % MALE_ARCHETYPES.length],
+      role: MALE_ROLES[i % MALE_ROLES.length],
+      age: 18 + ((i * 7) % 13),
+      body: MALE_BODIES[i % MALE_BODIES.length],
+      features: MALE_FEATURES[i % MALE_FEATURES.length],
+      outfit: MALE_OUTFITS[i % MALE_OUTFITS.length]
+    }));
+
+    const SSR_ACTIONS = ['伸手輕輕揉亂你的頭髮，眼神滿是藏不住的溫柔','壞笑著輕輕拉過你的手腕，把你帶進溫暖懷裡','微微俯身靠近，指尖溫柔拂過你的臉頰低聲誇獎你','單手輕攬你的肩膀，靠在耳邊笑著說今晚全聽你的','將溫熱的馬克杯遞到你手裡，眼神寵溺地凝視著你'];
+    const MALE_QUOTES = ['「今天的你也是閃閃發光，我超以你為榮的。」','「辛苦了，接下來換我來照顧你吧。」','「你認真升級的樣子，真的讓人移不開視線。」','「別急，慢慢來，我會一直在這裡等你。」','「這份專注度給滿分，今晚的溫柔全額留給你。」'];
+    const PET_QUOTES = ['「每一筆小小的完成，都在幫 2027 的你鋪路！」','「沒有拖延、直接動手，光是這點就贏過超多人了！」','「這份專注度給滿分！你把時間用得超級漂亮。」','「搖尾巴幫你拍拍手，今天也穩穩往前了一步！」'];
+
+    const PET_SOURCES = [
+      { title: '捕捉到一隻短腿柯基搖尾巴誇你', fetchUrl: async () => { const r = await fetch('https://dog.ceo/api/breed/corgi/images/random'); const d = await r.json(); return d.message; } },
+      { title: '捕捉到一隻陽光黃金獵犬給你滿分', fetchUrl: async () => { const r = await fetch('https://dog.ceo/api/breed/retriever/golden/images/random'); const d = await r.json(); return d.message; } },
+      { title: '小狐狸探出頭來幫你加油打氣', fetchUrl: async () => { const r = await fetch('https://randomfox.ca/floof/'); const d = await r.json(); return d.image; } },
+      { title: '療癒柴犬歪頭稱讚你好棒', fetchUrl: async () => { const r = await fetch('https://dog.ceo/api/breed/shiba/images/random'); const d = await r.json(); return d.message; } },
+      { title: '蓬鬆薩摩耶對你露出治癒微笑', fetchUrl: async () => { const r = await fetch('https://dog.ceo/api/breed/samoyed/images/random'); const d = await r.json(); return d.message; } },
+      { title: '療癒貓咪蹭蹭你說辛苦了', fetchUrl: async () => `https://cataas.com/cat?width=600&t=${Date.now()}_${Math.random()}` }
+    ];
+
+    const STAMP_NAMES = [
+      '香檳金鋼筆','星辰懷錶','銀質領帶夾','黑膠唱片','大提琴琴弓','深夜咖啡杯','極光指南針','復古火漆印','羽毛書籤','水晶沙漏',
+      '典藏精裝書','月相銀戒','古銅鑰匙','溫熱茶盞','雪松香氛蠟','留聲機喇叭','紳士袖扣','星圖望遠鏡','皮革筆記本','銀質開信刀',
+      '手沖咖啡壺','古典小提琴','暗夜貓頭鷹','琥珀威士忌','復古底片機','金線地球儀','雙魚星座盤','山茶花胸針','爵士薩克斯','紅酒醒酒器',
+      '銀杏葉標本','手繪明信片','古董打字機','星軌日晷','暖光檯燈','絲絨蝴蝶結','航海六分儀','青瓷花瓶','黑曜石墜飾','手寫情書封',
+      '古典壁爐火','銀質書角夾','藍調電吉他','法式可頌盤','月光貝殼','古銅羅盤','精釀啤酒杯','松果小擺飾','金邊眼鏡框','復古車票根',
+      '手錶齒輪','星雲玻璃球','黑森林蛋糕','北歐麋鹿角','古典西洋棋','玫瑰金胸針','雪花結晶印','夢想登機證','皇冠徽章','2027 榮耀桂冠'
+    ];
+
+    const DEFAULT_SHOP = [
+      { id: 's01', name: '泡一杯溫熱無糖茶慢慢放空', cost: 40 }, { id: 's02', name: '去床上合法躺平發呆 20 分鐘', cost: 40 },
+      { id: 's03', name: '安心滑手機 20 分鐘不內疚', cost: 40 }, { id: 's04', name: '出門曬太陽散步 15 分鐘', cost: 50 },
+      { id: 's05', name: '買一杯喜歡的無糖鮮奶茶', cost: 60 }, { id: 's06', name: '敷一片保濕面膜配輕音樂', cost: 60 },
+      { id: 's07', name: '點一顆喜歡的香氛蠟燭放空', cost: 60 }, { id: 's08', name: '看一集喜歡的影集或綜藝', cost: 70 },
+      { id: 's09', name: '買一份喜歡的小甜點犒賞自己', cost: 80 }, { id: 's10', name: '泡個熱水澡或熱敷肩頸 20 分鐘', cost: 80 },
+      { id: 's11', name: '去咖啡廳坐著看喜歡的閒書', cost: 90 }, { id: 's12', name: '買一束鮮花擺在書桌旁', cost: 100 },
+      { id: 's13', name: '叫一份想吃很久的外送美食', cost: 120 }, { id: 's14', name: '挑一部電影關燈享受居家劇院', cost: 120 },
+      { id: 's15', name: '買一本收藏已久的電子書或實體書', cost: 130 }, { id: 's16', name: '去書店無目的閒逛一小時', cost: 100 },
+      { id: 's17', name: '周末睡到自然醒不設鬧鐘', cost: 140 }, { id: 's18', name: '買一件質感家居服或小配件', cost: 180 },
+      { id: 's19', name: '預約一次肩頸或全身放鬆按摩', cost: 220 }, { id: 's20', name: '去吃一頓質感早午餐', cost: 160 },
+      { id: 's21', name: '買一罐新的護手霜或香氛噴霧', cost: 150 }, { id: 's22', name: '去河濱或公園騎車吹風放空', cost: 80 },
+      { id: 's23', name: '半天完全不碰工作自由放風', cost: 260 }, { id: 's24', name: '去吃一頓口袋名單裡的餐廳', cost: 240 },
+      { id: 's25', name: '逛一次展覽或美術館', cost: 160 }, { id: 's26', name: '買一組好看的文具或桌面小物', cost: 140 },
+      { id: 's27', name: '去電影院看一場大銀幕電影', cost: 180 }, { id: 's28', name: '買一包精品濾掛咖啡慢慢品嚐', cost: 120 },
+      { id: 's29', name: '安排一趟半日近郊小旅行', cost: 300 }, { id: 's30', name: '買一件心儀已久的衣服或鞋子', cost: 360 },
+      { id: 's31', name: '一整天合法休整日（免排主要）', cost: 420 }, { id: 's32', name: '解鎖一項年度夢想清單大犒賞', cost: 500 }
+    ];
+
+    // =========================================================================
+    // 2. 2027 Q1 DEFAULT TASKS
+    // =========================================================================
+    function generateDefault2027Tasks() {
       const list = [];
-      const start = new Date("2027-01-01T00:00:00");
-      for (let i = 0; i < 14; i++) {
-        const d = new Date(start);
-        d.setDate(start.getDate() + i);
-        const ds = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      const addRange = (start, end, dows, tpl) => {
+        const sid = 'seed_' + tpl.category + '_' + Math.random().toString(36).slice(2, 6);
+        let cur = start, guard = 0;
+        while (cur <= end && guard < 120) {
+          const dow = new Date(cur + 'T00:00:00').getDay();
+          if (!dows || dows.includes(dow)) {
+            list.push({
+              id: uid(), seriesId: sid, date: cur,
+              title: tpl.title, miniText: tpl.miniText || '',
+              category: tpl.category, type: tpl.type || 'main',
+              time: tpl.time || '', xp: tpl.xp || 20,
+              done: false, lowBattery: false,
+              note: tpl.note || '', order: tpl.order ?? 10
+            });
+          }
+          cur = shiftDateStr(cur, 1);
+          guard++;
+        }
+      };
+
+      addRange('2027-01-01', '2027-03-31', null, {
+        title: '23:00 準備降落，手機放書桌（理想睡滿 7～8 小時）',
+        miniText: '開飛航、手機螢幕向下蓋住',
+        category: '睡眠作息', type: 'main', time: '23:00', xp: 20, order: 5,
+        note: '使用情境：手機放別處，守住「不讓手機上床」的底線。'
+      });
+      addRange('2027-01-01', '2027-03-31', null, {
+        title: '睡前看 HyRead 10 頁書',
+        miniText: '看 3 頁就好',
+        category: '睡眠作息', type: 'small', time: '23:05', xp: 10, order: 6,
+        note: '使用情境：躺上床只拿 HyRead Gaze，不用手機避免滑起來。（低電量：看 3 頁就好）'
+      });
+
+      addRange('2027-01-01', '2027-03-31', null, {
+        title: '起床後閉眼冥想 1 分鐘＋簡單伸展',
+        miniText: '坐床邊深呼吸 3 次＋伸個大懶腰',
+        category: '運動優化', type: 'small', time: '07:30', xp: 10, order: 0,
+        note: '使用情境：醒來先不拿手機，直接在床上順勢完成。'
+      });
+      addRange('2027-01-01', '2027-03-31', [3, 5, 6, 0], {
+        title: '全身滾輪按摩舒緩肌肉',
+        miniText: '靠牆按摩球輕壓緊繃處 2 分鐘',
+        category: '運動優化', type: 'main', time: '20:00', xp: 20, order: 3,
+        note: '使用情境：搭配看 YT 上的 AI BL 短劇時順便靠牆，轉移痠痛注意力。'
+      });
+
+      addRange('2027-01-01', '2027-03-31', null, {
+        title: '英文 15 分：News in Levels 1 篇＋跟讀／AI 聊 5 分',
+        miniText: '只聽 1 篇 Level 1 音檔（或看 1 則 AIBL 英文短文）',
+        category: 'AI學習與創作', type: 'small', time: '08:00', xp: 10, order: 1,
+        note: '使用情境：接在早起冥想伸展之後，邊吃早餐或剛坐上書桌順手完成。'
+      });
+
+      addRange('2027-01-04', '2027-01-08', null, {
+        title: '履歷大更新：把 9 年經驗翻譯成目標職缺關鍵字＋對接工研院課程',
+        miniText: '今天只打開履歷，請 AI 幫你改寫 1 段經歷文字',
+        category: '求職與財務', type: 'main', time: '14:00', xp: 30, order: 2,
+        note: '使用情境：不要一天想寫完一整份，每天花 20～30 分鐘磨一小塊就好。'
+      });
+      addRange('2027-01-01', '2027-03-31', [1, 4], {
+        title: '求職雷達：用 AI 協助篩選 2～3 筆符合條件的職缺',
+        miniText: '收藏 1 間順眼的公司即可',
+        category: '求職與財務', type: 'main', time: '21:00', xp: 20, order: 4,
+        note: '通勤 40 分內／無陌生開發，可接在重訓洗完澡後看一眼。'
+      });
+      addRange('2027-01-01', '2027-03-31', [0], {
+        title: '財務安全線盤點：確認本週花費是否在 6 月安全期預算內',
+        miniText: '只看一眼網銀餘額',
+        category: '求職與財務', type: 'main', time: '21:30', xp: 20, order: 4,
+        note: '週日睡前順便做，讓大腦有底氣、不亂焦慮。'
+      });
+
+      [
+        ['2027-01-01', '寫下 1 句 2027 最期待的狀態'],
+        ['2027-01-02', '隨手存 3 張喜歡的男主氣質參考圖'],
+        ['2027-01-03', '看 1 支 AI 短片，隨手記 1 句靈感']
+      ].forEach(([d, title]) => {
+        list.push({ id: uid(), seriesId: 'seed_warmup', date: d, title, miniText: '', category: 'AI學習與創作', type: 'small', time: '15:00', xp: 10, done: false, lowBattery: false, note: '暖身期輕鬆進入狀況，不給自己太大壓力。', order: 2 });
+      });
+
+      ['2027-01-11', '2027-01-12', '2027-01-18', '2027-01-19'].forEach(d => {
         list.push({
-          id: uid(),
-          date: ds,
-          title: i < 3 ? "暖身期：整理 2027 清單與環境" : "英文 15 分：News in Levels 1 篇＋跟讀／AI 聊 5 分",
-          category: i < 3 ? "joy" : "sub",
-          time: i < 3 ? "" : "08:00",
-          batchId: "INIT_2027",
-          done: false
+          id: uid(), seriesId: 'seed_itri', date: d,
+          title: '工研院：消費行為洞察與預測實戰班（09:00 開始）',
+          miniText: '有去上課並隨手記 1 個可用在 BL 周邊的靈感',
+          category: 'AI學習與創作', type: 'main', time: '09:00', xp: 30,
+          done: false, lowBattery: false, note: '上課日 AI BL 專案自動跳過，休息時間隨手記靈感。', order: 2
         });
-      }
+      });
+
+      const aiDaily = [
+        ['2027-01-04', '寫 1 句話故事梗概＋選 1 個喜歡的視覺風格'],
+        ['2027-01-05', '設定男主 A 性格與外觀關鍵字（3～5 個詞）'],
+        ['2027-01-06', '設定男主 B 性格與外觀關鍵字（3～5 個詞）'],
+        ['2027-01-07', '整理 5～10 張光影／服裝參考圖'],
+        ['2027-01-08', '寫開場 1～3 鏡劇本草稿（建立情境）'],
+        ['2027-01-09', '寫中段 4～6 鏡劇本草稿（互動／心動點）'],
+        ['2027-01-10', '寫收尾 7～10 鏡劇本草稿＋刪掉太難生成的動作'],
+        ['2027-01-13', '整理工研院 3 個重點筆記'],
+        ['2027-01-14', '套用課程：幫 AI BL 寫下「目標受眾是誰」'],
+        ['2027-01-15', '微調劇本 1 處，讓它更貼近受眾胃口'],
+        ['2027-01-16', '分鏡表填好第 1～4 鏡（景別／運鏡）'],
+        ['2027-01-17', '分鏡表填好第 5～8 鏡（景別／運鏡）'],
+        ['2027-01-20', '分鏡表補完第 9～12 鏡'],
+        ['2027-01-21', '確認 AI 生圖／生影工具帳號與免費額度'],
+        ['2027-01-22', '測試生出男主 A 臉部參考圖 1～2 張'],
+        ['2027-01-23', '測試生出男主 B 臉部參考圖 1～2 張'],
+        ['2027-01-24', '整理提示詞模板，備份 1 月文字資料'],
+        ['2027-01-25', '固定男主 A 正面＋側面定妝圖'],
+        ['2027-01-26', '固定男主 A 表情／服裝細節'],
+        ['2027-01-27', '固定男主 B 正面＋側面定妝圖'],
+        ['2027-01-28', '固定男主 B 表情／服裝細節'],
+        ['2027-01-29', '生成主要場景 1～2 張空景底圖'],
+        ['2027-01-30', '檢查兩位角色放一起的色調與畫風一致性'],
+        ['2027-01-31', '建立資料夾分類存檔，迎接 2 月生成期'],
+        ['2027-02-01', '生成第 1 鏡靜態關鍵幀'], ['2027-02-02', '生成第 2 鏡靜態關鍵幀'],
+        ['2027-02-03', '生成第 3 鏡靜態關鍵幀'], ['2027-02-04', '生成第 4 鏡靜態關鍵幀'],
+        ['2027-02-05', '生成第 5 鏡靜態關鍵幀'], ['2027-02-06', '生成第 6 鏡靜態關鍵幀'],
+        ['2027-02-07', '把 1～6 鏡排成一排檢查光線與服裝連戲'],
+        ['2027-02-08', '生成第 7 鏡靜態關鍵幀'], ['2027-02-09', '生成第 8 鏡靜態關鍵幀'],
+        ['2027-02-10', '生成第 9 鏡靜態關鍵幀'], ['2027-02-11', '生成第 10 鏡靜態關鍵幀'],
+        ['2027-02-12', '修圖補救臉型／手部小瑕疵（前半 1～5 鏡）'],
+        ['2027-02-13', '修圖補救臉型／手部小瑕疵（後半 6～10 鏡）'],
+        ['2027-02-14', '所有靜態關鍵幀定案並依序編號存檔'],
+        ['2027-02-15', '將第 1 鏡轉為動態影片（3～5 秒）'], ['2027-02-16', '將第 2 鏡轉為動態影片（3～5 秒）'],
+        ['2027-02-17', '將第 3 鏡轉為動態影片（3～5 秒）'], ['2027-02-18', '將第 4 鏡轉為動態影片（3～5 秒）'],
+        ['2027-02-19', '將第 5 鏡轉為動態影片（3～5 秒）'], ['2027-02-20', '重抽最不順的 1～2 個動態鏡頭'],
+        ['2027-02-21', '休息，順看一遍前 5 鏡串起來的節奏'],
+        ['2027-02-22', '將第 6 鏡轉為動態影片（3～5 秒）'], ['2027-02-23', '將第 7 鏡轉為動態影片（3～5 秒）'],
+        ['2027-02-24', '將第 8 鏡轉為動態影片（3～5 秒）'], ['2027-02-25', '將第 9 鏡轉為動態影片（3～5 秒）'],
+        ['2027-02-26', '將第 10 鏡轉為動態影片（3～5 秒）'], ['2027-02-27', '補齊剩餘鏡頭／轉場空鏡'],
+        ['2027-02-28', '盤點全部素材，記下「踩雷與解法」筆記（面試用）'],
+        ['2027-03-01', '全部鏡頭丟進剪輯軟體粗剪順順序'], ['2027-03-02', '修剪節奏（刪掉呆滯秒數）'],
+        ['2027-03-03', '找免版權 BGM 與環境音效鋪底'], ['2027-03-04', '處理台詞配音／AI 語音與對嘴'],
+        ['2027-03-05', '上字幕與簡單片頭片尾字卡'], ['2027-03-06', '整體看 2 遍微調音量與轉場'],
+        ['2027-03-07', '匯出 AI BL 成片（30～60 秒）'], ['2027-03-08', '設計 1 張電影感主視覺海報'],
+        ['2027-03-09', '排版 2 張男主角色設定卡'], ['2027-03-10', '製作周邊 Mockup 1（立牌／明信片）'],
+        ['2027-03-11', '製作周邊 Mockup 2（徽章／帆布袋）'], ['2027-03-12', '統一平面與周邊的配色、字體與 Logo'],
+        ['2027-03-13', '寫 1 段「周邊企劃概念與定價」（結合工研院）'], ['2027-03-14', '整理成完整專案視覺圖集'],
+        ['2027-03-15', '建立作品集 PDF 大綱'], ['2027-03-16', '排版企劃頁＋受眾分析頁'],
+        ['2027-03-17', '排版角色與分鏡演進頁（放前後對比）'], ['2027-03-18', '排版成片 QR Code／截圖＋周邊展示頁'],
+        ['2027-03-19', '把這個專案寫進履歷表與自傳亮點'], ['2027-03-20', '檢查錯字、連結與版面細節'],
+        ['2027-03-21', '完成 2027 作品集＋履歷最終版'], ['2027-03-22', '篩選 5～8 間符合條件的職缺'],
+        ['2027-03-23', '針對第 1～2 間客製微調自薦信並投遞'], ['2027-03-24', '針對第 3～4 間投遞＋建立投遞紀錄表'],
+        ['2027-03-25', '整理常見面試題（為什麼轉職、AI 怎麼用）'], ['2027-03-26', '練習 3 句英文自我介紹與專案說明'],
+        ['2027-03-27', '回顧這三個月的數據與睡眠紀錄，獎勵自己'], ['2027-03-28', '彈性投遞與微調履歷'],
+        ['2027-03-29', '彈性投遞與準備面試'], ['2027-03-30', '彈性投遞與追蹤回信'], ['2027-03-31', 'Q1 階段總復盤']
+      ];
+      aiDaily.forEach(([d, text]) => {
+        list.push({
+          id: uid(), seriesId: 'seed_aibl_daily', date: d,
+          title: `AI BL 專案：${text}`,
+          miniText: '打開檔案推進 5 分鐘或記 1 個想法',
+          category: 'AI學習與創作', type: 'main', time: '14:30', xp: 20,
+          done: false, lowBattery: false, note: '每日小工作：累的時候開低電量版保底。', order: 2
+        });
+      });
+
       return list;
     }
 
     function createDefaultState() {
       return {
         stateVersion: 33,
-        updatedAt: Date.now(),
-        coins: 0,
-        stamps: 0,
-        selectedDate: TODAY_STR,
-        calMonth: "2027-01",
-        tasks: createDefaultTasks()
+        level: 1, xp: 0, coins: 0, totalMainDone: 0,
+        muted: false,
+        selectedDate: TODAY_FIXED,
+        onlyUndone: false,
+        globalLowBattery: false,
+        calViewMode: 'month',
+        calMonth: TODAY_FIXED.slice(0, 7),
+        calWeekStart: TODAY_FIXED,
+        geminiUrl: DEFAULT_GEMINI_URL,
+        openNewChat: true,
+        dailyMaleDrawnMap: {},
+        dailyGrandReward: {},
+        tasks: generateDefault2027Tasks(),
+        shop: DEFAULT_SHOP.map(x => ({ ...x })),
+        redeemedJoys: [],
+        lastBatchIds: []
       };
     }
 
-    let state = loadLocal();
-    let isApplyingRemote = false;
-    let dragTaskId = null;
-
-    function loadLocal() {
+    function loadState() {
+      const def = createDefaultState();
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createDefaultState();
+        if (!raw) return def;
         const parsed = JSON.parse(raw);
-        return { ...createDefaultState(), ...parsed, tasks: Array.isArray(parsed.tasks) ? parsed.tasks : createDefaultTasks() };
-      } catch {
-        return createDefaultState();
-      }
+        const merged = { ...def, ...parsed };
+        if (!Array.isArray(merged.shop) || merged.shop.length === 0) merged.shop = DEFAULT_SHOP.map(x => ({ ...x }));
+        if (!merged.dailyGrandReward) merged.dailyGrandReward = {};
+        if (!merged.dailyMaleDrawnMap) merged.dailyMaleDrawnMap = {};
+        if (!merged.geminiUrl) merged.geminiUrl = DEFAULT_GEMINI_URL;
+        merged.stateVersion = 33;
+        return merged;
+      } catch (e) { return def; }
     }
 
-    function saveLocal() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+    let state = loadState();
+    let inlineEditingTaskId = null;
+    let currentSsrPrompt = '';
+    let currentStampPrompt = '';
+    let pendingRecurDelTask = null;
+    let pendingGrandModalDate = null;
+    let undoTimer = null;
+    let batchSelectedMonths = new Set(['2027-01']);
+    let batchSelectedDows = new Set([1, 2, 3, 4, 5, 6, 0]);
+    let batchRange = { start: '2027-01-01', end: '2027-01-31' };
+    let batchTimeVal = '';
+    let batchEditTimeVal = '';
+    let addTaskDraft = { date: TODAY_FIXED, time: '', recurEnd: '2027-01-31', recurDows: new Set([1, 2, 3, 4, 5]) };
+    let selectedJoyBatchIds = new Set();
+    let dragPayload = null;
+
+    function applyCatSelectBorder(sel) {
+      if (!sel) return;
+      const meta = CAT_META[sel.value];
+      if (meta) { sel.style.borderColor = meta.color; sel.style.borderWidth = '1.5px'; }
     }
 
-    async function pushCloud() {
-      if (isApplyingRemote) return;
-      state.updatedAt = Date.now();
-      saveLocal();
+    let audioCtx = null;
+    function playTone(type) {
+      if (state.muted) return;
       try {
-        await set(cloudDocRef, state);
-        setSyncBadge("已同步雲端", "ok");
-      } catch (err) {
-        console.error(err);
-        setSyncBadge("雲端寫入失敗", "err");
-      }
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        let freqs = [587.33, 880], oscType = 'sine', step = 0.08, dur = 0.22;
+        if (type === 'joy') freqs = [659.25, 880];
+        else if (type === 'ssr') freqs = [523.25, 659.25, 783.99, 1046.5];
+        else if (type === 'check') { freqs = [698.46, 987.77, 1318.51]; oscType = 'triangle'; step = 0.055; dur = 0.14; }
+        freqs.forEach((f, i) => {
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = oscType; osc.frequency.setValueAtTime(f, now + i * step);
+          gain.gain.setValueAtTime(type === 'check' ? 0.065 : 0.08, now + i * step);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * step + dur);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now + i * step); osc.stop(now + i * step + dur + 0.02);
+        });
+      } catch (e) {}
     }
+    function toggleMute() { state.muted = !state.muted; saveState(); renderHUD(); }
 
-    function setSyncBadge(text, mode) {
-      const el = document.getElementById("syncBadge");
-      el.textContent = text;
-      el.className = mode === "ok"
-        ? "text-xs px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30"
-        : "text-xs px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-400/30";
+    function fireConfetti(isBig = false) {
+      const canvas = document.getElementById('confettiCanvas'); if (!canvas) return;
+      const ctx = canvas.getContext('2d'); canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+      const colors = ['#E5C76B', '#DFC2A0', '#7C8CF8', '#34D399', '#C084FC', '#FBBF24'];
+      let parts = [];
+      const addBurst = (ox, oy, vx0, vx1, vy0, vy1, cnt, shape) => {
+        for (let i = 0; i < cnt; i++) parts.push({ x: ox, y: oy, vx: vx0 + Math.random() * (vx1 - vx0), vy: vy0 + Math.random() * (vy1 - vy0), size: shape === 'ribbon' ? Math.random() * 8 + 7 : Math.random() * 5 + 4, color: colors[Math.floor(Math.random() * colors.length)], rot: Math.random() * 360, vrot: (Math.random() - 0.5) * 14, flip: Math.random() * Math.PI * 2, life: 1, shape });
+      };
+      if (isBig) {
+        addBurst(20, canvas.height - 20, 6, 17, -18, -10, 42, 'spark');
+        addBurst(canvas.width - 20, canvas.height - 20, -17, -6, -18, -10, 42, 'spark');
+        setTimeout(() => addBurst(canvas.width * 0.5, -10, -7, 7, 2, 7, 55, 'ribbon'), 250);
+      } else addBurst(canvas.width / 2, canvas.height * 0.45, -7, 7, -10, -3, 38, 'spark');
+      let frame = 0;
+      const tick = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        parts.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.vy += p.shape === 'ribbon' ? 0.14 : 0.28; p.vx *= 0.99; p.rot += p.vrot; p.flip += 0.12; p.life -= p.shape === 'ribbon' ? 0.008 : 0.015;
+          if (p.life > 0) { alive = true; ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180); ctx.scale(1, Math.cos(p.flip)); ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.shape === 'ribbon' ? p.size * 0.45 : p.size * 0.65); ctx.restore(); }
+        });
+        if (alive && ++frame < 160) requestAnimationFrame(tick); else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      };
+      requestAnimationFrame(tick);
     }
 
     function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.add("hidden"), 2400);
+      const box = document.getElementById('topLeftToastContainer');
+      const el = document.createElement('div');
+      el.className = 'px-3.5 py-2 rounded-2xl bg-[#161A22]/95 border border-[#D4AF37]/50 text-xs font-bold text-[#E5C76B] shadow-xl animate-pop pointer-events-auto';
+      el.textContent = msg; box.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 2800);
     }
 
-    function xpForTask(t) {
-      return t.category === "main" ? 25 : t.category === "sub" ? 10 : 5;
+    function showUndoToast(label, onUndo) {
+      const box = document.getElementById('bottomLeftUndoContainer'); box.innerHTML = '';
+      if (undoTimer) clearTimeout(undoTimer);
+      const el = document.createElement('div');
+      el.className = 'px-4 py-2.5 rounded-2xl bg-[#1C1418]/96 border border-[#E06C7F]/55 shadow-2xl flex items-center gap-3 animate-pop pointer-events-auto';
+      el.innerHTML = `<span class="text-xs font-semibold text-[#F294A4] truncate max-w-[220px]">${escapeHtml(label)}</span><button id="btnUndoAction" class="px-3 py-1 rounded-xl bg-[#D4AF37] hover:bg-[#E5C76B] text-[#0D0F14] text-xs font-extrabold whitespace-nowrap">復原</button><button onclick="document.getElementById('bottomLeftUndoContainer').innerHTML=''" class="text-[#F294A4]/80 text-xs font-bold">✕</button>`;
+      box.appendChild(el);
+      el.querySelector('#btnUndoAction').onclick = () => { onUndo(); box.innerHTML = ''; if (undoTimer) clearTimeout(undoTimer); };
+      undoTimer = setTimeout(() => { box.innerHTML = ''; }, 6000);
     }
 
-    function renderAll() {
-      const doneTasks = state.tasks.filter(t => t.done);
-      const totalXp = doneTasks.reduce((sum, t) => sum + xpForTask(t), 0);
-      const level = Math.floor(totalXp / 100) + 1;
-      const xpInLevel = totalXp % 100;
-
-      document.getElementById("levelLabel").textContent = `Lv.${level} 冒險者`;
-      document.getElementById("xpLabel").textContent = `${xpInLevel} / 100 XP`;
-      document.getElementById("xpBar").style.width = `${xpInLevel}%`;
-      document.getElementById("hudSummary").textContent =
-        `Lv.${level} · ${totalXp} XP · ${state.coins} 金幣 · ${state.stamps} 藏書印`;
-
-      renderCalendar();
-      renderTaskList();
+    function clampPopover(pop, anchorEl) {
+      pop.classList.remove('hidden');
+      const rect = anchorEl.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight, navH = 74, pad = 12;
+      const pw = pop.offsetWidth || 300, ph = pop.offsetHeight || 280;
+      let left = rect.left; if (left + pw > vw - pad) left = vw - pw - pad; if (left < pad) left = pad;
+      let top = rect.bottom + 8; if (top + ph > vh - navH) top = rect.top - ph - 8; if (top < 64) top = 64;
+      if (top + ph > vh - navH) { pop.style.maxHeight = (vh - navH - 72) + 'px'; top = Math.max(64, vh - navH - ph); } else pop.style.maxHeight = '';
+      pop.style.left = left + 'px'; pop.style.top = top + 'px';
     }
 
-    function renderCalendar() {
-      const [y, m] = state.calMonth.split("-").map(Number);
-      document.getElementById("calTitle").textContent = `${y}-${String(m).padStart(2, "0")}`;
-      const grid = document.getElementById("calendarGrid");
-      grid.innerHTML = "";
-
-      const firstDay = new Date(y, m - 1, 1).getDay();
-      const daysInMonth = new Date(y, m, 0).getDate();
-
-      for (let i = 0; i < firstDay; i++) {
-        grid.appendChild(document.createElement("div"));
-      }
-
-      for (let d = 1; d <= daysInMonth; d++) {
-        const ds = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-        const dayTasks = state.tasks.filter(t => t.date === ds);
-        const isToday = ds === TODAY_STR;
-        const isSelected = ds === state.selectedDate;
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = [
-          "min-h-[64px] p-1.5 rounded-xl text-left flex flex-col justify-between transition border",
-          isToday ? "today-ring" : isSelected ? "border-[#e5c76b]/80 bg-white/10" : "border-white/10 bg-[#12161e] hover:bg-white/5"
-        ].join(" ");
-        btn.innerHTML = `
-          <span class="text-xs font-semibold ${isToday ? "text-[#ffe985]" : "text-gray-200"}">${d}</span>
-          <span class="text-[10px] text-gray-400">${dayTasks.length ? dayTasks.filter(t => t.done).length + "/" + dayTasks.length : ""}</span>
-        `;
-        btn.onclick = () => {
-          state.selectedDate = ds;
-          saveLocal();
-          renderAll();
-        };
-        grid.appendChild(btn);
-      }
-    }
-
-    function renderTaskList() {
-      const wrap = document.getElementById("taskList");
-      document.getElementById("selectedDateTitle").textContent = `當日任務（${state.selectedDate}）`;
-      const dayTasks = state.tasks.filter(t => t.date === state.selectedDate);
-
-      if (!dayTasks.length) {
-        wrap.innerHTML = `<p class="text-sm text-gray-500 py-4 text-center">這一天目前沒有任務。</p>`;
-        return;
-      }
-
-      wrap.innerHTML = "";
-      dayTasks.forEach((t, idx) => {
-        const row = document.createElement("div");
-        row.draggable = true;
-        row.className = "flex items-center justify-between gap-3 p-3 rounded-xl bg-[#161b26] border border-white/10 hover:border-white/20";
-
-        row.ondragstart = () => { dragTaskId = t.id; };
-        row.ondragover = (e) => { e.preventDefault(); row.classList.add("drop-line-top"); };
-        row.ondragleave = () => row.classList.remove("drop-line-top");
-        row.ondrop = async (e) => {
-          e.preventDefault();
-          row.classList.remove("drop-line-top");
-          if (!dragTaskId || dragTaskId === t.id) return;
-          reorderTasks(dragTaskId, t.id);
-          dragTaskId = null;
-          await pushCloud();
-          renderAll();
-        };
-
-        const catLabel = t.category === "main" ? "主線 +25 XP" : t.category === "sub" ? "小任務 +10 XP" : "小確幸 +5 XP";
-        row.innerHTML = `
-          <div class="flex items-start gap-3 min-w-0">
-            <input type="checkbox" ${t.done ? "checked" : ""} class="mt-1 accent-[#e5c76b] cursor-pointer" />
-            <div class="min-w-0">
-              <div class="flex flex-wrap items-center gap-1.5 text-xs">
-                <span class="px-2 py-0.5 rounded bg-white/10 text-[#f7df8b]">${catLabel}</span>
-                ${t.time ? `<span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300">⏰ ${t.time}</span>` : `<span class="text-gray-500">不提醒</span>`}
-                ${t.batchId ? `<span class="text-gray-500">#${t.batchId}</span>` : ""}
-              </div>
-              <p class="text-sm mt-1 ${t.done ? "line-through text-gray-500" : "text-gray-100"}">${escapeHtml(t.title)}</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-1 shrink-0">
-            <button title="上移" class="px-2 py-1 rounded bg-white/10 text-xs ${idx === 0 ? "opacity-30" : ""}">▲</button>
-            <button title="下移" class="px-2 py-1 rounded bg-white/10 text-xs ${idx === dayTasks.length - 1 ? "opacity-30" : ""}">▼</button>
-          </div>
-        `;
-
-        const checkbox = row.querySelector("input[type=checkbox]");
-        checkbox.onchange = async () => {
-          t.done = checkbox.checked;
-          if (t.done) {
-            state.coins += t.category === "main" ? 20 : 10;
-            if (t.category === "main") state.stamps += 1;
-          } else {
-            state.coins = Math.max(0, state.coins - (t.category === "main" ? 20 : 10));
-            if (t.category === "main") state.stamps = Math.max(0, state.stamps - 1);
-          }
-          await pushCloud();
-          renderAll();
-        };
-
-        const [upBtn, downBtn] = row.querySelectorAll("button");
-        upBtn.onclick = async () => {
-          if (idx === 0) return;
-          reorderTasks(t.id, dayTasks[idx - 1].id);
-          await pushCloud();
-          renderAll();
-        };
-        downBtn.onclick = async () => {
-          if (idx === dayTasks.length - 1) return;
-          reorderTasks(dayTasks[idx + 1].id, t.id);
-          await pushCloud();
-          renderAll();
-        };
-
-        wrap.appendChild(row);
+    function closeAllPopovers(exceptId = null) {
+      ['miniCalPopover', 'rangeCalPopover', 'reschedulePopover', 'timeWheelPopover', 'calTaskEditPopover', 'calJoyEditPopover'].forEach(id => {
+        if (id !== exceptId) { const el = document.getElementById(id); if (el) el.classList.add('hidden'); }
       });
     }
-
-    function reorderTasks(sourceId, targetId) {
-      const fromIdx = state.tasks.findIndex(x => x.id === sourceId);
-      const toIdx = state.tasks.findIndex(x => x.id === targetId);
-      if (fromIdx < 0 || toIdx < 0) return;
-      const [moved] = state.tasks.splice(fromIdx, 1);
-      state.tasks.splice(toIdx, 0, moved);
-    }
-
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    }
-
-    window.shiftMonth = (delta) => {
-      const [y, m] = state.calMonth.split("-").map(Number);
-      const dt = new Date(y, m - 1 + delta, 1);
-      state.calMonth = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}`;
-      saveLocal();
-      renderCalendar();
-    };
-
-    window.jumpToToday = () => {
-      state.selectedDate = TODAY_STR;
-      state.calMonth = TODAY_STR.slice(0, 7);
-      saveLocal();
-      renderAll();
-    };
-
-    window.addQuickTask = async () => {
-      const title = document.getElementById("quickTitle").value.trim();
-      if (!title) return showToast("請先輸入任務標題");
-      state.tasks.push({
-        id: uid(),
-        date: state.selectedDate,
-        title,
-        category: document.getElementById("quickCat").value,
-        time: "",
-        batchId: document.getElementById("quickBatch").value.trim(),
-        done: false
-      });
-      document.getElementById("quickTitle").value = "";
-      await pushCloud();
-      renderAll();
-      showToast("已新增任務並同步");
-    };
-
-    window.switchBatchTab = (tab) => {
-      ["add", "edit", "del"].forEach(k => {
-        document.getElementById("panelBatch" + k[0].toUpperCase() + k.slice(1)).classList.toggle("hidden", k !== tab);
-        const btn = document.getElementById("tabBatch" + k[0].toUpperCase() + k.slice(1));
-        btn.className = k === tab
-          ? "px-3 py-1 rounded-lg bg-[#e5c76b] text-black font-semibold"
-          : "px-3 py-1 rounded-lg bg-white/10 text-gray-200";
-      });
-    };
-
-    window.runBatchAdd = async () => {
-      const title = document.getElementById("addTitle").value.trim();
-      const s = document.getElementById("addStart").value;
-      const e = document.getElementById("addEnd").value;
-      if (!title || !s || !e || s > e) return showToast("請填寫標題與正確日期區間");
-      const batchId = document.getElementById("addBatchId").value.trim();
-      const category = document.getElementById("addCat").value;
-      const time = document.getElementById("addTime").value;
-
-      let count = 0;
-      const cur = new Date(s + "T00:00:00");
-      const end = new Date(e + "T00:00:00");
-      while (cur <= end) {
-        const ds = `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, "0")}-${String(cur.getDate()).padStart(2, "0")}`;
-        state.tasks.push({ id: uid(), date: ds, title, category, time, batchId, done: false });
-        count++;
-        cur.setDate(cur.getDate() + 1);
+    function closeModal(id) { const el = document.getElementById(id); if (el) el.classList.add('hidden'); }
+    document.addEventListener('mousedown', e => {
+      for (const id of ['miniCalPopover', 'rangeCalPopover', 'reschedulePopover', 'timeWheelPopover', 'calTaskEditPopover', 'calJoyEditPopover']) {
+        const el = document.getElementById(id); if (el && !el.classList.contains('hidden') && el.contains(e.target)) return;
       }
-      await pushCloud();
-      renderAll();
-      showToast(`已批次新增 ${count} 筆任務`);
-    };
-
-    window.runBatchEdit = async () => {
-      const kw = document.getElementById("editKeyword").value.trim();
-      const batchFilter = document.getElementById("editBatchIdFilter").value.trim();
-      const newTitle = document.getElementById("editNewTitle").value.trim();
-      const newCat = document.getElementById("editNewCat").value;
-      const newTime = document.getElementById("editNewTime").value;
-      const clearReminder = document.getElementById("editClearReminder").checked;
-
-      // 修復重點：勾選「清除提醒時間」也視為有效修改
-      const hasAnyChange = Boolean(newTitle || newCat || newTime || clearReminder);
-      if (!hasAnyChange) {
-        return showToast("請至少填寫一項要修改的新內容（或勾選清除提醒時間）");
-      }
-
-      let changed = 0;
-      state.tasks.forEach(t => {
-        const matchKw = !kw || t.title.includes(kw);
-        const matchBatch = !batchFilter || t.batchId === batchFilter;
-        if (!matchKw || !matchBatch) return;
-        if (newTitle) t.title = newTitle;
-        if (newCat) t.category = newCat;
-        if (clearReminder) {
-          t.time = "";
-        } else if (newTime) {
-          t.time = newTime;
-        }
-        changed++;
-      });
-
-      if (!changed) return showToast("找不到符合條件的任務");
-      await pushCloud();
-      renderAll();
-      showToast(`已批次修改 ${changed} 筆任務`);
-    };
-
-    window.runBatchDelete = async (mode) => {
-      const kw = document.getElementById("delKeyword").value.trim();
-      const batchId = document.getElementById("delBatchId").value.trim();
-      const ym = document.getElementById("delMonth").value;
-
-      const matched = state.tasks
-        .filter(t => (!kw || t.title.includes(kw)) && (!batchId || t.batchId === batchId) && (!ym || t.date.startsWith(ym)))
-        .sort((a, b) => a.date.localeCompare(b.date));
-
-      if (!matched.length) return showToast("沒有符合條件的任務");
-      const matchedIds = new Set(matched.map(t => t.id));
-      const firstId = matched[0].id;
-
-      const beforeLen = state.tasks.length;
-      if (mode === "single") {
-        state.tasks = state.tasks.filter(t => t.id !== firstId);
-      } else if (mode === "future") {
-        state.tasks = state.tasks.filter(t => !(matchedIds.has(t.id) && t.date >= TODAY_STR));
-      } else if (mode === "keepFirst") {
-        state.tasks = state.tasks.filter(t => !(matchedIds.has(t.id) && t.id !== firstId));
-      } else {
-        state.tasks = state.tasks.filter(t => !matchedIds.has(t.id));
-      }
-
-      await pushCloud();
-      renderAll();
-      showToast(`已刪除 ${beforeLen - state.tasks.length} 筆任務`);
-    };
-
-    window.manualSyncNow = async () => {
-      try {
-        const snap = await get(cloudDocRef);
-        if (snap.exists()) {
-          const remote = snap.val();
-          if ((remote.updatedAt || 0) > (state.updatedAt || 0)) {
-            isApplyingRemote = true;
-            state = { ...createDefaultState(), ...remote, tasks: Array.isArray(remote.tasks) ? remote.tasks : [] };
-            saveLocal();
-            isApplyingRemote = false;
-            renderAll();
-            showToast("已拉取較新的雲端資料");
-            return;
-          }
-        }
-        await pushCloud();
-        showToast("本機已是最新，已推送至雲端");
-      } catch (e) {
-        console.error(e);
-        showToast("同步失敗，請檢查 Firebase 規則");
-      }
-    };
-
-    window.exportBackup = () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `solo-leveling-v33-${TODAY_STR}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    };
-
-    window.importBackup = async (ev) => {
-      const file = ev.target.files?.[0];
-      if (!file) return;
-      try {
-        const text = await file.text();
-        const parsed = JSON.parse(text);
-        if (!Array.isArray(parsed.tasks)) return showToast("備份檔格式不正確");
-        state = { ...createDefaultState(), ...parsed };
-        await pushCloud();
-        renderAll();
-        showToast("已匯入備份並同步至雲端");
-      } catch {
-        showToast("讀取備份檔失敗");
-      }
-    };
-
-    // 即時監聽雲端（最後修改時間較新才覆蓋本機）
-    onValue(cloudDocRef, (snap) => {
-      if (!snap.exists()) {
-        pushCloud();
-        return;
-      }
-      const remote = snap.val();
-      if ((remote.updatedAt || 0) > (state.updatedAt || 0)) {
-        isApplyingRemote = true;
-        state = { ...createDefaultState(), ...remote, tasks: Array.isArray(remote.tasks) ? remote.tasks : [] };
-        saveLocal();
-        isApplyingRemote = false;
-        renderAll();
-        setSyncBadge("已同步雲端", "ok");
-      }
+      if (e.target.closest('button, select, input, .cal-item-pill')) return;
+      closeAllPopovers();
     });
 
-    renderAll();
+    function getDailyMale(dStr) {
+      const base = new Date('2026-12-30T00:00:00'), cur = new Date((dStr || TODAY_FIXED) + 'T00:00:00');
+      const diff = Math.floor((cur - base) / 86400000);
+      return MALE_POOL[((diff % MALE_POOL.length) + MALE_POOL.length) % MALE_POOL.length];
+    }
+    function buildMaleStaticPrompt(m, dateStr) {
+      return state.dailyMaleDrawnMap[dateStr]
+        ? `延續本日值班男神 ${m.name}（${m.nation}・${m.age}歲・${m.type}・${m.role}）的五官骨相與肌肉體態，切換全新場景與姿勢，生成一張寫實靜態寫真（${m.body}；穿著${m.outfit}）。眼神溫柔凝視鏡頭，帶著微不可察的寵溺笑意。`
+        : `請生成一張寫實男神靜態寫真（AI BL 短劇角色美學）。角色名：${m.name}｜${m.nation}・${m.age} 歲・${m.type}・${m.role}；外貌：${m.features}；體態：${m.body}；穿著：${m.outfit}。自然真實膚質，眼神溫柔凝視鏡頭，帶著寵溺笑意。`;
+    }
+    function buildMaleGifPrompt(m, action) {
+      return `延續本日值班男神 ${m.name}（${m.nation}・${m.age}歲・${m.type}・${m.role}）的五官骨相與體態，生成一段高張力互動寵溺短循環 GIF 動圖（${m.body}；穿著${m.outfit}）。畫面動作：${action}。`;
+    }
+    function copyAndOpenGemini(text, toastMsg, dateStr = null) {
+      const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {} ta.remove();
+      if (dateStr) { state.dailyMaleDrawnMap[dateStr] = true; saveState(); }
+      showToast(toastMsg);
+      window.open(state.openNewChat ? NEW_CHAT_URL : (state.geminiUrl || DEFAULT_GEMINI_URL), '_blank');
+    }
+
+    function openMiniCalAnchor(anchorEl, currentVal, onSelect) {
+      const pop = document.getElementById('miniCalPopover');
+      let ym = (currentVal || TODAY_FIXED).slice(0, 7);
+      function render() {
+        const [y, m] = ym.split('-').map(Number), offset = monFirstOffset(y, m), days = new Date(y, m, 0).getDate();
+        let grid = '';
+        for (let i = 0; i < offset; i++) grid += `<div></div>`;
+        for (let d = 1; d <= days; d++) {
+          const ds = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          grid += `<button type="button" data-ds="${ds}" class="h-8 rounded-lg text-xs font-bold transition ${ds === currentVal ? 'bg-[#D4AF37] text-[#0D0F14]' : 'hover:bg-white/10 text-[#F3F4F6]'}">${d}</button>`;
+        }
+        pop.innerHTML = `<div class="flex items-center justify-between gap-1 mb-2"><button type="button" id="mcPrev" class="w-7 h-7 rounded-lg bg-[#1C212C] text-[#CBD5E1] font-bold">‹</button><span class="text-xs font-extrabold text-[#E5C76B]">${y} 年 ${m} 月</span><div class="flex items-center gap-1"><button type="button" id="mcToday" class="px-2 h-7 rounded-lg bg-[#D4AF37]/15 text-[#E5C76B] border border-[#D4AF37]/35 text-[10px] font-bold">今天</button><button type="button" id="mcNext" class="w-7 h-7 rounded-lg bg-[#1C212C] text-[#CBD5E1] font-bold">›</button><button type="button" onclick="document.getElementById('miniCalPopover').classList.add('hidden')" class="w-7 h-7 rounded-lg bg-[#1C212C] text-[#9CA3AF] font-bold text-xs">✕</button></div></div><div class="grid grid-cols-7 text-center text-[10px] text-[#9CA3AF] mb-1"><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div><div>日</div></div><div class="grid grid-cols-7 gap-1">${grid}</div>`;
+        pop.querySelector('#mcPrev').onclick = () => { const dt = new Date(y, m - 2, 1); ym = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`; render(); };
+        pop.querySelector('#mcNext').onclick = () => { const dt = new Date(y, m, 1); ym = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`; render(); };
+        pop.querySelector('#mcToday').onclick = () => { onSelect(TODAY_FIXED); pop.classList.add('hidden'); };
+        pop.querySelectorAll('[data-ds]').forEach(b => b.onclick = () => { onSelect(b.dataset.ds); pop.classList.add('hidden'); });
+      }
+      render(); clampPopover(pop, anchorEl);
+    }
+
+    function openRangeCalPopover(anchorEl) {
+      const pop = document.getElementById('rangeCalPopover');
+      let ym = batchRange.start.slice(0, 7), awaitingEnd = false;
+      function render() {
+        const [y, m] = ym.split('-').map(Number), offset = monFirstOffset(y, m), days = new Date(y, m, 0).getDate();
+        let grid = '';
+        for (let i = 0; i < offset; i++) grid += `<div></div>`;
+        for (let d = 1; d <= days; d++) {
+          const ds = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const isEdge = ds === batchRange.start || ds === batchRange.end, inRange = ds > batchRange.start && ds < batchRange.end;
+          grid += `<button type="button" data-rds="${ds}" class="h-8 rounded-lg text-xs font-semibold transition ${isEdge ? 'bg-[#D4AF37] text-[#0D0F14] font-extrabold' : inRange ? 'bg-[#D4AF37]/25 text-[#E5C76B]' : 'hover:bg-white/10 text-[#F3F4F6]'}">${d}</button>`;
+        }
+        pop.innerHTML = `<div class="flex items-center justify-between gap-1 mb-2"><button type="button" id="rcPrev" class="w-7 h-7 rounded-lg bg-[#1C212C] text-[#CBD5E1] font-bold">‹</button><span class="text-xs font-extrabold text-[#E5C76B]">${y} 年 ${m} 月</span><div class="flex items-center gap-1"><button type="button" id="rcToday" class="px-2 h-7 rounded-lg bg-[#D4AF37]/15 text-[#E5C76B] border border-[#D4AF37]/35 text-[10px] font-bold">今天</button><button type="button" id="rcNext" class="w-7 h-7 rounded-lg bg-[#1C212C] text-[#CBD5E1] font-bold">›</button><button type="button" onclick="document.getElementById('rangeCalPopover').classList.add('hidden')" class="w-7 h-7 rounded-lg bg-[#1C212C] text-[#9CA3AF] font-bold text-xs">✕</button></div></div><div class="text-[10px] text-[#9CA3AF] mb-1.5 text-center">${awaitingEnd ? '請點選「結束日期」' : '請點選「開始日期」'}</div><div class="grid grid-cols-7 text-center text-[10px] text-[#9CA3AF] mb-1"><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div><div>日</div></div><div class="grid grid-cols-7 gap-1">${grid}</div>`;
+        pop.querySelector('#rcPrev').onclick = () => { const dt = new Date(y, m - 2, 1); ym = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`; render(); };
+        pop.querySelector('#rcNext').onclick = () => { const dt = new Date(y, m, 1); ym = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`; render(); };
+        pop.querySelector('#rcToday').onclick = () => { ym = TODAY_FIXED.slice(0, 7); render(); };
+        pop.querySelectorAll('[data-rds]').forEach(b => b.onclick = () => {
+          const ds = b.dataset.rds;
+          if (!awaitingEnd) { batchRange.start = ds; batchRange.end = ds; awaitingEnd = true; render(); }
+          else { if (ds < batchRange.start) { batchRange.end = batchRange.start; batchRange.start = ds; } else batchRange.end = ds; awaitingEnd = false; batchSelectedMonths.clear(); updateBatchRangeLabel(); renderBatchMonthPills(); pop.classList.add('hidden'); }
+        });
+      }
+      render(); clampPopover(pop, anchorEl);
+    }
+
+    function openReschedulePopover(anchorEl, taskId) {
+      const t = state.tasks.find(x => x.id === taskId); if (!t) return;
+      const pop = document.getElementById('reschedulePopover');
+      let mode = 'move', ym = (t.date || TODAY_FIXED).slice(0, 7), multiDates = new Set([t.date]);
+      function render() {
+        const [y, m] = ym.split('-').map(Number), offset = monFirstOffset(y, m), days = new Date(y, m, 0).getDate();
+        let grid = '';
+        for (let i = 0; i < offset; i++) grid += `<div></div>`;
+        for (let d = 1; d <= days; d++) {
+          const ds = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const active = mode === 'move' ? ds === t.date : multiDates.has(ds);
+          grid += `<button type="button" data-rsds="${ds}" class="h-8 rounded-lg text-xs font-bold transition ${active ? 'bg-[#D4AF37] text-[#0D0F14]' : 'hover:bg-white/10 text-[#F3F4F6]'}">${d}</button>`;
+        }
+        pop.innerHTML = `<div class="flex items-center justify-between mb-2"><div class="inline-flex p-0.5 rounded-lg bg-[#0F131A] border border-white/10"><button type="button" id="rsModeMove" class="px-2.5 py-1 rounded-md text-[11px] font-bold ${mode === 'move' ? 'bg-[#D4AF37] text-[#0D0F14]' : 'text-[#9CA3AF]'}">改期單天</button><button type="button" id="rsModeCopy" class="px-2.5 py-1 rounded-md text-[11px] font-bold ${mode === 'copy' ? 'bg-[#D4AF37] text-[#0D0F14]' : 'text-[#9CA3AF]'}">多天重複</button></div><button type="button" onclick="document.getElementById('reschedulePopover').classList.add('hidden')" class="w-7 h-7 rounded-lg bg-[#1C212C] text-[#9CA3AF] font-bold text-xs">✕</button></div><div class="flex items-center justify-between gap-1 mb-2"><button type="button" id="rsPrev" class="w-7 h-7 rounded-lg bg-[#1C212C] text-[#CBD5E1] font-bold">‹</button><span class="text-xs font-extrabold text-[#E5C76B]">${y} 年 ${m} 月</span><div class="flex items-center gap-1"><button type="button" id="rsToday" class="px-2 h-7 rounded-lg bg-[#D4AF37]/15 text-[#E5C76B] border border-[#D4AF37]/35 text-[10px] font-bold">今天</button><button type="button" id="rsNext" class="w-7 h-7 rounded-lg bg-[#1C212C] text-[#CBD5E1] font-bold">›</button></div></div><div class="grid grid-cols-7 text-center text-[10px] text-[#9CA3AF] mb-1"><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div><div>日</div></div><div class="grid grid-cols-7 gap-1">${grid}</div>${mode === 'copy' ? `<button type="button" id="rsApplyMulti" class="w-full mt-2.5 py-2 rounded-xl bg-[#D4AF37] text-[#0D0F14] text-xs font-extrabold">套用重複至所選 ${multiDates.size} 天</button>` : ''}`;
+        pop.querySelector('#rsModeMove').onclick = () => { mode = 'move'; render(); };
+        pop.querySelector('#rsModeCopy').onclick = () => { mode = 'copy'; render(); };
+        pop.querySelector('#rsPrev').onclick = () => { const dt = new Date(y, m - 2, 1); ym = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`; render(); };
+        pop.querySelector('#rsNext').onclick = () => { const dt = new Date(y, m, 1); ym = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`; render(); };
+        pop.querySelector('#rsToday').onclick = () => { if (mode === 'move') { rescheduleTask(t.id, TODAY_FIXED); pop.classList.add('hidden'); } else { multiDates.add(TODAY_FIXED); ym = TODAY_FIXED.slice(0, 7); render(); } };
+        pop.querySelectorAll('[data-rsds]').forEach(b => b.onclick = () => { const ds = b.dataset.rsds; if (mode === 'move') { rescheduleTask(t.id, ds); pop.classList.add('hidden'); } else { if (multiDates.has(ds)) multiDates.delete(ds); else multiDates.add(ds); render(); } });
+        const applyBtn = pop.querySelector('#rsApplyMulti');
+        if (applyBtn) applyBtn.onclick = () => {
+          const seriesId = t.seriesId || uid(); t.seriesId = seriesId; let added = 0;
+          multiDates.forEach(ds => { if (ds === t.date) return; state.tasks.push({ ...t, id: uid(), seriesId, date: ds, done: false, rewardedOnce: false, rewardSlot: null, order: 99 }); added++; });
+          pop.classList.add('hidden'); saveState(); renderAll(); showToast(`已重複排入額外 ${added} 天`);
+        };
+      }
+      render(); clampPopover(pop, anchorEl);
+    }
+
+    function openTimeWheelAnchor(anchorEl, currentVal, onApply) {
+      const pop = document.getElementById('timeWheelPopover');
+      let [selH, selM] = currentVal && currentVal.includes(':') ? currentVal.split(':') : ['21', '00'];
+      selM = String(Math.round(Number(selM) / 5) * 5 % 60).padStart(2, '0');
+      const hours = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0'));
+      const mins = Array.from({ length: 12 }, (_, i) => String(i * 5).padStart(2, '0'));
+
+      pop.innerHTML = `<div class="flex items-center justify-between mb-2"><span class="text-xs font-extrabold text-[#E5C76B]">選擇時間 (24H・5分)</span><div class="flex items-center gap-1.5"><span id="twPreview" class="text-xs font-black text-[#F3F4F6] tabular-nums">${selH}:${selM}</span><button type="button" onclick="document.getElementById('timeWheelPopover').classList.add('hidden')" class="w-6 h-6 rounded-md bg-[#1C212C] text-[#9CA3AF] font-bold text-xs">✕</button></div></div><div class="grid grid-cols-2 gap-2 relative py-1"><div class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-9 rounded-lg bg-[#D4AF37]/12 border-y border-[#D4AF37]/35"></div><div id="twHourCol" class="wheel-col"><div class="h-[60px]"></div>${hours.map(h => `<div class="wheel-item ${h === selH ? 'active' : ''}" data-h="${h}">${h}</div>`).join('')}<div class="h-[60px]"></div></div><div id="twMinCol" class="wheel-col"><div class="h-[60px]"></div>${mins.map(m => `<div class="wheel-item ${m === selM ? 'active' : ''}" data-m="${m}">${m}</div>`).join('')}<div class="h-[60px]"></div></div></div><div class="flex gap-2 mt-3"><button type="button" id="twClear" class="flex-1 py-2 rounded-xl btn-pale-cancel text-xs font-bold">不提醒</button><button type="button" id="twApply" class="flex-1 py-2 rounded-xl bg-[#D4AF37] text-[#0D0F14] text-xs font-extrabold">套用</button></div>`;
+      clampPopover(pop, anchorEl);
+      const hCol = pop.querySelector('#twHourCol'), mCol = pop.querySelector('#twMinCol'), preview = pop.querySelector('#twPreview');
+      const updateActive = () => { preview.textContent = `${selH}:${selM}`; hCol.querySelectorAll('.wheel-item').forEach(el => el.classList.toggle('active', el.dataset.h === selH)); mCol.querySelectorAll('.wheel-item').forEach(el => el.classList.toggle('active', el.dataset.m === selM)); };
+      setTimeout(() => { hCol.scrollTop = hours.indexOf(selH) * 36; mCol.scrollTop = mins.indexOf(selM) * 36; }, 10);
+      hCol.onscroll = () => { selH = hours[Math.min(23, Math.max(0, Math.round(hCol.scrollTop / 36)))]; updateActive(); };
+      mCol.onscroll = () => { selM = mins[Math.min(11, Math.max(0, Math.round(mCol.scrollTop / 36)))]; updateActive(); };
+      hCol.querySelectorAll('.wheel-item').forEach(el => el.onclick = () => { selH = el.dataset.h; hCol.scrollTo({ top: hours.indexOf(selH) * 36, behavior: 'smooth' }); updateActive(); });
+      mCol.querySelectorAll('.wheel-item').forEach(el => el.onclick = () => { selM = el.dataset.m; mCol.scrollTo({ top: mins.indexOf(selM) * 36, behavior: 'smooth' }); updateActive(); });
+      pop.querySelector('#twClear').onclick = () => { onApply(''); pop.classList.add('hidden'); };
+      pop.querySelector('#twApply').onclick = () => { onApply(`${selH}:${selM}`); pop.classList.add('hidden'); };
+    }
+
+    function toggleTaskComplete(taskId) {
+      const t = state.tasks.find(x => x.id === taskId); if (!t) return;
+      t.done = !t.done;
+      if (t.done && t.type === 'main') {
+        const dayMains = state.tasks.filter(x => x.date === t.date && x.type === 'main');
+        const alreadyRewarded = Boolean(t.rewardedOnce);
+        if (!t.rewardSlot) {
+          const usedSlots = dayMains.filter(x => x.rewardSlot).map(x => x.rewardSlot);
+          let slot = 1; while (usedSlots.includes(slot)) slot++; t.rewardSlot = slot;
+        }
+        let xpGain = 0, coinGain = 0;
+        if (!alreadyRewarded) {
+          t.rewardedOnce = true; xpGain = Number(t.xp) || 20; coinGain = 20;
+          addXpAndCoins(xpGain, coinGain);
+          state.totalMainDone = (state.totalMainDone || 0) + 1;
+          if (state.totalMainDone <= 60) showToast(`❖ 解鎖第 ${state.totalMainDone} 枚典藏藏書印！`);
+        }
+        const allClear = dayMains.length > 0 && dayMains.every(x => x.done);
+        if (allClear && !state.dailyGrandReward[t.date]?.unlocked) {
+          state.dailyGrandReward[t.date] = { male: getDailyMale(t.date), action: SSR_ACTIONS[Math.floor(Math.random() * SSR_ACTIONS.length)], quote: MALE_QUOTES[Math.floor(Math.random() * MALE_QUOTES.length)], unlocked: true, rewarded: true };
+          addXpAndCoins(50, 30); pendingGrandModalDate = t.date;
+        } else pendingGrandModalDate = null;
+        saveState(); renderAll(); openSmallRewardModal(t.rewardSlot, t.date, xpGain, coinGain); return;
+      }
+      if (t.done && t.type === 'small' && !t.rewardedOnce) { t.rewardedOnce = true; addXpAndCoins(10, 10); playTone('check'); showToast('✓ 完成小任務！+10 XP・+10 金幣'); }
+      else if (t.done && t.type === 'small') playTone('check');
+      saveState(); renderAll();
+    }
+
+    function addXpAndCoins(xp, coins) {
+      state.xp += xp; state.coins += coins;
+      while (state.xp >= 100) { state.xp -= 100; state.level += 1; showToast(`✨ 升級囉！目前達到 Lv.${state.level}`); }
+    }
+
+    function toggleJoyEnjoyed(id) {
+      const j = state.redeemedJoys.find(x => x.id === id);
+      if (j) { j.enjoyed = !j.enjoyed; if (j.enjoyed) playTone('check'); saveState(); renderAll(); }
+    }
+
+    async function openSmallRewardModal(slot, dateStr, xpGain, coinGain) {
+      const isOdd = slot % 2 === 1, modal = document.getElementById('smallRewardModal');
+      document.getElementById('srPills').innerHTML = xpGain > 0 ? `<span class="px-3 py-1 rounded-full text-xs font-bold bg-[#1C212C] text-[#CBD5E1]">+${xpGain} XP</span><span class="px-3 py-1 rounded-full text-xs font-bold bg-[#D4AF37]/15 text-[#E5C76B]">+${coinGain} 金幣</span>` : `<span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#1C212C] text-[#9CA3AF]">已領過（不重複發放金幣與 XP）</span>`;
+      if (isOdd) {
+        const pet = PET_SOURCES[Math.floor(Math.random() * PET_SOURCES.length)];
+        document.getElementById('srBadge').textContent = '萌寵稱讚盲盒';
+        document.getElementById('srTitle').textContent = pet.title;
+        document.getElementById('srQuote').textContent = PET_QUOTES[Math.floor(Math.random() * PET_QUOTES.length)];
+        document.getElementById('srActionWrap').innerHTML = '';
+        document.getElementById('srBody').innerHTML = `<div id="petImgBox" class="w-full h-60 rounded-2xl overflow-hidden bg-[#0A0C10] border border-white/10 flex items-center justify-center skeleton-box"><span class="text-xs text-[#9CA3AF]">萌寵飛奔中...</span></div>`;
+        modal.classList.remove('hidden'); playTone('reward'); fireConfetti(false);
+        try {
+          const url = await pet.fetchUrl(), img = new Image();
+          img.onload = () => { const box = document.getElementById('petImgBox'); if (box) { box.classList.remove('skeleton-box'); box.innerHTML = `<img src="${url}" alt="可愛動物" class="w-full h-full object-contain animate-pop" />`; } };
+          img.onerror = () => { const box = document.getElementById('petImgBox'); if (box) { box.classList.remove('skeleton-box'); box.innerHTML = `<img src="https://cataas.com/cat?width=600&t=${Date.now()}" alt="療癒貓咪" class="w-full h-full object-contain" />`; } };
+          img.src = url;
+        } catch (e) { const box = document.getElementById('petImgBox'); if (box) { box.classList.remove('skeleton-box'); box.innerHTML = `<img src="https://cataas.com/cat?width=600&t=${Date.now()}" alt="療癒貓咪" class="w-full h-full object-contain" />`; } }
+      } else {
+        const m = getDailyMale(dateStr), staticPrompt = buildMaleStaticPrompt(m, dateStr);
+        document.getElementById('srBadge').textContent = '今日男神連戲盲盒';
+        document.getElementById('srTitle').textContent = `${m.name}｜${m.role}`;
+        document.getElementById('srBody').innerHTML = `<p class="text-xs text-[#9CA3AF] leading-relaxed">${m.nation}・${m.age} 歲・${m.type}<br/>${m.features}<br/>${m.body}</p>`;
+        document.getElementById('srQuote').textContent = MALE_QUOTES[Math.floor(Math.random() * MALE_QUOTES.length)];
+        document.getElementById('srActionWrap').innerHTML = `<button id="btnCopyMaleStatic" class="w-full py-3 px-4 rounded-2xl bg-[#D4AF37] hover:bg-[#E5C76B] text-[#0D0F14] text-xs font-extrabold transition">✨ 複製 ${m.name} 靜態寫真咒語 ＋ 開啟對話串</button>`;
+        document.getElementById('btnCopyMaleStatic').onclick = () => copyAndOpenGemini(staticPrompt, `已複製 ${m.name} 寫真咒語！`, dateStr);
+        modal.classList.remove('hidden'); playTone('reward'); fireConfetti(false);
+      }
+    }
+
+    function closeSmallRewardModal() {
+      closeModal('smallRewardModal');
+      if (pendingGrandModalDate) { const d = pendingGrandModalDate; pendingGrandModalDate = null; openSsrModal(d); }
+    }
+
+    function openSsrModal(dateStr) {
+      const rec = state.dailyGrandReward[dateStr]; if (!rec || !rec.male) return;
+      const m = rec.male; currentSsrPrompt = buildMaleGifPrompt(m, rec.action);
+      document.getElementById('ssrTitle').textContent = `${m.name}｜${m.role}`;
+      document.getElementById('ssrMeta').textContent = `${m.nation}・${m.age} 歲・${m.type}・${m.body}`;
+      document.getElementById('ssrQuote').textContent = rec.quote;
+      document.getElementById('ssrActionText').textContent = `🤍 本日限定互動動作：${rec.action}`;
+      document.getElementById('ssrPills').innerHTML = `<span class="px-3 py-1 rounded-full text-xs font-bold bg-[#1C212C] text-[#CBD5E1]">+50 XP</span><span class="px-3 py-1 rounded-full text-xs font-bold bg-[#D4AF37]/15 text-[#E5C76B]">+30 金幣</span>`;
+      const cardBox = document.getElementById('ssrCardBox'); cardBox.classList.remove('ssr-pulse');
+      document.getElementById('ssrModal').classList.remove('hidden');
+      setTimeout(() => cardBox.classList.add('ssr-pulse'), 20);
+      playTone('ssr'); fireConfetti(true);
+    }
+    function rewatchGrandReward() { if (state.dailyGrandReward[state.selectedDate]?.unlocked) openSsrModal(state.selectedDate); }
+
+    function jumpToDate(dStr) { state.selectedDate = dStr; inlineEditingTaskId = null; saveState(); renderAll(); }
+    function shiftSelectedDate(delta) { jumpToDate(shiftDateStr(state.selectedDate, delta)); }
+    function toggleOnlyUndone() { state.onlyUndone = document.getElementById('toggleOnlyUndone').checked; saveState(); renderTodayTab(); }
+    function toggleGlobalLowBattery() {
+      state.globalLowBattery = document.getElementById('toggleAllLowBattery').checked;
+      state.tasks.filter(t => t.date === state.selectedDate && t.type === 'main').forEach(t => t.lowBattery = state.globalLowBattery);
+      saveState(); renderTodayTab();
+    }
+    function sortTodayByTime() {
+      const items = state.tasks.filter(t => t.date === state.selectedDate);
+      items.sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
+      items.forEach((t, i) => t.order = i);
+      saveState(); renderAll(); showToast('已依時間重新排列今日清單');
+    }
+
+    function renderTodayTab() {
+      const dStr = state.selectedDate, m = getDailyMale(dStr);
+      document.getElementById('todayDateLabel').textContent = formatDateLabel(dStr);
+      document.getElementById('todayDateJumpText').textContent = fmtSlash(dStr);
+      document.getElementById('todayDailyMaleInfo').textContent = `${m.name}・${m.nation}・${m.age}歲｜${m.type}・${m.role}`;
+      document.getElementById('toggleOnlyUndone').checked = state.onlyUndone;
+      document.getElementById('toggleAllLowBattery').checked = state.globalLowBattery;
+
+      const dayMains = state.tasks.filter(t => t.date === dStr && t.type === 'main');
+      const doneMains = dayMains.filter(t => t.done).length;
+      const allClear = dayMains.length > 0 && doneMains === dayMains.length;
+      document.getElementById('todayDateQuote').textContent = allClear ? '全通關已解鎖・安心收工' : '跨年暖身・穩步收斂';
+      document.getElementById('todayProgressCount').textContent = `${doneMains} / ${dayMains.length}`;
+
+      const btnRewatch = document.getElementById('btnRewatchGrand'), hasGrand = Boolean(state.dailyGrandReward[dStr]?.unlocked);
+      btnRewatch.disabled = !hasGrand;
+      btnRewatch.className = hasGrand
+        ? 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition inline-flex items-center gap-1.5 bg-[#D4AF37] hover:bg-[#E5C76B] text-[#0D0F14] shadow-sm cursor-pointer'
+        : 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition inline-flex items-center gap-1.5 bg-[#1C212C] text-[#6B7280] border border-white/10 cursor-not-allowed';
+
+      document.getElementById('segmentedProgressBar').innerHTML = dayMains.length === 0
+        ? `<div class="flex-1 rounded-full bg-[#1C212C]"></div>`
+        : dayMains.map((_, i) => `<div class="flex-1 rounded-full transition-all duration-300 ${i < doneMains ? 'bg-[#E5C76B]' : 'bg-[#1C212C]'}"></div>`).join('');
+
+      let list = [
+        ...state.tasks.filter(t => t.date === dStr).map(t => ({ kind: 'task', data: t, order: t.order ?? 999 })),
+        ...state.redeemedJoys.filter(j => j.date === dStr).map(j => ({ kind: 'joy', data: j, order: j.order ?? 999 }))
+      ].sort((a, b) => a.order - b.order);
+      if (state.onlyUndone) list = list.filter(x => x.kind === 'task' ? !x.data.done : !x.data.enjoyed);
+
+      const container = document.getElementById('todayTaskList');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="dark-card rounded-2xl p-8 text-center text-xs text-[#9CA3AF]">這天目前沒有待辦項目（任務自 2027/01/01 開始），點右上角新增或去行事曆看看吧。</div>`;
+        return;
+      }
+      container.innerHTML = list.map(item => item.kind === 'joy' ? renderTodayJoyCard(item.data) : renderTodayTaskCard(item.data)).join('');
+      attachTodayDragDrop();
+      if (inlineEditingTaskId) { const sel = document.getElementById(`editCat_${inlineEditingTaskId}`); if (sel) applyCatSelectBorder(sel); }
+    }
+
+    function renderTodayTaskCard(t) {
+      const meta = CAT_META[t.category] || CAT_META['AI學習與創作'], isEditing = inlineEditingTaskId === t.id, dimClass = inlineEditingTaskId && !isEditing ? 'dimmed-sibling' : '';
+      if (isEditing) {
+        return `<div class="task-row-wrap" data-kind="task" data-id="${t.id}"><div id="editCard_${t.id}" class="flex-1 rounded-2xl p-4 space-y-3 editing-card-glow ${t.type === 'main' ? meta.cardClass : 'small-task-card'}"><div class="flex items-center"><span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-[#D4AF37] text-[#0D0F14]">編輯中</span></div><input id="editTitle_${t.id}" type="text" value="${escapeAttr(t.title)}" class="w-full px-3 py-2 rounded-xl text-sm font-bold dark-input" />${t.type === 'main' ? `<input id="editMini_${t.id}" type="text" value="${escapeAttr(t.miniText || '')}" placeholder="低電量目標..." class="w-full px-3 py-2 rounded-xl text-xs dark-input" />` : ''}<div class="flex flex-wrap items-center gap-2"><button type="button" id="editDateBtn_${t.id}" data-val="${t.date}" onclick="openMiniCalAnchor(this, this.dataset.val, d => { const el=document.getElementById('editDateBtn_${t.id}'); el.dataset.val = d; el.textContent = '📅 ' + fmtSlash(d); })" class="px-3 py-1.5 rounded-xl text-xs dark-input">📅 ${fmtSlash(t.date)}</button><button type="button" id="editTimeBtn_${t.id}" data-val="${t.time || ''}" onclick="openTimeWheelAnchor(this, this.dataset.val, v => { const el=document.getElementById('editTimeBtn_${t.id}'); el.dataset.val = v; el.textContent = v ? '🕒 ' + v : '🕒 不設定'; })" class="px-3 py-1.5 rounded-xl text-xs dark-input">${t.time ? '🕒 ' + t.time : '🕒 不設定'}</button>${t.type === 'main' ? `<select id="editCat_${t.id}" onchange="onInlineCatChange('${t.id}', this)" class="px-3 py-1.5 rounded-xl text-xs dark-input">${Object.keys(CAT_META).map(c => `<option value="${c}" ${c === t.category ? 'selected' : ''}>${c}</option>`).join('')}</select><select id="editXp_${t.id}" class="px-3 py-1.5 rounded-xl text-xs dark-input">${[10, 20, 30, 50].map(x => `<option value="${x}" ${Number(t.xp) === x ? 'selected' : ''}>${x} XP</option>`).join('')}</select>` : ''}</div><textarea id="editNote_${t.id}" rows="2" placeholder="備註（選填）..." class="w-full px-3 py-2 rounded-xl text-xs dark-input">${escapeHtml(t.note || '')}</textarea><div class="flex items-center justify-between pt-2 border-t border-white/10"><button type="button" onclick="requestDeleteTask('${t.id}')" class="px-3.5 py-2 rounded-xl btn-rose-del text-xs font-bold">刪除任務</button><div class="flex gap-2"><button type="button" onclick="inlineEditingTaskId=null;renderTodayTab()" class="px-3.5 py-2 rounded-xl btn-pale-cancel text-xs font-bold">取消</button><button type="button" onclick="saveInlineTaskEdit('${t.id}')" class="px-4 py-2 rounded-xl bg-[#D4AF37] text-[#0D0F14] text-xs font-extrabold">完成修改</button></div></div></div><div class="drag-handle-right opacity-20">⋮⋮</div></div>`;
+      }
+      const isLow = t.type === 'main' && t.lowBattery && t.miniText;
+      const titleHtml = t.done
+        ? `<div ondblclick="startQuickFieldEdit('${t.id}','title')" class="text-base font-bold line-through text-[#7A8599]">${escapeHtml(isLow ? t.miniText : t.title)}</div>`
+        : isLow
+          ? `<div ondblclick="startQuickFieldEdit('${t.id}','mini')" class="text-lg font-extrabold text-[#63B3ED]">${escapeHtml(t.miniText)}</div>`
+          : `<div ondblclick="startQuickFieldEdit('${t.id}','title')" class="text-base font-bold ${t.type === 'small' ? 'text-[#B8C2D1]' : 'text-[#F3F4F6]'}">${escapeHtml(t.title)}</div>`;
+      const subHtml = t.type === 'main'
+        ? (isLow ? `<div class="text-xs text-[#7A8599] mt-0.5">原目標：${escapeHtml(t.title)}</div>` : (t.miniText ? `<div class="text-xs text-[#9CA3AF] mt-0.5">⚡ 低電量：${escapeHtml(t.miniText)}</div>` : ''))
+        : `<div class="text-[11px] text-[#6B7280] mt-0.5">不計入進度條・不擋大獎</div>`;
+      const noteHtml = t.note ? `<div class="text-[11px] text-[#9CA3AF] border-l-2 border-white/15 pl-2 mt-1">${escapeHtml(t.note)}</div>` : '';
+
+      return `<div class="task-row-wrap ${dimClass} transition" draggable="true" data-kind="task" data-id="${t.id}"><div class="flex-1 rounded-2xl p-4 space-y-2.5 transition ${t.type === 'main' ? meta.cardClass : 'small-task-card'} ${t.done ? 'opacity-55' : ''}"><div class="flex items-start gap-3"><button onclick="toggleTaskComplete('${t.id}')" class="mt-0.5 w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0 border transition ${t.done ? 'bg-[#D4AF37] border-[#D4AF37] text-[#0D0F14] font-black' : 'border-white/25 bg-[#0F131A] hover:border-[#D4AF37]'}">${t.done ? '✓' : ''}</button><div class="flex-1 min-w-0"><div class="flex flex-wrap items-center gap-1.5 mb-1">${t.type === 'main' ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${meta.pill}">${t.category}</span>` : `<span class="text-[11px] font-bold text-[#B8C2D1]">● 小任務</span>`}<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-[#D4AF37]/15 text-[#E5C76B]">+${t.xp || 20} XP</span><button onclick="openTimeWheelAnchor(this, '${t.time || ''}', v => quickUpdateTaskTime('${t.id}', v))" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#0F131A]/80 text-[#CBD5E1] border border-white/10 hover:border-[#D4AF37]/60 transition">${t.time ? '🕒 ' + t.time : '+時間'}</button>${isLow ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#63B3ED]/20 text-[#63B3ED]">⚡ ${t.done ? '低電量完成' : '低電量模式'}</span>` : ''}</div>${titleHtml}${subHtml}${noteHtml}</div></div><div class="flex items-center justify-between pt-2 border-t border-white/[0.06]">${t.type === 'main' ? `<label class="lb-switch-label text-xs text-[#9CA3AF]"><input type="checkbox" ${t.lowBattery ? 'checked' : ''} onchange="toggleSingleLowBattery('${t.id}')" class="lb-switch-input sr-only" /><span class="lb-switch-track"><span class="lb-switch-thumb"></span></span><span>低電量</span></label>` : `<span></span>`}<div class="flex items-center gap-1.5"><div class="flex sm:hidden items-center gap-1 mr-1"><button onclick="moveTodayItem('${t.id}', 'task', -1)" class="w-7 h-7 rounded-lg bg-[#1C212C] text-[11px] font-bold text-[#E5C76B] border border-white/10" title="上移">▲</button><button onclick="moveTodayItem('${t.id}', 'task', 1)" class="w-7 h-7 rounded-lg bg-[#1C212C] text-[11px] font-bold text-[#E5C76B] border border-white/10" title="下移">▼</button></div><button onclick="openReschedulePopover(this, '${t.id}')" class="px-2.5 py-1 rounded-lg bg-[#1C212C] hover:bg-[#252B3A] text-[11px] font-semibold text-[#CBD5E1] border border-white/10">延後改天</button><button onclick="inlineEditingTaskId='${t.id}';renderTodayTab()" class="px-2.5 py-1 rounded-lg bg-[#D4AF37]/12 hover:bg-[#D4AF37]/22 text-[11px] font-bold text-[#E5C76B] border border-[#D4AF37]/35">編輯</button></div></div></div><div class="drag-handle-right hidden sm:flex" title="拖曳排序">⋮⋮</div></div>`;
+    }
+
+    function renderTodayJoyCard(j) {
+      return `<div class="task-row-wrap transition" draggable="true" data-kind="joy" data-id="${j.id}"><div class="flex-1 rounded-2xl px-4 py-3 flex items-center justify-between gap-3 joy-task-card ${j.enjoyed ? 'opacity-55' : ''}"><div class="flex items-center gap-3 min-w-0"><button onclick="toggleJoyEnjoyed('${j.id}')" class="w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0 border transition ${j.enjoyed ? 'bg-[#D6B48E] border-[#D6B48E] text-[#0D0F14] font-black' : 'border-[#D6B48E]/70 bg-[#0F131A]'}">${j.enjoyed ? '✓' : ''}</button><span class="text-sm font-bold truncate ${j.enjoyed ? 'line-through text-[#7A8599]' : 'text-[#DFC2A0]'}">✧ ${escapeHtml(j.name)}</span><span class="px-2 py-0.5 rounded-md text-[10px] font-semibold ${j.enjoyed ? 'bg-white/[0.06] text-[#9CA3AF]' : 'bg-[#D6B48E]/15 text-[#DFC2A0]'}">${j.enjoyed ? '已享受' : '待享受'}</span></div><div class="flex items-center gap-1.5 flex-shrink-0"><div class="flex sm:hidden items-center gap-1"><button onclick="moveTodayItem('${j.id}', 'joy', -1)" class="w-7 h-7 rounded-lg bg-[#1C212C] text-[11px] font-bold text-[#DFC2A0] border border-white/10" title="上移">▲</button><button onclick="moveTodayItem('${j.id}', 'joy', 1)" class="w-7 h-7 rounded-lg bg-[#1C212C] text-[11px] font-bold text-[#DFC2A0] border border-white/10" title="下移">▼</button></div><button onclick="openCalJoyEditPopover(this, '${j.id}')" class="px-2.5 py-1 rounded-lg bg-[#D4AF37]/12 text-[11px] font-bold text-[#E5C76B] border border-[#D4AF37]/35">編輯</button><button onclick="removeRedeemedJoy('${j.id}')" class="px-2.5 py-1 rounded-lg btn-rose-del text-[11px] font-bold">移除</button></div></div><div class="drag-handle-right hidden sm:flex" title="拖曳排序">⋮⋮</div></div>`;
+    }
+
+    function moveTodayItem(id, kind, delta) {
+      const dStr = state.selectedDate;
+      const unified = [
+        ...state.tasks.filter(t => t.date === dStr).map(t => ({ kind: 'task', id: t.id, obj: t, order: t.order ?? 999 })),
+        ...state.redeemedJoys.filter(j => j.date === dStr).map(j => ({ kind: 'joy', id: j.id, obj: j, order: j.order ?? 999 }))
+      ].sort((a, b) => a.order - b.order);
+      const idx = unified.findIndex(x => x.id === id && x.kind === kind), target = idx + delta;
+      if (idx < 0 || target < 0 || target >= unified.length) return;
+      const [moved] = unified.splice(idx, 1); unified.splice(target, 0, moved);
+      unified.forEach((entry, i) => { entry.obj.order = i; });
+      saveState(); renderAll();
+    }
+
+    function onInlineCatChange(taskId, sel) {
+      applyCatSelectBorder(sel);
+      const card = document.getElementById(`editCard_${taskId}`); if (!card) return;
+      Object.values(CAT_META).forEach(m => card.classList.remove(m.cardClass)); card.classList.add(CAT_META[sel.value].cardClass);
+    }
+
+    function saveInlineTaskEdit(taskId) {
+      const t = state.tasks.find(x => x.id === taskId); if (!t) return;
+      const newTitle = document.getElementById(`editTitle_${taskId}`).value.trim(); if (!newTitle) return showToast('任務標題不可為空');
+      t.title = newTitle; const miniEl = document.getElementById(`editMini_${taskId}`); if (miniEl) t.miniText = miniEl.value.trim();
+      t.date = document.getElementById(`editDateBtn_${taskId}`).dataset.val; t.time = document.getElementById(`editTimeBtn_${taskId}`).dataset.val;
+      const catEl = document.getElementById(`editCat_${taskId}`); if (catEl) t.category = catEl.value;
+      const xpEl = document.getElementById(`editXp_${taskId}`); if (xpEl) t.xp = Number(xpEl.value);
+      t.note = document.getElementById(`editNote_${taskId}`).value.trim();
+      inlineEditingTaskId = null; saveState(); renderAll(); showToast('已更新任務內容');
+    }
+
+    function startQuickFieldEdit(taskId, field) { inlineEditingTaskId = taskId; renderTodayTab(); const target = document.getElementById(field === 'mini' ? `editMini_${taskId}` : `editTitle_${taskId}`); if (target) { target.focus(); target.select(); } }
+    function toggleSingleLowBattery(taskId) { const t = state.tasks.find(x => x.id === taskId); if (t) { t.lowBattery = !t.lowBattery; saveState(); renderTodayTab(); } }
+    function quickUpdateTaskTime(taskId, newTime) { const t = state.tasks.find(x => x.id === taskId); if (t) { t.time = newTime; saveState(); renderAll(); } }
+    function rescheduleTask(taskId, newDate) { const t = state.tasks.find(x => x.id === taskId); if (t) { t.date = newDate; saveState(); renderAll(); showToast(`已改期至 ${fmtSlash(newDate)}`); } }
+
+    function attachTodayDragDrop() {
+      const rows = document.querySelectorAll('#todayTaskList .task-row-wrap'); let dragged = null;
+      rows.forEach(row => {
+        row.addEventListener('dragstart', () => { dragged = row; row.classList.add('dragging-row'); });
+        row.addEventListener('dragend', () => { row.classList.remove('dragging-row'); rows.forEach(r => r.classList.remove('drag-insert-top', 'drag-insert-bottom')); });
+        row.addEventListener('dragover', e => {
+          e.preventDefault(); if (row === dragged) return;
+          const rect = row.getBoundingClientRect(), isTop = e.clientY < rect.top + rect.height / 2;
+          row.classList.toggle('drag-insert-top', isTop); row.classList.toggle('drag-insert-bottom', !isTop);
+        });
+        row.addEventListener('dragleave', () => row.classList.remove('drag-insert-top', 'drag-insert-bottom'));
+        row.addEventListener('drop', e => {
+          e.preventDefault(); const isTop = row.classList.contains('drag-insert-top');
+          row.classList.remove('drag-insert-top', 'drag-insert-bottom');
+          if (!dragged || dragged === row) return;
+          const parent = row.parentNode;
+          if (isTop) parent.insertBefore(dragged, row); else parent.insertBefore(dragged, row.nextSibling);
+          Array.from(parent.children).forEach((el, idx) => {
+            const id = el.dataset.id;
+            if (el.dataset.kind === 'task') { const t = state.tasks.find(x => x.id === id); if (t) t.order = idx; }
+            else { const j = state.redeemedJoys.find(x => x.id === id); if (j) j.order = idx; }
+          });
+          saveState();
+        });
+      });
+    }
+
+    function openAddTaskModal(type) {
+      addTaskDraft = { date: state.selectedDate, time: '', recurEnd: '2027-01-31', recurDows: new Set([1, 2, 3, 4, 5]) };
+      document.getElementById('addTaskType').value = type;
+      document.getElementById('addTaskModalTitle').textContent = type === 'main' ? '新增主要任務' : '新增小任務';
+      document.getElementById('addTaskTitle').value = ''; document.getElementById('addTaskMini').value = ''; document.getElementById('addTaskNote').value = '';
+      document.getElementById('addTaskDateBtn').textContent = fmtSlash(addTaskDraft.date); document.getElementById('addTaskTimeBtn').textContent = '不設定';
+      document.getElementById('addTaskRecurMode').value = 'none'; document.getElementById('addTaskRecurEndBtn').textContent = fmtSlash(addTaskDraft.recurEnd);
+      toggleAddTaskRecurUI();
+      document.getElementById('addTaskMiniWrap').classList.toggle('hidden', type !== 'main');
+      document.getElementById('addTaskCatXpWrap').classList.toggle('hidden', type !== 'main');
+      applyCatSelectBorder(document.getElementById('addTaskCat'));
+      document.getElementById('addTaskModal').classList.remove('hidden');
+    }
+
+    function toggleAddTaskRecurUI() {
+      const mode = document.getElementById('addTaskRecurMode').value;
+      document.getElementById('addTaskRecurExtra').classList.toggle('hidden', mode === 'none');
+      document.getElementById('addTaskRecurDows').classList.toggle('hidden', mode !== 'custom');
+    }
+
+    function toggleAddRecurDow(btn) {
+      const d = Number(btn.dataset.rdow);
+      if (addTaskDraft.recurDows.has(d)) addTaskDraft.recurDows.delete(d); else addTaskDraft.recurDows.add(d);
+      btn.className = `add-rdow-btn w-7 h-7 rounded-full text-[11px] font-bold border ${addTaskDraft.recurDows.has(d) ? 'bg-[#D4AF37]/20 text-[#E5C76B] border-[#D4AF37]/50' : 'bg-[#1C212C] text-[#9CA3AF] border-white/10'}`;
+    }
+
+    function submitAddTask(e) {
+      e.preventDefault();
+      const type = document.getElementById('addTaskType').value, title = document.getElementById('addTaskTitle').value.trim(); if (!title) return;
+      const mode = document.getElementById('addTaskRecurMode').value, dates = [addTaskDraft.date];
+      if (mode !== 'none') {
+        let cur = shiftDateStr(addTaskDraft.date, 1), startDow = new Date(addTaskDraft.date + 'T00:00:00').getDay(), guard = 0;
+        while (cur <= addTaskDraft.recurEnd && guard < 180) {
+          const dow = new Date(cur + 'T00:00:00').getDay();
+          if (mode === 'daily' || (mode === 'weekdays' && dow >= 1 && dow <= 5) || (mode === 'weekly' && dow === startDow) || (mode === 'custom' && addTaskDraft.recurDows.has(dow))) dates.push(cur);
+          cur = shiftDateStr(cur, 1); guard++;
+        }
+      }
+      const seriesId = dates.length > 1 ? uid() : undefined;
+      dates.forEach(dStr => state.tasks.push({ id: uid(), seriesId, date: dStr, title, miniText: type === 'main' ? document.getElementById('addTaskMini').value.trim() : '', category: type === 'main' ? document.getElementById('addTaskCat').value : 'AI學習與創作', type, time: addTaskDraft.time, xp: type === 'main' ? Number(document.getElementById('addTaskXp').value) : 10, done: false, lowBattery: false, note: document.getElementById('addTaskNote').value.trim(), order: state.tasks.filter(x => x.date === dStr).length }));
+      closeModal('addTaskModal'); saveState(); renderAll(); showToast(dates.length > 1 ? `已新增重複系列「${title}」（${dates.length} 筆）` : `已新增「${title}」`);
+    }
+
+    function requestDeleteTask(taskId) {
+      const t = state.tasks.find(x => x.id === taskId); if (!t) return;
+      if (t.seriesId) { pendingRecurDelTask = t; document.getElementById('recurDeleteModal').classList.remove('hidden'); return; }
+      const snapshot = [...state.tasks]; state.tasks = state.tasks.filter(x => x.id !== taskId);
+      inlineEditingTaskId = null; closeAllPopovers(); saveState(); renderAll();
+      showUndoToast(`已刪除「${t.title}」`, () => { state.tasks = snapshot; saveState(); renderAll(); showToast('已復原刪除的任務'); });
+    }
+
+    function executeRecurDelete(mode) {
+      const t = pendingRecurDelTask; if (!t) return;
+      const snapshot = [...state.tasks];
+      const seriesTasks = state.tasks.filter(x => x.seriesId === t.seriesId).sort((a, b) => a.date.localeCompare(b.date));
+      const firstId = seriesTasks[0]?.id;
+      if (mode === 'single') state.tasks = state.tasks.filter(x => x.id !== t.id);
+      else if (mode === 'future') state.tasks = state.tasks.filter(x => !(x.seriesId === t.seriesId && x.date >= t.date));
+      else if (mode === 'keepFirst') state.tasks = state.tasks.filter(x => !(x.seriesId === t.seriesId && x.id !== firstId));
+      else state.tasks = state.tasks.filter(x => x.seriesId !== t.seriesId);
+      closeModal('recurDeleteModal'); closeAllPopovers(); inlineEditingTaskId = null; saveState(); renderAll();
+      showUndoToast(`已刪除重複系列「${t.title}」`, () => { state.tasks = snapshot; saveState(); renderAll(); showToast('已復原重複系列任務'); });
+    }
+
+    function toggleBatchPanel() {
+      const body = document.getElementById('batchPanelBody'), hidden = body.classList.toggle('hidden');
+      document.getElementById('batchChevron').textContent = hidden ? '展開 ▾' : '收合 ▴';
+      if (!hidden) applyCatSelectBorder(document.getElementById('batchCategory'));
+    }
+    function updateBatchRangeLabel() {
+      const el = document.getElementById('batchRangeText');
+      if (el) el.textContent = `${fmtSlash(batchRange.start)} ～ ${fmtSlash(batchRange.end)}（${diffDaysInclusive(batchRange.start, batchRange.end)} 天）`;
+    }
+    function renderBatchMonthPills() {
+      document.querySelectorAll('.batch-ym-btn').forEach(btn => {
+        const active = batchSelectedMonths.has(btn.dataset.ym);
+        btn.className = `batch-ym-btn px-3 py-1.5 rounded-xl text-xs font-bold transition ${active ? 'bg-[#D4AF37]/20 text-[#E5C76B] border border-[#D4AF37]/50' : 'bg-[#1C212C] text-[#9CA3AF] border border-white/10'}`;
+      });
+    }
+    function toggleBatchMonth(btn) { const ym = btn.dataset.ym; if (batchSelectedMonths.has(ym)) { if (batchSelectedMonths.size > 1) batchSelectedMonths.delete(ym); } else batchSelectedMonths.add(ym); renderBatchMonthPills(); }
+    function toggleBatchDow(btn) { const d = Number(btn.dataset.dow); if (batchSelectedDows.has(d)) batchSelectedDows.delete(d); else batchSelectedDows.add(d); renderBatchDowBtns(); }
+    function setBatchDowPreset(preset) { batchSelectedDows = new Set({ daily: [0,1,2,3,4,5,6], weekdays: [1,2,3,4,5], weekends: [0,6] }[preset]); renderBatchDowBtns(); }
+    function renderBatchDowBtns() {
+      document.querySelectorAll('.batch-dow-btn').forEach(btn => {
+        const active = batchSelectedDows.has(Number(btn.dataset.dow));
+        btn.className = `batch-dow-btn w-9 h-9 rounded-full text-xs font-bold transition ${active ? 'bg-[#D4AF37]/20 text-[#E5C76B] border border-[#D4AF37]/50' : 'bg-[#1C212C] text-[#9CA3AF] border border-white/10'}`;
+      });
+    }
+    function resetBatchAddForm() { batchTimeVal = ''; document.getElementById('batchTitle').value = ''; document.getElementById('batchMini').value = ''; document.getElementById('batchTimeBtn').textContent = '不設定'; showToast('已清除批次新增欄位'); }
+    function handleBatchAdd(e) {
+      e.preventDefault(); const title = document.getElementById('batchTitle').value.trim();
+      if (!title || batchSelectedDows.size === 0) return showToast('請輸入標題並至少選擇一個星期');
+      const dates = [];
+      if (batchSelectedMonths.size > 0) {
+        Array.from(batchSelectedMonths).sort().forEach(ym => {
+          const [y, m] = ym.split('-').map(Number), days = new Date(y, m, 0).getDate();
+          for (let d = 1; d <= days; d++) if (batchSelectedDows.has(new Date(y, m - 1, d).getDay())) dates.push(`${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`);
+        });
+      } else {
+        let cur = batchRange.start, guard = 0;
+        while (cur <= batchRange.end && guard < 180) { const [y, m, d] = cur.split('-').map(Number); if (batchSelectedDows.has(new Date(y, m - 1, d).getDay())) dates.push(cur); cur = shiftDateStr(cur, 1); guard++; }
+      }
+      if (dates.length === 0) return showToast('所選範圍內沒有符合的日期');
+      const seriesId = uid(), addedIds = [], cat = document.getElementById('batchCategory').value, type = document.getElementById('batchType').value, mini = document.getElementById('batchMini').value.trim(), xp = Number(document.getElementById('batchXp').value);
+      dates.forEach(dStr => { const id = uid(); addedIds.push(id); state.tasks.push({ id, seriesId, date: dStr, title, miniText: mini, category: cat, type, time: batchTimeVal, xp, done: false, lowBattery: false, note: '', order: 99 }); });
+      state.lastBatchIds = addedIds; saveState(); renderAll(); showToast(`已批次生成 ${addedIds.length} 筆「${title}」`);
+    }
+    function undoLastBatchAdd() {
+      if (!state.lastBatchIds || state.lastBatchIds.length === 0) return showToast('沒有可撤銷的上一批紀錄');
+      const set = new Set(state.lastBatchIds); state.tasks = state.tasks.filter(t => !set.has(t.id)); state.lastBatchIds = []; saveState(); renderAll(); showToast('已撤銷上一批批次新增');
+    }
+    function resetBatchDelForm() { document.getElementById('batchDelKeyword').value = ''; document.getElementById('batchDelMonth').value = 'ALL'; showToast('已清除批次刪除條件'); }
+
+    function handleBatchDeleteDirect(mode) {
+      const kw = document.getElementById('batchDelKeyword').value.trim();
+      const ym = document.getElementById('batchDelMonth').value;
+      const matches = state.tasks.filter(t => (ym === 'ALL' || t.date.startsWith(ym)) && (!kw || t.title.includes(kw)));
+      if (matches.length === 0) return showToast('沒有符合條件的任務');
+      const snapshot = [...state.tasks];
+      const ids = new Set(matches.map(t => t.id));
+      const matchedSorted = [...matches].sort((a, b) => a.date.localeCompare(b.date));
+      const firstId = matchedSorted[0]?.id;
+      if (mode === 'single') state.tasks = state.tasks.filter(t => t.id !== firstId);
+      else if (mode === 'future') state.tasks = state.tasks.filter(t => !(ids.has(t.id) && t.date >= TODAY_FIXED));
+      else if (mode === 'keepFirst') state.tasks = state.tasks.filter(t => !(ids.has(t.id) && t.id !== firstId));
+      else state.tasks = state.tasks.filter(t => !ids.has(t.id));
+      const removedCount = snapshot.length - state.tasks.length;
+      if (removedCount === 0) return showToast('此刪除範圍沒有符合的任務');
+      saveState(); renderAll();
+      showUndoToast(`已批次刪除 ${removedCount} 筆任務`, () => { state.tasks = snapshot; saveState(); renderAll(); showToast('已復原批次刪除的任務'); });
+    }
+
+    function switchBatchTab(tab) {
+      document.getElementById('batchAddForm').classList.toggle('hidden', tab !== 'add');
+      document.getElementById('batchEditForm').classList.toggle('hidden', tab !== 'edit');
+      document.getElementById('batchDelForm').classList.toggle('hidden', tab !== 'del');
+      ['Add', 'Edit', 'Del'].forEach(k => {
+        const active = k.toLowerCase() === tab;
+        document.getElementById(`btnBatchTab${k}`).className = active ? 'py-2 rounded-xl text-xs font-extrabold bg-[#D4AF37] text-[#0D0F14] transition' : 'py-2 rounded-xl text-xs font-bold bg-[#1C212C] text-[#9CA3AF] border border-white/10 transition';
+      });
+    }
+    function resetBatchEditForm() { batchEditTimeVal = ''; ['batchEditKeyword','batchEditNewTitle','batchEditNewMini','batchEditCategory','batchEditXp','batchEditNewNote'].forEach(id => document.getElementById(id).value = ''); document.getElementById('batchEditMonth').value = 'ALL'; document.getElementById('batchEditTimeBtn').textContent = '不變更'; showToast('已清除批次修改欄位'); }
+    function handleBatchEdit() {
+      const kw = document.getElementById('batchEditKeyword').value.trim(), ym = document.getElementById('batchEditMonth').value;
+      if (!kw) return showToast('請先輸入篩選關鍵字');
+      const newTitle = document.getElementById('batchEditNewTitle').value.trim(), newMini = document.getElementById('batchEditNewMini').value.trim(), newCat = document.getElementById('batchEditCategory').value, newXp = document.getElementById('batchEditXp').value, newNote = document.getElementById('batchEditNewNote').value.trim();
+      if (!newTitle && !newMini && !newCat && !batchEditTimeVal && !newXp && !newNote) return showToast('請至少填寫一項要修改的新內容');
+      const snapshot = JSON.parse(JSON.stringify(state.tasks)); let count = 0;
+      state.tasks.forEach(t => { if ((ym === 'ALL' || t.date.startsWith(ym)) && t.title.includes(kw)) { if (newTitle) t.title = newTitle; if (newMini) t.miniText = newMini; if (newCat) t.category = newCat; if (batchEditTimeVal === '__CLEAR__') t.time = ''; else if (batchEditTimeVal) t.time = batchEditTimeVal; if (newXp) t.xp = Number(newXp); if (newNote) t.note = newNote; count++; } });
+      if (count === 0) return showToast('沒有符合條件的任務可修改');
+      saveState(); renderAll(); showUndoToast(`已批次修改 ${count} 筆任務`, () => { state.tasks = snapshot; saveState(); renderAll(); showToast('已復原批次修改'); });
+    }
+
+    function setCalViewMode(mode) { state.calViewMode = mode; saveState(); renderCalendarTab(); }
+    function shiftCalMonth(delta) { const [y, m] = state.calMonth.split('-').map(Number), dt = new Date(y, m - 1 + delta, 1); state.calMonth = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`; saveState(); renderCalendarTab(); }
+    function shiftCalWeek(delta) { state.calWeekStart = shiftDateStr(state.calWeekStart, delta); saveState(); renderCalendarTab(); }
+    function jumpCalToday() { state.calMonth = TODAY_FIXED.slice(0, 7); state.calWeekStart = TODAY_FIXED; state.selectedDate = TODAY_FIXED; saveState(); renderCalendarTab(); }
+
+    function renderCalendarTab() {
+      const isMonth = state.calViewMode !== 'week7';
+      document.getElementById('btnCalMonthMode').className = isMonth ? 'px-3 py-1 rounded-lg text-xs font-bold bg-[#D4AF37] text-[#0D0F14]' : 'px-3 py-1 rounded-lg text-xs font-bold text-[#9CA3AF]';
+      document.getElementById('btnCalWeekMode').className = !isMonth ? 'px-3 py-1 rounded-lg text-xs font-bold bg-[#D4AF37] text-[#0D0F14]' : 'px-3 py-1 rounded-lg text-xs font-bold text-[#9CA3AF]';
+      document.getElementById('calMonthNav').classList.toggle('hidden', !isMonth);
+      document.getElementById('calWeekNav').classList.toggle('hidden', isMonth);
+      document.getElementById('calMonthGridWrap').classList.toggle('hidden', !isMonth);
+      document.getElementById('calWeekGridWrap').classList.toggle('hidden', isMonth);
+
+      if (isMonth) {
+        const [y, m] = state.calMonth.split('-').map(Number), offset = monFirstOffset(y, m), days = new Date(y, m, 0).getDate();
+        document.getElementById('calMonthTitle').textContent = `${y}年${String(m).padStart(2, '0')}月`;
+        let html = '';
+        for (let i = 0; i < offset; i++) html += `<div class="min-h-[110px] rounded-xl bg-white/[0.02]"></div>`;
+        for (let d = 1; d <= days; d++) html += renderCalendarDayCell(`${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`, d);
+        document.getElementById('calMonthGrid').innerHTML = html;
+      } else {
+        const endStr = shiftDateStr(state.calWeekStart, 6);
+        document.getElementById('calWeekRange').textContent = `${fmtSlash(state.calWeekStart).slice(5)} - ${fmtSlash(endStr).slice(5)}`;
+        let html = '';
+        for (let i = 0; i < 7; i++) { const ds = shiftDateStr(state.calWeekStart, i); html += renderCalendarDayCell(ds, ds.slice(5).replace('-', '/')); }
+        document.getElementById('calWeekGrid').innerHTML = html;
+      }
+      renderCalWorkbench();
+      attachCalendarDragDrop();
+    }
+
+    function renderCalendarDayCell(dStr, dayLabel) {
+      const unified = [
+        ...state.tasks.filter(t => t.date === dStr).map(t => ({ kind: 'task', data: t, order: t.order ?? 999 })),
+        ...state.redeemedJoys.filter(j => j.date === dStr).map(j => ({ kind: 'joy', data: j, order: j.order ?? 999 }))
+      ].sort((a, b) => a.order - b.order);
+
+      const mains = unified.filter(x => x.kind === 'task' && x.data.type === 'main').map(x => x.data);
+      const allClear = mains.length > 0 && mains.every(t => t.done);
+      const isSelected = dStr === state.selectedDate;
+      const isToday = dStr === TODAY_FIXED;
+      const cellBorderCls = allClear
+        ? 'border-[#D4AF37]/70 bg-[#D4AF37]/[0.04]'
+        : (isToday || isSelected)
+          ? 'border-2 border-[#E5C76B] bg-[#12161E]'
+          : 'border border-white/[0.06] bg-[#12161E]';
+
+      return `
+        <div data-cal-date="${dStr}" class="cal-day-cell min-h-[114px] rounded-xl p-2 flex flex-col gap-1 transition ${cellBorderCls}">
+          <div class="flex items-center justify-between mb-0.5">
+            <button onclick="state.selectedDate='${dStr}';saveState();renderCalendarTab()" class="text-xs font-extrabold ${(isToday || isSelected) ? 'text-[#E5C76B]' : 'text-[#F3F4F6]'} hover:text-[#E5C76B]">${dayLabel}</button>
+            <div class="flex items-center gap-1">
+              ${allClear ? '<span class="text-[#E5C76B] text-[10px]">★</span>' : ''}
+              <button onclick="state.selectedDate='${dStr}';openAddTaskModal('main')" class="w-4 h-4 rounded bg-white/[0.06] hover:bg-[#D4AF37]/30 text-[10px] text-[#9CA3AF] hover:text-[#E5C76B] flex items-center justify-center">＋</button>
+            </div>
+          </div>
+          ${unified.map(item => {
+            if (item.kind === 'joy') {
+              const j = item.data;
+              return `<button draggable="true" data-drag-kind="joy" data-drag-id="${j.id}" data-drag-date="${dStr}" onclick="openCalJoyEditPopover(this, '${j.id}')" class="cal-item-pill w-full text-left px-1.5 py-1 rounded-md text-[11px] font-semibold truncate border border-dashed border-[#D6B48E]/55 text-[#DFC2A0] bg-[#D6B48E]/[0.08] ${j.enjoyed ? 'line-through opacity-50' : ''}">✧ ${escapeHtml(j.name)}</button>`;
+            }
+            const t = item.data, meta = CAT_META[t.category] || CAT_META['AI學習與創作'];
+            const cls = t.type === 'main' ? `${meta.calBg} border` : 'text-[#B8C2D1] bg-white/[0.04] border border-white/[0.08]';
+            return `<button draggable="true" data-drag-kind="task" data-drag-id="${t.id}" data-drag-date="${dStr}" onclick="openCalTaskEditPopover(this, '${t.id}')" class="cal-item-pill w-full text-left px-1.5 py-1 rounded-md text-[11px] font-semibold truncate transition ${cls} ${t.done ? 'line-through opacity-55' : ''}">${t.type === 'small' ? '● ' : ''}${escapeHtml(t.title)}</button>`;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderCalWorkbench() {
+      const dStr = state.selectedDate;
+      const titleEl = document.getElementById('calChecklistDateTitle'); if (titleEl) titleEl.textContent = fmtSlash(dStr);
+      const unified = [
+        ...state.tasks.filter(t => t.date === dStr).map(t => ({ kind: 'task', data: t, order: t.order ?? 999 })),
+        ...state.redeemedJoys.filter(j => j.date === dStr).map(j => ({ kind: 'joy', data: j, order: j.order ?? 999 }))
+      ].sort((a, b) => a.order - b.order);
+
+      const checkEl = document.getElementById('calDayChecklist');
+      if (checkEl) {
+        checkEl.innerHTML = unified.length === 0
+          ? `<div class="rounded-xl p-4 text-center text-xs text-[#9CA3AF] bg-[#0F131A]/60 border border-white/[0.05]">這天目前沒有項目</div>`
+          : unified.map(item => {
+              if (item.kind === 'joy') {
+                const j = item.data;
+                return `<div draggable="true" data-drag-kind="joy" data-drag-id="${j.id}" data-drag-date="${dStr}" class="cal-check-row rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 joy-task-card cursor-grab ${j.enjoyed ? 'opacity-55' : ''}"><div class="flex items-center gap-2.5 min-w-0 flex-1"><button onclick="toggleJoyEnjoyed('${j.id}')" class="w-5 h-5 rounded-md border flex items-center justify-center text-[10px] flex-shrink-0 ${j.enjoyed ? 'bg-[#D6B48E] border-[#D6B48E] text-[#0D0F14] font-black' : 'border-[#D6B48E]/70'}">${j.enjoyed ? '✓' : ''}</button><span class="text-xs font-bold truncate ${j.enjoyed ? 'line-through text-[#7A8599]' : 'text-[#DFC2A0]'}">✧ ${escapeHtml(j.name)}</span></div><button onclick="openCalJoyEditPopover(this, '${j.id}')" class="px-2.5 py-1 rounded-lg bg-[#D4AF37]/12 text-[#E5C76B] border border-[#D4AF37]/35 text-[11px] font-bold flex-shrink-0">編輯</button></div>`;
+              }
+              const t = item.data, meta = CAT_META[t.category] || CAT_META['AI學習與創作'];
+              const rowCls = t.type === 'main' ? `${meta.softBorder} border` : 'border border-white/15 bg-white/[0.04]';
+              return `<div draggable="true" data-drag-kind="task" data-drag-id="${t.id}" data-drag-date="${dStr}" class="cal-check-row rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 cursor-grab ${rowCls} ${t.done ? 'opacity-55' : ''}"><div class="flex items-center gap-2.5 min-w-0 flex-1"><button onclick="toggleTaskComplete('${t.id}')" class="w-5 h-5 rounded-md border flex items-center justify-center text-[10px] flex-shrink-0 ${t.done ? 'bg-[#D4AF37] border-[#D4AF37] text-[#0D0F14] font-black' : 'border-white/25'}">${t.done ? '✓' : ''}</button>${t.time ? `<span class="text-[11px] font-semibold text-[#9CA3AF] tabular-nums flex-shrink-0">${t.time}</span>` : ''}<span class="text-xs font-semibold truncate ${t.done ? 'line-through text-[#7A8599]' : 'text-[#F3F4F6]'}">${t.type === 'small' ? '● ' : ''}${escapeHtml(t.title)}</span></div><button onclick="openCalTaskEditPopover(this, '${t.id}')" class="px-2.5 py-1 rounded-lg bg-[#D4AF37]/12 text-[#E5C76B] border border-[#D4AF37]/35 text-[11px] font-bold flex-shrink-0">編輯</button></div>`;
+            }).join('');
+      }
+
+      const trayEl = document.getElementById('calJoyTray');
+      if (trayEl) {
+        const unscheduled = state.redeemedJoys.filter(j => !j.enjoyed && !j.date);
+        const groups = [], gmap = new Map();
+        unscheduled.forEach(j => { if (!gmap.has(j.name)) { const g = { name: j.name, ids: [] }; gmap.set(j.name, g); groups.push(g); } gmap.get(j.name).ids.push(j.id); });
+        trayEl.innerHTML = groups.length === 0
+          ? `<div class="rounded-xl p-4 text-center text-xs text-[#9CA3AF] bg-[#0F131A]/60 border border-white/[0.05]">沒有待排程的小確幸</div>`
+          : groups.map(g => `<div draggable="true" data-drag-kind="trayJoy" data-drag-id="${g.ids[0]}" class="cal-tray-joy rounded-xl px-3 py-2 joy-task-card flex items-center justify-between gap-2 cursor-grab"><span class="text-xs font-bold text-[#DFC2A0] truncate">✧ ${escapeHtml(g.name)} ${g.ids.length > 1 ? `<span class="text-[10px] opacity-80">×${g.ids.length}</span>` : ''}</span><button onclick="scheduleSingleJoy('${g.ids[0]}', state.selectedDate)" class="px-2 py-0.5 rounded-md bg-[#D6B48E]/20 text-[#DFC2A0] text-[10px] font-bold flex-shrink-0">＋當天</button></div>`).join('');
+      }
+    }
+
+    function moveUnifiedItemToTarget(payload, targetDate, targetId, targetKind, insertBefore) {
+      if (!payload) return;
+      const movedObj = payload.kind === 'task'
+        ? state.tasks.find(x => x.id === payload.id)
+        : state.redeemedJoys.find(x => x.id === payload.id);
+      if (!movedObj) return;
+      movedObj.date = targetDate;
+
+      const unified = [
+        ...state.tasks.filter(t => t.date === targetDate).map(t => ({ kind: 'task', id: t.id, obj: t, order: t.order ?? 999 })),
+        ...state.redeemedJoys.filter(j => j.date === targetDate).map(j => ({ kind: 'joy', id: j.id, obj: j, order: j.order ?? 999 }))
+      ].sort((a, b) => a.order - b.order);
+
+      const curIdx = unified.findIndex(x => x.id === movedObj.id && x.kind === (payload.kind === 'task' ? 'task' : 'joy'));
+      let movedEntry;
+      if (curIdx >= 0) [movedEntry] = unified.splice(curIdx, 1);
+      else movedEntry = { kind: payload.kind === 'task' ? 'task' : 'joy', id: movedObj.id, obj: movedObj };
+
+      if (!targetId) unified.push(movedEntry);
+      else {
+        const tgtIdx = unified.findIndex(x => x.id === targetId && x.kind === targetKind);
+        if (tgtIdx < 0) unified.push(movedEntry);
+        else unified.splice(insertBefore ? tgtIdx : tgtIdx + 1, 0, movedEntry);
+      }
+      unified.forEach((entry, i) => { entry.obj.order = i; });
+      saveState(); renderAll();
+    }
+
+    function attachCalendarDragDrop() {
+      const clearHighlights = () => document.querySelectorAll('.drag-insert-top, .drag-insert-bottom, .cal-day-drop-active').forEach(n => n.classList.remove('drag-insert-top', 'drag-insert-bottom', 'cal-day-drop-active'));
+
+      document.querySelectorAll('.cal-item-pill, .cal-tray-joy, .cal-check-row').forEach(el => {
+        el.addEventListener('dragstart', e => {
+          e.stopPropagation();
+          dragPayload = { kind: el.dataset.dragKind, id: el.dataset.dragId };
+          el.classList.add('opacity-45');
+        });
+        el.addEventListener('dragend', () => { el.classList.remove('opacity-45'); clearHighlights(); dragPayload = null; });
+      });
+
+      document.querySelectorAll('.cal-item-pill').forEach(pill => {
+        pill.addEventListener('dragover', e => {
+          e.preventDefault(); e.stopPropagation(); clearHighlights();
+          const rect = pill.getBoundingClientRect();
+          pill.classList.add(e.clientY < rect.top + rect.height / 2 ? 'drag-insert-top' : 'drag-insert-bottom');
+        });
+        pill.addEventListener('drop', e => {
+          e.preventDefault(); e.stopPropagation();
+          const isTop = pill.classList.contains('drag-insert-top');
+          clearHighlights();
+          moveUnifiedItemToTarget(dragPayload, pill.dataset.dragDate, pill.dataset.dragId, pill.dataset.dragKind, isTop);
+          dragPayload = null;
+        });
+      });
+
+      document.querySelectorAll('.cal-check-row').forEach(row => {
+        row.addEventListener('dragover', e => {
+          e.preventDefault(); e.stopPropagation(); clearHighlights();
+          const rect = row.getBoundingClientRect();
+          row.classList.add(e.clientY < rect.top + rect.height / 2 ? 'drag-insert-top' : 'drag-insert-bottom');
+        });
+        row.addEventListener('drop', e => {
+          e.preventDefault(); e.stopPropagation();
+          const isTop = row.classList.contains('drag-insert-top');
+          clearHighlights();
+          moveUnifiedItemToTarget(dragPayload, state.selectedDate, row.dataset.dragId, row.dataset.dragKind, isTop);
+          dragPayload = null;
+        });
+      });
+
+      document.querySelectorAll('.cal-day-cell').forEach(cell => {
+        cell.addEventListener('dragover', e => { e.preventDefault(); cell.classList.add('cal-day-drop-active'); });
+        cell.addEventListener('dragleave', () => cell.classList.remove('cal-day-drop-active'));
+        cell.addEventListener('drop', e => {
+          e.preventDefault(); clearHighlights();
+          moveUnifiedItemToTarget(dragPayload, cell.dataset.calDate, null, null, false);
+          dragPayload = null;
+        });
+      });
+
+      const listWrap = document.getElementById('calDayChecklistWrap');
+      if (listWrap) {
+        listWrap.ondragover = e => e.preventDefault();
+        listWrap.ondrop = e => {
+          e.preventDefault(); clearHighlights();
+          if (dragPayload) { moveUnifiedItemToTarget(dragPayload, state.selectedDate, null, null, false); dragPayload = null; }
+        };
+      }
+    }
+
+    function openCalTaskEditPopover(anchorEl, taskId) {
+      closeAllPopovers('calTaskEditPopover');
+      const t = state.tasks.find(x => x.id === taskId); if (!t) return;
+      const pop = document.getElementById('calTaskEditPopover');
+      pop.innerHTML = `<div class="flex items-center justify-between mb-3"><span class="text-sm font-extrabold text-[#E5C76B]">編輯任務</span><button type="button" onclick="document.getElementById('calTaskEditPopover').classList.add('hidden')" class="w-7 h-7 rounded-full bg-[#1C212C] text-[#9CA3AF] font-bold">✕</button></div><div class="space-y-2.5"><input id="ceTitle" type="text" value="${escapeAttr(t.title)}" class="w-full px-3 py-2 rounded-xl text-xs font-bold dark-input" />${t.type === 'main' ? `<input id="ceMini" type="text" value="${escapeAttr(t.miniText || '')}" placeholder="低電量目標..." class="w-full px-3 py-2 rounded-xl text-xs dark-input" />` : ''}<div class="grid grid-cols-2 gap-2"><button type="button" id="ceDateBtn" data-val="${t.date}" onclick="openMiniCalAnchor(this, this.dataset.val, d => { const el=document.getElementById('ceDateBtn'); el.dataset.val = d; el.textContent = '📅 ' + fmtSlash(d); })" class="px-2.5 py-2 rounded-xl text-xs text-left dark-input">📅 ${fmtSlash(t.date)}</button><button type="button" id="ceTimeBtn" data-val="${t.time || ''}" onclick="openTimeWheelAnchor(this, this.dataset.val, v => { const el=document.getElementById('ceTimeBtn'); el.dataset.val = v; el.textContent = v ? '🕒 ' + v : '🕒 不設定'; })" class="px-2.5 py-2 rounded-xl text-xs text-left dark-input">${t.time ? '🕒 ' + t.time : '🕒 不設定'}</button></div>${t.type === 'main' ? `<div class="grid grid-cols-2 gap-2"><select id="ceCat" onchange="applyCatSelectBorder(this)" class="px-2.5 py-2 rounded-xl text-xs dark-input">${Object.keys(CAT_META).map(c => `<option value="${c}" ${c === t.category ? 'selected' : ''}>${c}</option>`).join('')}</select><select id="ceXp" class="px-2.5 py-2 rounded-xl text-xs dark-input">${[10, 20, 30, 50].map(x => `<option value="${x}" ${Number(t.xp) === x ? 'selected' : ''}>${x} XP</option>`).join('')}</select></div>` : ''}<textarea id="ceNote" rows="2" placeholder="備註..." class="w-full px-3 py-2 rounded-xl text-xs dark-input">${escapeHtml(t.note || '')}</textarea><div class="grid grid-cols-2 gap-2 pt-1"><button type="button" onclick="document.getElementById('calTaskEditPopover').classList.add('hidden')" class="py-2 rounded-xl btn-pale-cancel text-xs font-bold">取消</button><button type="button" id="ceSaveBtn" class="py-2 rounded-xl bg-[#D4AF37] hover:bg-[#E5C76B] text-[#0D0F14] text-xs font-extrabold">儲存</button></div><div class="grid grid-cols-2 gap-2"><button type="button" onclick="requestDeleteTask('${t.id}')" class="py-2 rounded-xl btn-rose-del text-xs font-bold">刪除</button><button type="button" id="ceToggleDoneBtn" class="py-2 rounded-xl btn-reward-close text-xs font-extrabold">${t.done ? '取消完成' : '標記完成'}</button></div></div>`;
+      const catSel = pop.querySelector('#ceCat'); if (catSel) applyCatSelectBorder(catSel);
+      pop.querySelector('#ceSaveBtn').onclick = () => {
+        const nt = pop.querySelector('#ceTitle').value.trim(); if (!nt) return showToast('標題不可為空');
+        t.title = nt; const mEl = pop.querySelector('#ceMini'); if (mEl) t.miniText = mEl.value.trim();
+        t.date = pop.querySelector('#ceDateBtn').dataset.val; t.time = pop.querySelector('#ceTimeBtn').dataset.val;
+        if (catSel) t.category = catSel.value; const xEl = pop.querySelector('#ceXp'); if (xEl) t.xp = Number(xEl.value);
+        t.note = pop.querySelector('#ceNote').value.trim();
+        pop.classList.add('hidden'); saveState(); renderAll(); showToast('已儲存修改');
+      };
+      pop.querySelector('#ceToggleDoneBtn').onclick = () => { pop.classList.add('hidden'); toggleTaskComplete(t.id); };
+      clampPopover(pop, anchorEl);
+    }
+
+    function openCalJoyEditPopover(anchorEl, joyId) {
+      closeAllPopovers('calJoyEditPopover');
+      const j = state.redeemedJoys.find(x => x.id === joyId); if (!j) return;
+      const pop = document.getElementById('calJoyEditPopover');
+      let draftDate = j.date || TODAY_FIXED, calOpen = false, calYm = draftDate.slice(0, 7);
+      function renderPop() {
+        let calHtml = '';
+        if (calOpen) {
+          const [y, m] = calYm.split('-').map(Number), offset = monFirstOffset(y, m), days = new Date(y, m, 0).getDate();
+          let grid = '';
+          for (let i = 0; i < offset; i++) grid += `<div></div>`;
+          for (let d = 1; d <= days; d++) { const ds = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`; grid += `<button type="button" data-jds="${ds}" class="h-7 rounded-lg text-xs font-bold ${ds === draftDate ? 'bg-[#D6B48E] text-[#0D0F14]' : 'hover:bg-white/10 text-[#F3F4F6]'}">${d}</button>`; }
+          calHtml = `<div class="rounded-xl bg-[#0F131A] border border-white/10 p-2.5 space-y-1.5"><div class="flex items-center justify-between gap-1"><button type="button" id="jcPrev" class="w-6 h-6 rounded bg-[#1C212C] text-[#CBD5E1] text-xs font-bold">‹</button><span class="text-xs font-bold text-[#DFC2A0]">${y}年${m}月</span><div class="flex items-center gap-1"><button type="button" id="jcToday" class="px-1.5 h-6 rounded bg-[#D6B48E]/15 text-[#DFC2A0] border border-[#D6B48E]/40 text-[10px] font-bold">今天</button><button type="button" id="jcNext" class="w-6 h-6 rounded bg-[#1C212C] text-[#CBD5E1] text-xs font-bold">›</button></div></div><div class="grid grid-cols-7 text-center text-[10px] text-[#9CA3AF]"><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div><div>日</div></div><div class="grid grid-cols-7 gap-1">${grid}</div></div>`;
+        }
+        pop.innerHTML = `<div class="flex items-center justify-between mb-3"><span class="text-sm font-extrabold text-[#DFC2A0]">✧ 編輯小確幸</span><button type="button" onclick="document.getElementById('calJoyEditPopover').classList.add('hidden')" class="w-7 h-7 rounded-full bg-[#1C212C] text-[#9CA3AF] font-bold">✕</button></div><div class="space-y-2.5"><input id="cjName" type="text" value="${escapeAttr(j.name)}" class="w-full px-3 py-2 rounded-xl text-xs font-bold dark-input" /><button type="button" id="cjDateToggle" class="w-full px-3 py-2 rounded-xl text-xs text-left dark-input flex items-center justify-between"><span>📅 ${fmtSlash(draftDate)}</span><span class="text-[10px] text-[#9CA3AF]">${calOpen ? '▴' : '▾'}</span></button>${calHtml}<div class="grid grid-cols-2 gap-2 pt-1"><button type="button" id="cjToggleEnjoy" class="py-2 rounded-xl btn-joy-milk text-xs font-bold">${j.enjoyed ? '取消已享受' : '✓ 標記已享受'}</button><button type="button" id="cjSave" class="py-2 rounded-xl bg-[#D4AF37] text-[#0D0F14] text-xs font-extrabold">儲存</button></div><button type="button" id="cjRemove" class="w-full py-2 rounded-xl btn-rose-del text-xs font-bold">移除（未享受退幣）</button></div>`;
+        pop.querySelector('#cjDateToggle').onclick = () => { calOpen = !calOpen; renderPop(); clampPopover(pop, anchorEl); };
+        if (calOpen) {
+          pop.querySelector('#jcPrev').onclick = () => { const dt = new Date(Number(calYm.slice(0,4)), Number(calYm.slice(5,7)) - 2, 1); calYm = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}`; renderPop(); };
+          pop.querySelector('#jcNext').onclick = () => { const dt = new Date(Number(calYm.slice(0,4)), Number(calYm.slice(5,7)), 1); calYm = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}`; renderPop(); };
+          pop.querySelector('#jcToday').onclick = () => { draftDate = TODAY_FIXED; calOpen = false; renderPop(); clampPopover(pop, anchorEl); };
+          pop.querySelectorAll('[data-jds]').forEach(b => b.onclick = () => { draftDate = b.dataset.jds; calOpen = false; renderPop(); clampPopover(pop, anchorEl); });
+        }
+        pop.querySelector('#cjToggleEnjoy').onclick = () => { toggleJoyEnjoyed(j.id); pop.classList.add('hidden'); };
+        pop.querySelector('#cjSave').onclick = () => { const nn = pop.querySelector('#cjName').value.trim(); if (nn) j.name = nn; j.date = draftDate; pop.classList.add('hidden'); saveState(); renderAll(); showToast('已更新小確幸'); };
+        pop.querySelector('#cjRemove').onclick = () => { pop.classList.add('hidden'); removeRedeemedJoy(j.id); };
+      }
+      renderPop(); clampPopover(pop, anchorEl);
+    }
+
+    function generateStampSvg(idx, unlocked) {
+      const palettes = [['#E5C76B', '#34D399', '#DFC2A0'], ['#E5C76B', '#7C8CF8', '#FBBF24'], ['#E5C76B', '#C084FC', '#63B3ED']];
+      const [c1, c2, c3] = palettes[idx % palettes.length];
+      if (!unlocked) return `<svg viewBox="0 0 64 64" class="w-full h-full opacity-30"><rect x="4" y="4" width="56" height="56" rx="12" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-dasharray="5 4"/><text x="32" y="40" text-anchor="middle" fill="#9CA3AF" font-size="22" font-weight="bold">?</text></svg>`;
+      const s = idx % 6; let inner = '';
+      if (s === 0) inner = `<path d="M32 8 L50 32 L32 56 L14 32 Z" fill="${c2}" fill-opacity="0.24" stroke="${c1}" stroke-width="2.6"/><circle cx="32" cy="32" r="7" fill="${c3}"/>`;
+      else if (s === 1) inner = `<circle cx="32" cy="32" r="22" fill="${c2}" fill-opacity="0.2" stroke="${c1}" stroke-width="2.6"/><path d="M32 16 V32 L44 39" fill="none" stroke="${c3}" stroke-width="3" stroke-linecap="round"/>`;
+      else if (s === 2) inner = `<path d="M25 10 H39 L35 28 L44 48 L32 56 L20 48 L29 28 Z" fill="${c1}" fill-opacity="0.22" stroke="${c1}" stroke-width="2.4"/><line x1="18" y1="32" x2="46" y2="32" stroke="${c2}" stroke-width="3.2" stroke-linecap="round"/><circle cx="46" cy="32" r="4" fill="${c3}"/>`;
+      else if (s === 3) inner = `<circle cx="32" cy="32" r="23" fill="${c1}" fill-opacity="0.14" stroke="${c1}" stroke-width="2.4"/><circle cx="32" cy="32" r="14" fill="none" stroke="${c2}" stroke-width="2" stroke-dasharray="4 2"/><circle cx="32" cy="32" r="6" fill="${c3}"/>`;
+      else if (s === 4) inner = `<polygon points="32,6 39,23 58,23 43,35 49,54 32,42 15,54 21,35 6,23 25,23" fill="${c2}" fill-opacity="0.24" stroke="${c1}" stroke-width="2.4"/><circle cx="32" cy="32" r="5" fill="${c3}"/>`;
+      else inner = `<rect x="13" y="11" width="38" height="42" rx="6" fill="${c2}" fill-opacity="0.2" stroke="${c1}" stroke-width="2.4"/><line x1="20" y1="22" x2="44" y2="22" stroke="${c3}" stroke-width="2.6"/><line x1="20" y1="32" x2="40" y2="32" stroke="${c1}" stroke-width="2"/><circle cx="42" cy="43" r="4.5" fill="${c3}"/>`;
+      return `<svg viewBox="0 0 64 64" class="w-full h-full"><rect x="3" y="3" width="58" height="58" rx="12" fill="none" stroke="${c1}" stroke-width="1.8" stroke-opacity="0.7"/>${inner}</svg>`;
+    }
+
+    function renderRewardsTab() {
+      const unlockedCount = Math.min(60, state.totalMainDone || 0);
+      document.getElementById('stampProgressPill').textContent = `${unlockedCount} / 60`;
+      document.getElementById('stampGrid').innerHTML = STAMP_NAMES.map((name, i) => {
+        const unlocked = i < unlockedCount;
+        return `<button onclick="openStampDetail(${i})" class="polaroid-card text-center ${unlocked ? 'cursor-pointer' : 'opacity-60'}"><div class="polaroid-frame">${generateStampSvg(i, unlocked)}</div><div class="text-[11px] font-bold mt-1.5 truncate ${unlocked ? 'text-[#F3F4F6]' : 'text-[#6B7280]'}">${unlocked ? name : `NO.${String(i + 1).padStart(2, '0')}`}</div></button>`;
+      }).join('');
+
+      document.getElementById('shopGrid').innerHTML = state.shop.map(item => `<div class="rounded-2xl p-3 bg-[#12161E] border border-white/[0.07] flex items-center justify-between gap-2"><div class="min-w-0"><div class="text-xs font-bold text-[#F3F4F6] truncate">${escapeHtml(item.name)}</div><div class="text-[11px] font-bold text-[#E5C76B] mt-0.5">● ${item.cost} 金幣</div></div><div class="flex items-center gap-1.5 flex-shrink-0"><button onclick="openShopEditModal('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-[#1C212C] text-[11px] font-bold text-[#CBD5E1]">編輯</button><button onclick="redeemShopItem('${item.id}')" class="px-3 py-1.5 rounded-lg bg-[#D4AF37] hover:bg-[#E5C76B] text-[#0D0F14] text-xs font-extrabold transition">兌換</button></div></div>`).join('');
+
+      const activeJoys = state.redeemedJoys.filter(j => !j.enjoyed), groups = [], gmap = new Map();
+      activeJoys.forEach(j => { const key = `${j.name}__${j.date || ''}`; if (!gmap.has(key)) { const g = { key, name: j.name, date: j.date || '', cost: j.cost, ids: [] }; gmap.set(key, g); groups.push(g); } gmap.get(key).ids.push(j.id); });
+      const listEl = document.getElementById('redeemedJoysList');
+      listEl.innerHTML = groups.length === 0
+        ? `<div class="rounded-xl p-5 text-center text-xs text-[#9CA3AF] bg-[#12161E] border border-white/[0.05]">目前沒有待安排的小確幸，去上面挑一個犒賞自己吧 ✧</div>`
+        : groups.map(g => { const sid = g.ids[0]; return `<div class="rounded-xl px-3.5 py-2.5 bg-[#12161E] border border-white/[0.07] flex items-center justify-between gap-2"><div class="flex items-center gap-2.5 min-w-0"><input type="checkbox" ${selectedJoyBatchIds.has(sid) ? 'checked' : ''} onchange="toggleJoyBatchSelect('${sid}', this.checked)" class="w-4 h-4 accent-[#D6B48E] cursor-pointer" /><div class="min-w-0 flex flex-wrap items-center gap-1.5"><span class="text-xs font-bold ${g.date ? 'text-[#DFC2A0]' : 'text-[#E5C76B]'}">✧ ${escapeHtml(g.name)}</span>${g.ids.length > 1 ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-[#D6B48E]/20 text-[#DFC2A0]">×${g.ids.length}</span>` : ''}<span class="text-[11px] text-[#9CA3AF]">${g.date ? '已排入 ' + fmtSlash(g.date) : '待排程'} · ${g.cost} 金幣</span></div></div><div class="flex items-center gap-1.5 flex-shrink-0"><button onclick="openMiniCalAnchor(this, '${g.date || TODAY_FIXED}', d => scheduleSingleJoy('${sid}', d))" class="px-2.5 py-1 rounded-lg bg-[#D4AF37]/15 text-[#E5C76B] border border-[#D4AF37]/35 text-[11px] font-bold">${g.date ? '改期' : '排入日期'}</button><button onclick="removeRedeemedJoy('${sid}')" class="px-2.5 py-1 rounded-lg btn-rose-del text-[11px] font-bold">移除</button></div></div>`; }).join('');
+    }
+
+    function openStampDetail(idx) {
+      const unlocked = idx < (state.totalMainDone || 0), name = STAMP_NAMES[idx];
+      document.getElementById('smSerial').textContent = `NO.${String(idx + 1).padStart(2, '0')}`;
+      document.getElementById('smSvg').innerHTML = generateStampSvg(idx, unlocked);
+      document.getElementById('smTitle').textContent = unlocked ? name : '尚未解鎖';
+      document.getElementById('smSub').textContent = unlocked ? `已蓋章典藏・累計完成 ${idx + 1} 個主要任務` : `累計完成 ${idx + 1} 個主要任務即可解鎖`;
+      document.getElementById('smQuote').textContent = unlocked ? '「又解鎖一枚新印記！今晚的溫柔全額留給你。」' : '繼續一步步升級，解鎖這枚專屬藏書印吧。';
+      document.getElementById('smGifBtn').classList.toggle('hidden', !unlocked);
+      if (unlocked) currentStampPrompt = buildMaleGifPrompt(getDailyMale(state.selectedDate), `溫柔微笑並自然融入「${name}」藏書印主題元素`);
+      document.getElementById('stampModal').classList.remove('hidden');
+    }
+
+    function openShopEditModal(id = null) {
+      const item = id ? state.shop.find(x => x.id === id) : null;
+      document.getElementById('shopModalTitle').textContent = item ? '編輯小確幸' : '新增小確幸';
+      document.getElementById('shopEditId').value = item ? item.id : '';
+      document.getElementById('shopEditName').value = item ? item.name : '';
+      document.getElementById('shopEditCost').value = item ? item.cost : 50;
+      document.getElementById('shopEditModal').classList.remove('hidden');
+    }
+    function saveShopItem(e) {
+      e.preventDefault(); const id = document.getElementById('shopEditId').value, name = document.getElementById('shopEditName').value.trim(), cost = Math.max(10, Math.round(Number(document.getElementById('shopEditCost').value) / 10) * 10);
+      if (id) { const item = state.shop.find(x => x.id === id); if (item) { item.name = name; item.cost = cost; } } else state.shop.unshift({ id: uid(), name, cost });
+      closeModal('shopEditModal'); saveState(); renderRewardsTab(); showToast('已儲存小確幸項目');
+    }
+    function redeemShopItem(id) {
+      const item = state.shop.find(x => x.id === id); if (!item) return;
+      if (state.coins < item.cost) return showToast(`金幣不足（還差 ${item.cost - state.coins} 金幣）`);
+      state.coins -= item.cost; state.redeemedJoys.unshift({ id: uid(), name: item.name, cost: item.cost, date: '', enjoyed: false, order: 99 });
+      saveState(); renderAll(); playTone('joy'); showToast(`✧ 已兌換「${item.name}」！`);
+    }
+    function toggleJoyBatchSelect(id, checked) { if (checked) selectedJoyBatchIds.add(id); else selectedJoyBatchIds.delete(id); }
+    function openBatchScheduleJoys(anchorEl) {
+      if (selectedJoyBatchIds.size === 0) return showToast('請先勾選左側想要一起排入日期的小確幸');
+      openMiniCalAnchor(anchorEl, state.selectedDate, d => { let count = 0; state.redeemedJoys.forEach(j => { if (selectedJoyBatchIds.has(j.id) && !j.enjoyed) { j.date = d; count++; } }); selectedJoyBatchIds.clear(); saveState(); renderAll(); showToast(`已將 ${count} 項小確幸排入 ${fmtSlash(d)}`); });
+    }
+    function scheduleSingleJoy(id, d) { const j = state.redeemedJoys.find(x => x.id === id); if (j) { j.date = d; j.order = 99; saveState(); renderAll(); showToast(`已排入 ${fmtSlash(d)}`); } }
+    function removeRedeemedJoy(id) {
+      const j = state.redeemedJoys.find(x => x.id === id); if (!j) return;
+      const snapJoys = [...state.redeemedJoys], snapCoins = state.coins, refund = j.enjoyed ? 0 : j.cost;
+      state.coins += refund; state.redeemedJoys = state.redeemedJoys.filter(x => x.id !== id); selectedJoyBatchIds.delete(id); saveState(); renderAll();
+      showUndoToast(`已移除「${j.name}」${refund > 0 ? `（退還 ${refund} 金幣）` : ''}`, () => { state.redeemedJoys = snapJoys; state.coins = snapCoins; saveState(); renderAll(); showToast('已復原小確幸'); });
+    }
+
+    function toggleOpenNewChat() { state.openNewChat = document.getElementById('toggleOpenNewChat').checked; saveState(); showToast(state.openNewChat ? '已開啟：每次開新對話防鎖臉' : '已關閉：直連儲存的對話網址'); }
+    function saveGeminiUrl() { state.geminiUrl = document.getElementById('inputGeminiUrl').value.trim() || DEFAULT_GEMINI_URL; state.openNewChat = false; document.getElementById('toggleOpenNewChat').checked = false; saveState(); showToast('已儲存網址並自動切換為連戲模式！'); }
+    function exportJSON() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })); a.download = 'solo_leveling_2027_v33_backup.json'; a.click(); showToast('已匯出 JSON 備份檔'); }
+    function importJSON(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => { try { const parsed = JSON.parse(ev.target.result); if (!parsed || typeof parsed !== 'object') throw new Error('Invalid'); state = { ...createDefaultState(), ...parsed }; saveState(); renderAll(); showToast('已成功還原備份資料'); } catch (err) { showToast('檔案格式錯誤'); } };
+      reader.readAsText(file);
+    }
+    function resetShopToDefault() { state.shop = DEFAULT_SHOP.map(x => ({ ...x })); saveState(); renderRewardsTab(); showToast('已恢復 32 項預設小確幸'); }
+    function exportICS(scope) {
+      const tasks = scope === 'month' ? state.tasks.filter(t => t.date.startsWith(state.calMonth)) : state.tasks.filter(t => t.date >= state.calWeekStart && t.date <= shiftDateStr(state.calWeekStart, 6));
+      let ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//SoloLeveling2027//TW\r\n';
+      tasks.forEach(t => { const dt = t.date.replace(/-/g, ''), tm = t.time ? t.time.replace(':', '') + '00' : '090000'; ics += `BEGIN:VEVENT\r\nSUMMARY:${t.title}\r\nDTSTART:${dt}T${tm}\r\nDTEND:${dt}T${tm}\r\nEND:VEVENT\r\n`; });
+      ics += 'END:VCALENDAR\r\n';
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = `solo_leveling_${scope}.ics`; a.click(); showToast('已匯出 .ics 行事曆檔');
+    }
+    function switchTab(tab) {
+      closeAllPopovers(); document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden')); document.getElementById(`tab-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => { const active = b.dataset.tab === tab; b.className = `nav-btn flex flex-col items-center justify-center gap-0.5 ${active ? 'text-[#E5C76B] font-bold' : 'text-[#9CA3AF] font-medium'}`; });
+      if (tab === 'calendar') renderCalendarTab(); if (tab === 'rewards') renderRewardsTab();
+      if (tab === 'settings') { document.getElementById('inputGeminiUrl').value = state.geminiUrl || DEFAULT_GEMINI_URL; document.getElementById('toggleOpenNewChat').checked = Boolean(state.openNewChat); }
+    }
+    function renderHUD() {
+      document.getElementById('hudLevel').textContent = `Lv.${state.level}`; document.getElementById('hudCoins').textContent = state.coins;
+      document.getElementById('hudStamps').textContent = `${Math.min(60, state.totalMainDone || 0)} / 60`;
+      document.getElementById('hudXpText').textContent = `${state.xp} / 100 XP`;
+      document.getElementById('hudXpBar').style.width = `${Math.min(100, state.xp)}%`;
+      document.getElementById('muteIcon').textContent = state.muted ? '🔇' : '🔊'; document.getElementById('muteText').textContent = state.muted ? '音效關' : '音效開';
+    }
+    function renderAll() { renderHUD(); renderTodayTab(); renderCalendarTab(); renderRewardsTab(); }
+
+    window.onload = () => {
+      try {
+        renderAll();
+        applyCatSelectBorder(document.getElementById('batchCategory'));
+        updateBatchRangeLabel();
+      } catch (err) { console.error('Init error:', err); }
+    };
   </script>
 </body>
 </html>
