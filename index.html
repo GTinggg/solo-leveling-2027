@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>2027 獨自升級計畫｜暗黑盲盒多巴胺待辦（v34）</title>
-  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=rzSbdV7sKTY-owyx3IIrVhoblLNlPHp74e-NiVrhXdj4PoSX4GbSBw9O3TUFKN-d-tUzDEXR8cTJdOwkQ_Xkz5ULxfGR6iQ2zm7eXbljY5F_7FHHraSILEqPBmg1ZvCDq75THcfyziCr_3gZAKM6Ae6st_l9cRrv2sMmBq_T7dF7OOJ-cVi4hU5742qL2JRQ0oZ4iR1DGmDdWFqjFmWj3dO8SADl0geLK5iig3tsUNxXUZ-YtKMC4WfS9Zv7ZP-uSjumDdn8Rk_xSgV49rqALk_0x0eee-2YNIedltmo47YEW75HR-_i0jHT6mWGqfeBSgxlj0UaTdQH4EdFnrNDtw" charset="UTF-8"></script><script src="https://cdn.tailwindcss.com"></script>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=M7Cs6oBMA5cWWmQ0uiJV3XSiO9s_5EPiz95OhvhBcLiDLcnsY_uk8vP58_4BuNaNPWOTvvJfyIXxAUPJ1R-k-Igyy5G5l-76xmX4fVpZEgHEupQPNbV-bJafeFJho4BM99y3r2ZTA_wsitxGB08kB_GnYP-ZeMl67XUquuCOesHdm9Ex7xqh5mvbd1AdcyfCjUvFMjFvZBujYCtYXqQUwGjcmzgO8HIDpGA3O4At_YZ0Bovx0WD8IbWHdpA64xaSLFsFmTLJShAuRZJ-qZn9CMuJqrvJFRapxoDjws0mA8LF8qyZUrFC0oOJ790ud0SqJl-j4XRNMZTIFPQ-qwWdLQ" charset="UTF-8"></script><script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -2118,19 +2118,25 @@
       }
     };
 
-    window.onload = () => {
+    function bootApp() {
       try {
         renderAll();
         applyCatSelectBorder(document.getElementById('batchCategory'));
         updateBatchRangeLabel();
       } catch (err) { console.error('Init error:', err); }
-    };
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootApp, { once: true });
+    } else {
+      bootApp();
+    }
+    window.onload = bootApp;
   </script>
 
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script>
     (function () {
+      var DB_URL = "https://solo-leveling-2027-default-rtdb.asia-southeast1.firebasedatabase.app/solo_leveling_2027/state_v34.json";
+
       function setBadge(text, ok) {
         var el = document.getElementById("cloudSyncBadge");
         if (!el) return;
@@ -2140,92 +2146,83 @@
           : "px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-500/15 text-rose-300 border border-rose-400/30 cursor-pointer transition";
       }
 
-      window.pushStateToCloud = function () {};
-      window.manualCloudSync = function () {
-        setBadge("☁ 離線模式", false);
-        if (typeof showToast === "function") showToast("目前為本機離線模式");
+      var pushTimer = null;
+      var isPushing = false;
+
+      window.pushStateToCloud = function (st) {
+        clearTimeout(pushTimer);
+        pushTimer = setTimeout(function () {
+          isPushing = true;
+          fetch(DB_URL, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(st)
+          })
+            .then(function (res) {
+              if (!res.ok) throw new Error("HTTP " + res.status);
+              setBadge("☁ 已同步", true);
+            })
+            .catch(function (err) {
+              console.error("REST write error:", err);
+              setBadge("☁ 同步失敗", false);
+            })
+            .finally(function () {
+              isPushing = false;
+            });
+        }, 300);
       };
 
-      try {
-        if (!window.firebase || !window.firebase.initializeApp) {
-          setBadge("☁ 離線模式", false);
-          return;
-        }
-        var firebaseConfig = {
-          apiKey: "AIzaSyCvJLugipAA6QbgP6afsE1osrXfZkmOpdc",
-          authDomain: "solo-leveling-2027.firebaseapp.com",
-          databaseURL: "https://solo-leveling-2027-default-rtdb.asia-southeast1.firebasedatabase.app",
-          projectId: "solo-leveling-2027",
-          storageBucket: "solo-leveling-2027.firebasestorage.app",
-          messagingSenderId: "44769005999",
-          appId: "1:44769005999:web:4e99f3a4328ce69f369f5a"
-        };
-
-        if (!firebase.apps.length) {
-          firebase.initializeApp(firebaseConfig);
-        }
-        var cloudRef = firebase.database().ref("solo_leveling_2027/state_v34");
-        var pushTimer = null;
-
-        window.pushStateToCloud = function (st) {
-          clearTimeout(pushTimer);
-          pushTimer = setTimeout(function () {
-            cloudRef.set(st).then(function () {
-              setBadge("☁ 已同步", true);
-            }).catch(function (err) {
-              console.error("Firebase write error:", err);
-              setBadge("☁ 同步失敗", false);
-            });
-          }, 250);
-        };
-
-        window.manualCloudSync = function () {
-          cloudRef.once("value").then(function (snap) {
+      function pullFromCloud(isManual) {
+        if (isPushing && !isManual) return;
+        fetch(DB_URL + "?t=" + Date.now(), { cache: "no-store" })
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then(function (remote) {
             var local = window.__soloGetState && window.__soloGetState();
             if (!local) return;
-            if (snap.exists()) {
-              var remote = snap.val();
-              if ((remote.updatedAt || 0) > (local.updatedAt || 0)) {
-                if (window.__soloApplyRemoteState && window.__soloApplyRemoteState(remote)) {
-                  setBadge("☁ 已更新", true);
-                  if (typeof showToast === "function") showToast("已同步雲端較新進度");
-                }
-                return;
+            if (!remote || typeof remote !== "object") {
+              if (isManual) {
+                window.pushStateToCloud(local);
+                if (typeof showToast === "function") showToast("已將本機進度推送至雲端");
+              }
+              return;
+            }
+            if ((remote.updatedAt || 0) > (local.updatedAt || 0)) {
+              if (window.__soloApplyRemoteState && window.__soloApplyRemoteState(remote)) {
+                setBadge("☁ 已同步", true);
+                if (isManual && typeof showToast === "function") showToast("已同步雲端較新進度");
+              }
+            } else {
+              setBadge("☁ 已同步", true);
+              if (isManual) {
+                window.pushStateToCloud(local);
+                if (typeof showToast === "function") showToast("雲端已是最新狀態");
               }
             }
-            return cloudRef.set(local).then(function () {
-              setBadge("☁ 已同步", true);
-              if (typeof showToast === "function") showToast("已將本機進度推送至雲端");
-            });
-          }).catch(function (err) {
-            console.error("Manual sync error:", err);
-            setBadge("☁ 連線異常", false);
+          })
+          .catch(function (err) {
+            console.error("REST read error:", err);
+            setBadge("☁ 離線", false);
           });
-        };
-
-        cloudRef.on("value", function (snap) {
-          var local = window.__soloGetState && window.__soloGetState();
-          if (!local) return;
-          if (!snap.exists()) {
-            window.pushStateToCloud(local);
-            return;
-          }
-          var remote = snap.val();
-          if ((remote.updatedAt || 0) > (local.updatedAt || 0)) {
-            if (window.__soloApplyRemoteState && window.__soloApplyRemoteState(remote)) {
-              setBadge("☁ 已同步", true);
-            }
-          } else {
-            setBadge("☁ 已同步", true);
-          }
-        }, function (err) {
-          console.error("Firebase listen error:", err);
-          setBadge("☁ 離線", false);
-        });
-      } catch (err) {
-        console.error("Firebase compat init error:", err);
-        setBadge("☁ 離線模式", false);
       }
+
+      window.manualCloudSync = function () {
+        pullFromCloud(true);
+      };
+
+      // Initial pull shortly after boot so UI renders first without blocking
+      setTimeout(function () { pullFromCloud(false); }, 600);
+
+      // Background poll every 10s when tab is visible
+      setInterval(function () {
+        if (document.visibilityState === "visible") pullFromCloud(false);
+      }, 10000);
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible") pullFromCloud(false);
+      });
     })();
   </script>
 </body>
