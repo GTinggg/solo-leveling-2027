@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>2027 獨自升級計畫｜暗黑盲盒多巴胺待辦（v34）</title>
-  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=GpBHR8-JktllXmuuJA3MNHqvcmH_T27w8eHh9PJM_NwbhUcYBBlvu6ASSG27JvG5ARd1NxB2LuekQvIP17ADJWbeLT_m56-56KLFLBqmBx42nfZ1Ef7_jSS8aNwE_qtq_dwHyEXa6PlImUzUK-w_IEM13viSRdECtdJ9IlvFsB0QLXyzFXrej2FaN3Ud8KgCZmYo8wnAEb946nDFWlpk9W2cgqVRzOHyimEAuIvRQxPcF63lY1UDkZOp1Fadd4lBh1R15nTngL3sfbMspNI2w7pa1xhfBEi0lC8USaDvUoTqvZj4uLIt1pJNTL8HD2WsCpJW8py7LfB9Vg2BgonQ6A" charset="UTF-8"></script><script src="https://cdn.tailwindcss.com"></script>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=XoIgRSZVKh-_q7oGuF_LsC96KtFL3rAuiJCzoutAGCeXrxGHXLwA9Q_SAS8ScwJOxMHStkLU1o1hAnhX5UQUhaiTBCK4MzQ7PDuSs3RgsREGMT89oM15WB6HEPr-DO_MCnriqbQ2hbHQ47fIlkXw2mC3BSceFn2odD8NWBVP3zg46RjNF3BaR4kq_0aQfF_Q_LHn7Gpfhe9_G9m0yyE-p5k4u-XzDz4lXpe4zd8L0MWxi93CM4GIsFdK5T8QsrbyKvRTq4zV0uxcQW79j0v-nvyFBLHV1FNma0tdnjVUA2GIxUHCYTY7j_woRvPCvoMgus57I9_jBrysK0LL4ls_zA" charset="UTF-8"></script><script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -2118,18 +2118,30 @@
       }
     };
 
-    window.onload = () => {
+    function bootApp() {
       try {
         renderAll();
         applyCatSelectBorder(document.getElementById('batchCategory'));
         updateBatchRangeLabel();
       } catch (err) { console.error('Init error:', err); }
-    };
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootApp, { once: true });
+    } else {
+      bootApp();
+    }
+    window.onload = bootApp;
   </script>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-    import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+    function setBadge(text, ok = true) {
+      const el = document.getElementById("cloudSyncBadge");
+      if (!el) return;
+      el.textContent = text;
+      el.className = ok
+        ? "px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 cursor-pointer transition"
+        : "px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-500/15 text-rose-300 border border-rose-400/30 cursor-pointer transition";
+    }
 
     const firebaseConfig = {
       apiKey: "AIzaSyCvJLugipAA6QbgP6afsE1osrXfZkmOpdc",
@@ -2141,74 +2153,84 @@
       appId: "1:44769005999:web:4e99f3a4328ce69f369f5a"
     };
 
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
-    const cloudRef = ref(db, "solo_leveling_2027/state_v34");
-
-    function setBadge(text, ok = true) {
-      const el = document.getElementById("cloudSyncBadge");
-      if (!el) return;
-      el.textContent = text;
-      el.className = ok
-        ? "px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 cursor-pointer transition"
-        : "px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-500/15 text-rose-300 border border-rose-400/30 cursor-pointer transition";
-    }
-
-    let pushTimer = null;
-    window.pushStateToCloud = (st) => {
-      clearTimeout(pushTimer);
-      pushTimer = setTimeout(async () => {
-        try {
-          await set(cloudRef, st);
-          setBadge("☁ 已同步", true);
-        } catch (err) {
-          console.error("Firebase write error:", err);
-          setBadge("☁ 同步失敗", false);
-        }
-      }, 250);
+    window.pushStateToCloud = () => {};
+    window.manualCloudSync = () => {
+      setBadge("☁ 離線模式", false);
+      if (typeof showToast === "function") showToast("目前為本機離線模式");
     };
 
-    window.manualCloudSync = async () => {
+    (async () => {
       try {
-        const snap = await get(cloudRef);
-        const local = window.__soloGetState();
-        if (snap.exists()) {
-          const remote = snap.val();
-          if ((remote.updatedAt || 0) > (local.updatedAt || 0)) {
-            if (window.__soloApplyRemoteState(remote)) {
-              setBadge("☁ 已更新", true);
-              if (typeof showToast === "function") showToast("已同步雲端較新進度");
+        const [{ initializeApp }, { getDatabase, ref, set, get, onValue }] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js")
+        ]);
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const cloudRef = ref(db, "solo_leveling_2027/state_v34");
+
+        let pushTimer = null;
+        window.pushStateToCloud = (st) => {
+          clearTimeout(pushTimer);
+          pushTimer = setTimeout(async () => {
+            try {
+              await set(cloudRef, st);
+              setBadge("☁ 已同步", true);
+            } catch (err) {
+              console.error("Firebase write error:", err);
+              setBadge("☁ 同步失敗", false);
             }
+          }, 250);
+        };
+
+        window.manualCloudSync = async () => {
+          try {
+            const snap = await get(cloudRef);
+            const local = window.__soloGetState && window.__soloGetState();
+            if (!local) return;
+            if (snap.exists()) {
+              const remote = snap.val();
+              if ((remote.updatedAt || 0) > (local.updatedAt || 0)) {
+                if (window.__soloApplyRemoteState && window.__soloApplyRemoteState(remote)) {
+                  setBadge("☁ 已更新", true);
+                  if (typeof showToast === "function") showToast("已同步雲端較新進度");
+                }
+                return;
+              }
+            }
+            await set(cloudRef, local);
+            setBadge("☁ 已同步", true);
+            if (typeof showToast === "function") showToast("已將本機進度推送至雲端");
+          } catch (err) {
+            console.error("Manual sync error:", err);
+            setBadge("☁ 連線異常", false);
+          }
+        };
+
+        onValue(cloudRef, (snap) => {
+          const local = window.__soloGetState && window.__soloGetState();
+          if (!local) return;
+          if (!snap.exists()) {
+            window.pushStateToCloud(local);
             return;
           }
-        }
-        await set(cloudRef, local);
-        setBadge("☁ 已同步", true);
-        if (typeof showToast === "function") showToast("已將本機進度推送至雲端");
+          const remote = snap.val();
+          if ((remote.updatedAt || 0) > (local.updatedAt || 0)) {
+            if (window.__soloApplyRemoteState && window.__soloApplyRemoteState(remote)) {
+              setBadge("☁ 已同步", true);
+            }
+          } else {
+            setBadge("☁ 已同步", true);
+          }
+        }, (err) => {
+          console.error("Firebase listen error:", err);
+          setBadge("☁ 離線", false);
+        });
       } catch (err) {
-        console.error("Manual sync error:", err);
-        setBadge("☁ 連線異常", false);
+        console.error("Firebase module load error:", err);
+        setBadge("☁ 離線模式", false);
       }
-    };
-
-    onValue(cloudRef, (snap) => {
-      const local = window.__soloGetState();
-      if (!snap.exists()) {
-        window.pushStateToCloud(local);
-        return;
-      }
-      const remote = snap.val();
-      if ((remote.updatedAt || 0) > (local.updatedAt || 0)) {
-        if (window.__soloApplyRemoteState(remote)) {
-          setBadge("☁ 已同步", true);
-        }
-      } else {
-        setBadge("☁ 已同步", true);
-      }
-    }, (err) => {
-      console.error("Firebase listen error:", err);
-      setBadge("☁ 離線", false);
-    });
+    })();
   </script>
 </body>
 
