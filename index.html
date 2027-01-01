@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>2027 獨自升級計畫｜暗黑盲盒多巴胺待辦（v34）</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=rzSbdV7sKTY-owyx3IIrVhoblLNlPHp74e-NiVrhXdj4PoSX4GbSBw9O3TUFKN-d-tUzDEXR8cTJdOwkQ_Xkz5ULxfGR6iQ2zm7eXbljY5F_7FHHraSILEqPBmg1ZvCDq75THcfyziCr_3gZAKM6Ae6st_l9cRrv2sMmBq_T7dF7OOJ-cVi4hU5742qL2JRQ0oZ4iR1DGmDdWFqjFmWj3dO8SADl0geLK5iig3tsUNxXUZ-YtKMC4WfS9Zv7ZP-uSjumDdn8Rk_xSgV49rqALk_0x0eee-2YNIedltmo47YEW75HR-_i0jHT6mWGqfeBSgxlj0UaTdQH4EdFnrNDtw" charset="UTF-8"></script><script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -169,6 +169,7 @@
           <span class="inline-flex items-center gap-1 text-sm font-bold"><span class="text-[#CBD5E1] text-xs">❖</span><span id="hudStamps" class="tabular-nums">0 / 60</span><span class="text-[11px] font-normal text-[#9CA3AF]">藏書印</span></span>
           <span id="hudXpText" class="text-[11px] font-semibold text-[#9CA3AF] tabular-nums">0 / 100 XP</span>
           <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#1C212C] text-[#E5C76B] border border-[#D4AF37]/35">v34</span>
+          <span id="cloudSyncBadge" onclick="window.manualCloudSync && window.manualCloudSync()" title="點擊立即與雲端同步" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#1C212C] text-[#9CA3AF] border border-white/10 cursor-pointer transition">☁ 連線中</span>
         </div>
         <button id="btnMute" onclick="toggleMute()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#161A22] hover:bg-[#1E2430] border border-white/10 text-[#CBD5E1] transition">
           <span id="muteIcon">🔊</span><span id="muteText">音效開</span>
@@ -1090,6 +1091,7 @@
     function createDefaultState() {
       return {
         stateVersion: 34,
+        updatedAt: 0,
         level: 1, xp: 0, coins: 0, totalMainDone: 0,
         muted: false,
         selectedDate: TODAY_FIXED,
@@ -1113,12 +1115,7 @@
       const def = createDefaultState();
       try {
         let raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          for (const k of LEGACY_STORAGE_KEYS) {
-            const lr = localStorage.getItem(k);
-            if (lr) { raw = lr; break; }
-          }
-        }
+        if (!raw) { for (const k of LEGACY_STORAGE_KEYS) { const lr = localStorage.getItem(k); if (lr) { raw = lr; break; } } }
         if (!raw) return def;
         const parsed = JSON.parse(raw);
         const merged = { ...def, ...parsed };
@@ -1131,7 +1128,11 @@
       } catch (e) { return def; }
     }
 
-    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+    function saveState(skipCloud = false) {
+      if (!skipCloud) state.updatedAt = Date.now();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (!skipCloud && typeof window.pushStateToCloud === 'function') window.pushStateToCloud(state);
+    }
 
     let state = loadState();
     let inlineEditingTaskId = null;
@@ -2093,6 +2094,30 @@
     }
     function renderAll() { renderHUD(); renderTodayTab(); renderCalendarTab(); renderRewardsTab(); }
 
+
+    // --- Cloud Sync Bridge (for Firebase module) ---
+    window.__soloGetState = () => state;
+    window.__soloApplyRemoteState = (remote) => {
+      try {
+        const def = createDefaultState();
+        const merged = { ...def, ...remote };
+        if (!Array.isArray(merged.shop) || merged.shop.length === 0) merged.shop = DEFAULT_SHOP.map(x => ({ ...x }));
+        if (!Array.isArray(merged.tasks) || merged.tasks.length === 0) merged.tasks = generateDefault2027Tasks();
+        if (!Array.isArray(merged.redeemedJoys)) merged.redeemedJoys = [];
+        if (!merged.dailyGrandReward) merged.dailyGrandReward = {};
+        if (!merged.dailyMaleDrawnMap) merged.dailyMaleDrawnMap = {};
+        if (!merged.geminiUrl) merged.geminiUrl = DEFAULT_GEMINI_URL;
+        merged.stateVersion = 34;
+        state = merged;
+        saveState(true);
+        renderAll();
+        return true;
+      } catch (e) {
+        console.error('Apply remote state error:', e);
+        return false;
+      }
+    };
+
     window.onload = () => {
       try {
         renderAll();
@@ -2101,5 +2126,108 @@
       } catch (err) { console.error('Init error:', err); }
     };
   </script>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script>
+    (function () {
+      function setBadge(text, ok) {
+        var el = document.getElementById("cloudSyncBadge");
+        if (!el) return;
+        el.textContent = text;
+        el.className = ok
+          ? "px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 cursor-pointer transition"
+          : "px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-500/15 text-rose-300 border border-rose-400/30 cursor-pointer transition";
+      }
+
+      window.pushStateToCloud = function () {};
+      window.manualCloudSync = function () {
+        setBadge("☁ 離線模式", false);
+        if (typeof showToast === "function") showToast("目前為本機離線模式");
+      };
+
+      try {
+        if (!window.firebase || !window.firebase.initializeApp) {
+          setBadge("☁ 離線模式", false);
+          return;
+        }
+        var firebaseConfig = {
+          apiKey: "AIzaSyCvJLugipAA6QbgP6afsE1osrXfZkmOpdc",
+          authDomain: "solo-leveling-2027.firebaseapp.com",
+          databaseURL: "https://solo-leveling-2027-default-rtdb.asia-southeast1.firebasedatabase.app",
+          projectId: "solo-leveling-2027",
+          storageBucket: "solo-leveling-2027.firebasestorage.app",
+          messagingSenderId: "44769005999",
+          appId: "1:44769005999:web:4e99f3a4328ce69f369f5a"
+        };
+
+        if (!firebase.apps.length) {
+          firebase.initializeApp(firebaseConfig);
+        }
+        var cloudRef = firebase.database().ref("solo_leveling_2027/state_v34");
+        var pushTimer = null;
+
+        window.pushStateToCloud = function (st) {
+          clearTimeout(pushTimer);
+          pushTimer = setTimeout(function () {
+            cloudRef.set(st).then(function () {
+              setBadge("☁ 已同步", true);
+            }).catch(function (err) {
+              console.error("Firebase write error:", err);
+              setBadge("☁ 同步失敗", false);
+            });
+          }, 250);
+        };
+
+        window.manualCloudSync = function () {
+          cloudRef.once("value").then(function (snap) {
+            var local = window.__soloGetState && window.__soloGetState();
+            if (!local) return;
+            if (snap.exists()) {
+              var remote = snap.val();
+              if ((remote.updatedAt || 0) > (local.updatedAt || 0)) {
+                if (window.__soloApplyRemoteState && window.__soloApplyRemoteState(remote)) {
+                  setBadge("☁ 已更新", true);
+                  if (typeof showToast === "function") showToast("已同步雲端較新進度");
+                }
+                return;
+              }
+            }
+            return cloudRef.set(local).then(function () {
+              setBadge("☁ 已同步", true);
+              if (typeof showToast === "function") showToast("已將本機進度推送至雲端");
+            });
+          }).catch(function (err) {
+            console.error("Manual sync error:", err);
+            setBadge("☁ 連線異常", false);
+          });
+        };
+
+        cloudRef.on("value", function (snap) {
+          var local = window.__soloGetState && window.__soloGetState();
+          if (!local) return;
+          if (!snap.exists()) {
+            window.pushStateToCloud(local);
+            return;
+          }
+          var remote = snap.val();
+          if ((remote.updatedAt || 0) > (local.updatedAt || 0)) {
+            if (window.__soloApplyRemoteState && window.__soloApplyRemoteState(remote)) {
+              setBadge("☁ 已同步", true);
+            }
+          } else {
+            setBadge("☁ 已同步", true);
+          }
+        }, function (err) {
+          console.error("Firebase listen error:", err);
+          setBadge("☁ 離線", false);
+        });
+      } catch (err) {
+        console.error("Firebase compat init error:", err);
+        setBadge("☁ 離線模式", false);
+      }
+    })();
+  </script>
 </body>
+
 </html>
