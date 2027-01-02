@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>2027 獨自升級計畫｜暗黑盲盒多巴胺待辦（v40）</title>
-  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=LRgWbYZXDSc4prZdSnRcI0Qoi_JcELUNQegpYBGUjoZ3Fb3Y8vA6YIflF-ek2YvtiEvOemU5vunX2wZHlx0wYaCEu2iT1JqurvmNU0e1qvXzITeBLYZI29l1m0WmvSle5ip7CndZXRXhLsRFth0MtQyGncvWVIhM5m6mmZ4mki0oEsnabGcdokaBtv8qJz_cspzsWPr_GjwZqRSihLaiHtk4-qpo7yggrMMl_v2JZ3qeGczKnoM-eWuydIXEBUY95Psg_ojlnRvmSlBhwiTTDFka5tlWY2O_0QvpK90Z5qDglXYpT1qrGFVK6BkY4IpX" charset="UTF-8"></script><script src="https://cdn.tailwindcss.com"></script>
+  <title>2027 獨自升級計畫｜暗黑盲盒多巴胺待辦（v41）</title>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=odbI9o9vXbh45ZlewV1NLoizVg9jAhqbEYO1hGxvt97TM3bwgAjZKq-D6FG8_-LqML22UKzLgdddkerFneCufTbdktCtg6BcJHHfFF9fSJUAjASfNJmR6L9pVdmWffhCtODLxJ7KJLK5UkHyrSyMCBHSky6QMALIStUnJqp9WDSmiQe-7SXtMuSdo0F0EoP20xviOE1t_KmPmWC-_WFxIW78au8qh7PEzear3bz0HNPpLDtZhR0b0q405U-Q-jYsDaagXYenX7VDbzBg9RF27PK0jNfVZkXOMTNUKvveePraG9Isstwr5xL5b3yg9s4E" charset="UTF-8"></script><script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -363,7 +363,7 @@
           <span class="inline-flex items-center gap-1 text-sm font-bold"><span class="text-[#E5C76B] text-xs">●</span><span id="hudCoins" class="tabular-nums">0</span><span class="text-[11px] font-normal text-[#9CA3AF]">金幣</span></span>
           <span class="inline-flex items-center gap-1 text-sm font-bold"><span class="text-[#CBD5E1] text-xs">❖</span><span id="hudStamps" class="tabular-nums">0 / 60</span><span class="text-[11px] font-normal text-[#9CA3AF]">藏書印</span></span>
           <span id="hudXpText" class="text-[11px] font-semibold text-[#9CA3AF] tabular-nums">0 / 100 XP</span>
-          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#1C212C] text-[#E5C76B] border border-[#D4AF37]/35">v40</span>
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#1C212C] text-[#E5C76B] border border-[#D4AF37]/35">v41</span>
         </div>
         <button id="btnMute" onclick="toggleMute()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#161A22] hover:bg-[#1E2430] border border-white/10 text-[#CBD5E1] transition">
           <span id="muteIcon">🔊</span><span id="muteText">音效開</span>
@@ -844,7 +844,7 @@
 
       <div class="dark-card rounded-2xl p-4 space-y-3">
         <h2 class="text-sm font-bold text-[#F3F4F6]">資料備份與還原</h2>
-        <p class="text-xs text-[#9CA3AF]">所有進度與 32 項小確幸皆安全儲存在瀏覽器 localStorage（獨立空間 <code>solo_leveling_2027_v40</code>）。</p>
+        <p class="text-xs text-[#9CA3AF]">所有進度與 32 項小確幸皆安全儲存在瀏覽器 localStorage（獨立空間 <code>solo_leveling_2027_v41</code>）。</p>
         <div class="flex flex-wrap gap-2">
           <button onclick="exportJSON()" class="px-4 py-2 rounded-xl bg-[#D4AF37] text-[#0D0F14] text-xs font-extrabold">匯出 JSON 備份</button>
           <button onclick="exportFeedbackCSV()" class="px-4 py-2 rounded-xl bg-[#1C212C] text-[#E5C76B] border border-[#D4AF37]/40 text-xs font-bold">匯出回饋統計 (CSV)</button>
@@ -1645,8 +1645,8 @@
     // =========================================================================
     // 1. CONSTANTS & DATA POOLS
     // =========================================================================
-    const STORAGE_KEY = 'solo_leveling_2027_v40';
-    const LEGACY_STORAGE_KEYS = ['solo_leveling_2027_v39', 'solo_leveling_2027_v38', 'solo_leveling_2027_v37', 'solo_leveling_2027_v36', 'solo_leveling_2027_v35', 'solo_leveling_2027_v34', 'solo_leveling_2027_v33', 'solo_leveling_2027_v32'];
+    const STORAGE_KEY = 'solo_leveling_2027_v41';
+    const LEGACY_STORAGE_KEYS = ['solo_leveling_2027_v40', 'solo_leveling_2027_v39', 'solo_leveling_2027_v38', 'solo_leveling_2027_v37', 'solo_leveling_2027_v36', 'solo_leveling_2027_v35', 'solo_leveling_2027_v34', 'solo_leveling_2027_v33', 'solo_leveling_2027_v32'];
     const DEFAULT_GEMINI_URL = 'https://gemini.google.com/app/f7fb43ccd214d07a?hl=zh-TW';
     const NEW_CHAT_URL = 'https://gemini.google.com/app';
     const TODAY_FIXED = getLocalTodayStr();
@@ -1897,7 +1897,7 @@
 
     function createDefaultState() {
       return {
-        stateVersion: 40,
+        stateVersion: 41,
         level: 1, xp: 0, coins: 0, totalMainDone: 0,
         muted: false,
         selectedDate: TODAY_FIXED,
@@ -1934,7 +1934,7 @@
         if (!merged.dailyGrandReward) merged.dailyGrandReward = {};
         if (!merged.dailyMaleDrawnMap) merged.dailyMaleDrawnMap = {};
         if (!merged.geminiUrl) merged.geminiUrl = DEFAULT_GEMINI_URL;
-        merged.stateVersion = 40;
+        merged.stateVersion = 41;
         return merged;
       } catch (e) { return def; }
     }
@@ -2352,7 +2352,7 @@
         : `<div class="text-[11px] text-[#6B7280] mt-0.5">不計入進度條・不擋大獎</div>`;
       const noteHtml = t.note ? `<div class="text-[11px] text-[#9CA3AF] border-l-2 border-white/15 pl-2 mt-1">${escapeHtml(t.note)}</div>` : '';
 
-      return `<div class="task-row-wrap ${dimClass} transition" draggable="true" data-kind="task" data-id="${t.id}"><div class="flex-1 rounded-2xl p-4 space-y-2.5 transition ${t.type === 'main' ? meta.cardClass : 'small-task-card'} ${t.done ? 'opacity-55' : ''}"><div class="flex items-start gap-3"><button onclick="toggleTaskComplete('${t.id}')" class="mt-0.5 w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0 border transition ${t.done ? 'bg-[#D4AF37] border-[#D4AF37] text-[#0D0F14] font-black' : 'border-white/25 bg-[#0F131A] hover:border-[#D4AF37]'}">${t.done ? '✓' : ''}</button><div class="flex-1 min-w-0"><div class="flex flex-wrap items-center gap-1.5 mb-1">${t.type === 'main' ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${meta.pill}">${t.category}</span>` : `<span class="text-[11px] font-bold text-[#B8C2D1]">● 小任務</span>`}<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-[#D4AF37]/15 text-[#E5C76B]">+${t.xp || 20} XP</span><button onclick="openTimeWheelAnchor(this, '${t.time || ''}', v => quickUpdateTaskTime('${t.id}', v))" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#0F131A]/80 text-[#CBD5E1] border border-white/10 hover:border-[#D4AF37]/60 transition">${t.time ? '🕒 ' + t.time : '+時間'}</button>${isLow ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#63B3ED]/20 text-[#63B3ED]">⚡ ${t.done ? '低電量完成' : '低電量模式'}</span>` : ''}${t.done && t.completedAt ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-500/15 text-emerald-300">✓ ${t.completedAt} 完成</span>` : ''}</div>${titleHtml}${subHtml}${noteHtml}</div></div><div class="flex items-center justify-between pt-2 border-t border-white/[0.06]"><div class="flex items-center gap-3"><label class="lb-switch-label text-xs text-[#9CA3AF]"><input type="checkbox" ${t.lowBattery ? 'checked' : ''} onchange="toggleSingleLowBattery('${t.id}')" class="lb-switch-input sr-only" /><span class="lb-switch-track"><span class="lb-switch-thumb"></span></span><span>低電量</span></label><button type="button" onclick="toggleTaskFeedback('${t.id}')" class="text-[11px] font-bold ${(t.feedbackTag || t.feedbackText) ? 'text-[#E5C76B]' : 'text-[#9CA3AF]'} hover:text-[#E5C76B]">${openFeedbackTaskIds.has(t.id) ? '▾ 收合回饋' : ((t.feedbackTag || t.feedbackText) ? '▸ 回饋（已寫）' : '▸ 回饋')}</button></div><div class="flex items-center gap-1.5"><div class="flex sm:hidden items-center gap-1 mr-1"><button onclick="moveTodayItem('${t.id}', 'task', -1)" class="w-7 h-7 rounded-lg bg-[#1C212C] text-[11px] font-bold text-[#E5C76B] border border-white/10" title="上移">▲</button><button onclick="moveTodayItem('${t.id}', 'task', 1)" class="w-7 h-7 rounded-lg bg-[#1C212C] text-[11px] font-bold text-[#E5C76B] border border-white/10" title="下移">▼</button></div><button onclick="openReschedulePopover(this, '${t.id}')" class="px-2.5 py-1 rounded-lg bg-[#1C212C] hover:bg-[#252B3A] text-[11px] font-semibold text-[#CBD5E1] border border-white/10">延後改天</button><button onclick="inlineEditingTaskId='${t.id}';renderTodayTab()" class="px-2.5 py-1 rounded-lg bg-[#D4AF37]/12 hover:bg-[#D4AF37]/22 text-[11px] font-bold text-[#E5C76B] border border-[#D4AF37]/35">編輯</button></div></div>${openFeedbackTaskIds.has(t.id) ? `<div class="pt-2 border-t border-white/[0.06] space-y-2"><div class="flex flex-wrap gap-1.5">${FEEDBACK_TAGS.map(tag => `<button type="button" onclick="setTaskFeedbackTag('${t.id}','${tag}')" class="fb-tag-btn ${t.feedbackTag === tag ? 'active' : ''}">${tag}</button>`).join('')}</div><input type="text" value="${escapeAttr(t.feedbackText || '')}" onchange="setTaskFeedbackText('${t.id}', this.value)" placeholder="記一句今天的阻力或感想（選填）..." class="w-full px-3 py-1.5 rounded-lg text-xs dark-input" /></div>` : ''}</div><div class="drag-handle-right hidden sm:flex" title="拖曳排序">⋮⋮</div></div>`;
+      return `<div class="task-row-wrap ${dimClass} transition" draggable="true" data-kind="task" data-id="${t.id}"><div class="flex-1 rounded-2xl p-4 space-y-2.5 transition ${t.type === 'main' ? meta.cardClass : 'small-task-card'} ${t.done ? 'opacity-55' : ''}"><div class="flex items-start gap-3"><button onclick="toggleTaskComplete('${t.id}')" class="mt-0.5 w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0 border transition ${t.done ? 'bg-[#D4AF37] border-[#D4AF37] text-[#0D0F14] font-black' : 'border-white/25 bg-[#0F131A] hover:border-[#D4AF37]'}">${t.done ? '✓' : ''}</button><div class="flex-1 min-w-0"><div class="flex flex-wrap items-center gap-1.5 mb-1">${t.type === 'main' ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${meta.pill}">${t.category}</span>` : `<span class="text-[11px] font-bold text-[#B8C2D1]">● 小任務</span>`}<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-[#D4AF37]/15 text-[#E5C76B]">+${t.xp || 20} XP</span><button onclick="openTimeWheelAnchor(this, '${t.time || ''}', v => quickUpdateTaskTime('${t.id}', v))" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#0F131A]/80 text-[#CBD5E1] border border-white/10 hover:border-[#D4AF37]/60 transition">${t.time ? '🕒 ' + t.time : '+時間'}</button>${isLow ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#63B3ED]/20 text-[#63B3ED]">⚡ ${t.done ? '低電量完成' : '低電量模式'}</span>` : ''}${t.done && t.completedAt ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-500/15 text-emerald-300">✓ ${t.completedAt} 完成</span>` : ''}</div>${titleHtml}${subHtml}${noteHtml}</div></div><div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/[0.06]"><div class="flex flex-wrap items-center gap-2"><label class="lb-switch-label text-xs text-[#9CA3AF]"><input type="checkbox" ${t.lowBattery ? 'checked' : ''} onchange="toggleSingleLowBattery('${t.id}')" class="lb-switch-input sr-only" /><span class="lb-switch-track"><span class="lb-switch-thumb"></span></span><span>低電量</span></label>${FEEDBACK_TAGS.map(tag => `<button type="button" onclick="setTaskFeedbackTag('${t.id}','${tag}')" class="fb-tag-btn ${t.feedbackTag === tag ? 'active' : ''}">${tag}</button>`).join('')}<button type="button" onclick="toggleTaskFeedback('${t.id}')" class="text-[11px] font-bold ${t.feedbackText ? 'text-[#E5C76B]' : 'text-[#9CA3AF]'} hover:text-[#E5C76B]">${openFeedbackTaskIds.has(t.id) ? '▾ 收合文字' : (t.feedbackText ? '▸ 文字（已寫）' : '▸ 寫字')}</button></div><div class="flex items-center gap-1.5"><div class="flex sm:hidden items-center gap-1 mr-1"><button onclick="moveTodayItem('${t.id}', 'task', -1)" class="w-7 h-7 rounded-lg bg-[#1C212C] text-[11px] font-bold text-[#E5C76B] border border-white/10" title="上移">▲</button><button onclick="moveTodayItem('${t.id}', 'task', 1)" class="w-7 h-7 rounded-lg bg-[#1C212C] text-[11px] font-bold text-[#E5C76B] border border-white/10" title="下移">▼</button></div><button onclick="openReschedulePopover(this, '${t.id}')" class="px-2.5 py-1 rounded-lg bg-[#1C212C] hover:bg-[#252B3A] text-[11px] font-semibold text-[#CBD5E1] border border-white/10">延後改天</button><button onclick="inlineEditingTaskId='${t.id}';renderTodayTab()" class="px-2.5 py-1 rounded-lg bg-[#D4AF37]/12 hover:bg-[#D4AF37]/22 text-[11px] font-bold text-[#E5C76B] border border-[#D4AF37]/35">編輯</button></div></div>${openFeedbackTaskIds.has(t.id) ? `<div class="pt-2 border-t border-white/[0.06]"><input type="text" value="${escapeAttr(t.feedbackText || '')}" onchange="setTaskFeedbackText('${t.id}', this.value)" placeholder="記一句今天的阻力或感想（選填）..." class="w-full px-3 py-1.5 rounded-lg text-xs dark-input" /></div>` : ''}</div><div class="drag-handle-right hidden sm:flex" title="拖曳排序">⋮⋮</div></div>`;
     }
 
     function renderTodayJoyCard(j) {
@@ -2916,7 +2916,7 @@
 
     function toggleOpenNewChat() { state.openNewChat = document.getElementById('toggleOpenNewChat').checked; saveState(); showToast(state.openNewChat ? '已開啟：每次開新對話防鎖臉' : '已關閉：直連儲存的對話網址'); }
     function saveGeminiUrl() { state.geminiUrl = document.getElementById('inputGeminiUrl').value.trim() || DEFAULT_GEMINI_URL; state.openNewChat = false; document.getElementById('toggleOpenNewChat').checked = false; saveState(); showToast('已儲存網址並自動切換為連戲模式！'); }
-    function exportJSON() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })); a.download = 'solo_leveling_2027_v40_backup.json'; a.click(); showToast('已匯出 JSON 備份檔'); }
+    function exportJSON() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })); a.download = 'solo_leveling_2027_v41_backup.json'; a.click(); showToast('已匯出 JSON 備份檔'); }
     function importJSON(e) {
       const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
